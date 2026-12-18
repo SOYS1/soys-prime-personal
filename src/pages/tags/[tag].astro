@@ -10,14 +10,21 @@ import { withBase } from '../../lib/paths';
 export async function getStaticPaths() {
   const entries = await getAllEntries();
   const tags = getTagStats(entries);
+  const seen = new Set<string>();
+  for (const tag of tags) {
+    const key = tag.slug.toLowerCase();
+    if (seen.has(key)) throw new Error(`Duplicate tag slug: ${tag.slug}`);
+    seen.add(key);
+  }
   return tags.map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
 }
 
 const { tag } = Astro.props;
 const entries = await getAllEntries();
 const items = entries.filter((entry) => entry.tags.includes(tag.tag));
-const relatedTags = getTagStats(items)
-  .filter((item) => item.tag !== tag.tag)
+const itemTags = new Set(items.flatMap((entry) => entry.tags));
+const relatedTags = getTagStats(entries)
+  .filter((item) => item.tag !== tag.tag && itemTags.has(item.tag))
   .slice(0, 5);
 ---
 <BaseLayout title={`#${tag.tag}`} description={`标签 ${tag.tag}`}>

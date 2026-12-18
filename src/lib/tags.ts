@@ -1,5 +1,5 @@
 const SAFE_TAG_RE = /^[\p{L}\p{N}._~@+&-]+(?: [\p{L}\p{N}._~@+&-]+)*$/u;
-const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9]|conin\$|conout\$)(\..*)?$/i;
+const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]|conin\$|conout\$)(\..*)?$/i;
 
 function hashTag(tag: string): string {
   let hash = 2166136261;
@@ -14,20 +14,24 @@ function baseTagSlug(tag: string): string {
   const original = String(tag ?? '');
   const raw = original.trim();
   const rawChars = Array.from(raw);
+  const rawNfkc = raw.normalize('NFKC');
   const isSimpleSafe = raw.length > 0
     && raw === original
     && rawChars.length <= 48
     && SAFE_TAG_RE.test(raw)
     && raw === raw.toLowerCase()
     && raw === raw.normalize('NFC')
+    && !raw.startsWith('.')
+    && !/\s/.test(raw)
     && !WINDOWS_RESERVED.test(raw)
+    && !WINDOWS_RESERVED.test(rawNfkc)
     && !raw.endsWith('.');
   if (isSimpleSafe) return raw;
   const normalized = original.normalize('NFKC');
-  const reservedStem = /^(con|prn|aux|nul|com[1-9]|lpt[1-9]|conin\$|conout\$)(?:\.|$)/i.test(raw);
   let cleaned = normalized
     .replace(/[^\p{L}\p{N}._~@+&-]+/gu, '-')
     .replace(/^[-. ]+|[-. ]+$/g, '');
+  const reservedStem = /^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]|conin\$|conout\$)(?:\.|$)/i.test(cleaned);
   if (reservedStem) cleaned = cleaned.replace(/\./g, '-');
   const base = Array.from(cleaned).slice(0, 48).join('') || 'tag';
   return `${base}-${hashTag(original)}`;

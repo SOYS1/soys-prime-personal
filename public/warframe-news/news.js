@@ -166,7 +166,10 @@ $('#copyBrief').onclick = async () => {
   try { await navigator.clipboard.writeText(md); $('#copyBrief').textContent = '已复制 ✓'; } catch (e) { prompt('复制下面的简报：', md); }
   setTimeout(() => $('#copyBrief').textContent = '复制简报给 Orca', 2000);
 };
-fetch(new URL('data/posts.json', BASE)).then(r => {
+const fetchController = new AbortController();
+const fetchTimer = setTimeout(() => fetchController.abort(), 15000);
+fetch(new URL('data/posts.json', BASE), { signal: fetchController.signal }).then(r => {
+  clearTimeout(fetchTimer);
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }).then(d => {
@@ -209,6 +212,7 @@ fetch(new URL('data/posts.json', BASE)).then(r => {
   render();
   document.body.classList.add('wf-ready');
 }).catch(() => {
+  clearTimeout(fetchTimer);
   $('#front').innerHTML = '<div class="empty">动态数据加载失败，请刷新。</div>';
   document.body.classList.add('wf-ready');
 });

@@ -16,7 +16,7 @@ function isActive(href: string) {
   {compact ? (
     <nav class="main-nav channel-nav" aria-label="频道导航">
       <a class="nav-link" href={withBase('/')} aria-current={pathname === withBase('/') ? 'page' : undefined}>SOYS 门户</a>
-      <a class="nav-link" href={withBase('/knowledge/')} aria-current={pathname.startsWith(withBase('/knowledge/')) || pathname.startsWith(withBase('/notes/')) ? 'page' : undefined}>知识库</a>
+      <a class="nav-link" href={withBase('/knowledge/')} aria-current={pathname.startsWith(withBase('/knowledge/')) ? 'page' : pathname.startsWith(withBase('/notes/')) ? 'true' : undefined}>知识库</a>
       <span class="channel-divider" aria-hidden="true">/</span>
       <a class="nav-link" href={withBase('/posts/')} aria-current={pathname.startsWith(withBase('/posts/')) ? 'page' : undefined}>文章</a>
       <a class="nav-link" href={withBase('/tags/')} aria-current={pathname.startsWith(withBase('/tags/')) ? 'page' : undefined}>标签</a>

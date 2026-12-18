@@ -461,8 +461,12 @@
       let html = '<h2>🎵 情报站歌单</h2><p class="sub">边看报纸边听；记住上次进度，下次进来接着听。</p>'
         + '<div class="toolbar"><button id="wf-all" type="button">▶ 播放全部</button><button id="wf-shuffle" type="button">🔀 随机播放全部</button></div>';
       if (!total) {
-        html += '<p><b>还没有歌。</b>把音频上传到仓库 <code>public/warframe-news/music/</code> 下按专辑建文件夹，再编辑 <code>public/warframe-news/music/playlist.json</code> 登记：</p>'
-          + '<pre>{"albums":[{"name":"Tau 原声带","artist":"Warframe","tracks":[\n {"title":"Lifeline","file":"tau-ost/lifeline.mp3"}\n]}]}</pre>';
+        if (playlistFailed) {
+          html += '<p><b>歌单加载失败。</b>请刷新页面重试，或使用下方“临时加歌”。</p>';
+        } else {
+          html += '<p><b>还没有歌。</b>把音频上传到仓库 <code>public/warframe-news/music/</code> 下按专辑建文件夹，再编辑 <code>public/warframe-news/music/playlist.json</code> 登记：</p>'
+            + '<pre>{"albums":[{"name":"Tau 原声带","artist":"Warframe","tracks":[\n {"title":"Lifeline","file":"tau-ost/lifeline.mp3"}\n]}]}</pre>';
+        }
       }
       albums.forEach(a => {
         const tracks = (a.tracks || []).filter(t => !local.hidden.includes(a.name + '/' + t.title));
@@ -495,9 +499,17 @@
         + '<label class="sr-only" for="wf-add-title">歌名</label><input id="wf-add-title" placeholder="歌名" aria-label="歌名"><label class="sr-only" for="wf-add-src">音频地址</label><input id="wf-add-src" placeholder="音频直链，或 music/tau-ost/lifeline.mp3" aria-label="音频地址">'
         + '<button id="wf-add" type="button">添加</button> <button id="wf-unhide" type="button">恢复隐藏曲目</button></div>';
       panel.innerHTML = html;
-      panel.querySelector('#wf-all').onclick = () => { queue = allTracks(); if (!queue.length) return; mode = 'seq'; modeLabel(); playAt(0); };
+      panel.querySelector('#wf-all').onclick = () => {
+        const tracks = allTracks();
+        if (tracks.length) queue = tracks;
+        if (!queue.length) return;
+        mode = 'seq';
+        modeLabel();
+        playAt(0);
+      };
       panel.querySelector('#wf-shuffle').onclick = () => {
-        queue = allTracks();
+        const tracks = allTracks();
+        if (tracks.length) queue = tracks;
         if (!queue.length) return;
         mode = 'shuffle';
         modeLabel();
@@ -633,10 +645,9 @@
     playlistLoaded = true;
     pendingPlay = null;
     albums = [];
-    if (!userInteracted) {
-      reconcileQueue();
-      restore();
-    }
     renderPanel();
+    if (!queue.length) {
+      $('wf-now').innerHTML = '⚠️ 歌单加载失败，请刷新重试<small>点「歌单」查看说明</small>';
+    }
   });
 })();

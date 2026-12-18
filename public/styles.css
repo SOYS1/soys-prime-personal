@@ -410,6 +410,11 @@ article img { max-width: 100%; border-radius: 12px; }
   .post-nav { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 340px) {
+  .main-nav { gap: 8px; }
+  .nav-link { font-size: 11px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }

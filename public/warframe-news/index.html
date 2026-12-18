@@ -33,8 +33,12 @@
     if (scriptLoad || scriptRuntime) wfFail();
   }, true);
   setTimeout(function () {
-    if (document.body && !document.body.classList.contains('wf-ready')) wfFail();
+    if (document.body) document.body.classList.add('wf-ready');
   }, 10000);
+  setTimeout(function () {
+    var front = document.getElementById('front');
+    if (front && !front.innerHTML.trim()) wfFail();
+  }, 30000);
 </script>
 </head>
 <body>

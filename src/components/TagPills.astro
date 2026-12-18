@@ -12,6 +12,6 @@ const slugMap = await getGlobalTagSlugMap();
 ---
 {tags.length > 0 && (
   <ul class="tags">
-    {tags.map((tag) => <li><a href={withBase(`/tags/${encodeURIComponent(slugMap.get(tag) ?? tagSlug(tag))}/`)}>#{tag}</a></li>)}
+    {tags.map((tag) => <li><a href={withBase(`/tags/${encodeURIComponent(slugMap.get(tag) ?? tagSlug(String(tag).trim()))}/`)}>#{tag}</a></li>)}
   </ul>
 )}
