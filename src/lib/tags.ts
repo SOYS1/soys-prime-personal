@@ -1,5 +1,5 @@
 const SAFE_TAG_RE = /^[\p{L}\p{N}._~@+&-]+(?: [\p{L}\p{N}._~@+&-]+)*$/u;
-const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9]|conin\$|conout\$)(\..*)?$/i;
 
 function hashTag(tag: string): string {
   let hash = 2166136261;
@@ -10,15 +10,52 @@ function hashTag(tag: string): string {
   return (hash >>> 0).toString(36);
 }
 
+function baseTagSlug(tag: string): string {
+  const original = String(tag ?? '');
+  const raw = original.trim();
+  const isSimpleSafe = raw.length > 0
+    && raw === original
+    && SAFE_TAG_RE.test(raw)
+    && raw === raw.toLowerCase()
+    && raw === raw.normalize('NFC')
+    && !WINDOWS_RESERVED.test(raw)
+    && !raw.endsWith('.');
+  if (isSimpleSafe) return raw;
+  const normalized = original.normalize('NFKC');
+  const base = Array.from(
+    normalized
+      .replace(/[^\p{L}\p{N}._~@+&-]+/gu, '-')
+      .replace(/^[-. ]+|[-. ]+$/g, ''),
+  ).slice(0, 48).join('') || 'tag';
+  return `${base}-${hashTag(original)}`;
+}
+
 export function tagSlug(tag: string): string {
-  const raw = String(tag ?? '').trim();
-  if (raw && SAFE_TAG_RE.test(raw) && !WINDOWS_RESERVED.test(raw) && !raw.endsWith('.')) {
-    return raw;
+  return baseTagSlug(tag);
+}
+
+export function buildTagSlugMap(tags: string[]): Map<string, string> {
+  const unique = [...new Set(tags)];
+  const base = new Map(unique.map((tag) => [tag, baseTagSlug(tag)] as const));
+  const groups = new Map<string, string[]>();
+  for (const [tag, slug] of base) {
+    const key = slug.toLowerCase();
+    const list = groups.get(key);
+    if (list) list.push(tag);
+    else groups.set(key, [tag]);
   }
-  const base = raw
-    .normalize('NFKC')
-    .replace(/[^\p{L}\p{N}._~@+&-]+/gu, '-')
-    .replace(/^[-. ]+|[-. ]+$/g, '')
-    .slice(0, 48) || 'tag';
-  return `${base}-${hashTag(raw)}`;
+  const result = new Map<string, string>();
+  for (const [tag, slug] of base) {
+    const group = groups.get(slug.toLowerCase()) ?? [tag];
+    result.set(tag, group.length > 1 ? `${slug}-${hashTag(tag)}` : slug);
+  }
+  const seen = new Set<string>();
+  for (const [tag, slug] of result) {
+    let candidate = slug;
+    let n = 0;
+    while (seen.has(candidate.toLowerCase())) candidate = `${slug}-${(++n).toString(36)}`;
+    seen.add(candidate.toLowerCase());
+    result.set(tag, candidate);
+  }
+  return result;
 }

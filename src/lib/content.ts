@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { withBase } from './paths';
 import { readingMinutes } from './reading-time';
-import { tagSlug } from './tags';
+import { buildTagSlugMap, tagSlug } from './tags';
 
 
 type Entry = CollectionEntry<'posts'> | CollectionEntry<'notes'>;
@@ -22,6 +22,7 @@ export type EntryView = {
 
 export type TagView = {
   tag: string;
+  slug: string;
   count: number;
   latest: Date;
   sample: EntryView;
@@ -37,7 +38,7 @@ function normalize(entry: Entry): EntryView {
     description: entry.data.description ?? '',
     href: withBase(entry.collection === 'posts' ? `/posts/${entry.id}/` : `/notes/${entry.id}/`),
     created: entry.data.created,
-    tags: entry.data.tags ?? [],
+    tags: [...new Set((entry.data.tags ?? []).map((tag) => tag.trim()).filter(Boolean))],
     type: entry.data.type ?? entry.collection,
     maturity: entry.data.maturity ?? 'seed',
     minutes: readingMinutes(entry.body ?? ''),
@@ -72,14 +73,19 @@ export function getTagStats(entries: EntryView[]): TagView[] {
       map.set(tag, [...(map.get(tag) ?? []), entry]);
     }
   }
+  const slugMap = buildTagSlugMap([...map.keys()]);
   return [...map.entries()]
-    .map(([tag, items]) => ({
-      tag,
-      count: items.length,
-      latest: items[0].created,
-      sample: items[0],
-      href: withBase(`/tags/${encodeURIComponent(tagSlug(tag))}/`),
-    }))
+    .map(([tag, items]) => {
+      const slug = slugMap.get(tag) ?? tagSlug(tag);
+      return {
+        tag,
+        slug,
+        count: items.length,
+        latest: items[0].created,
+        sample: items[0],
+        href: withBase(`/tags/${encodeURIComponent(slug)}/`),
+      };
+    })
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 

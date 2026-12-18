@@ -19,6 +19,23 @@
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/player.css">
 <style>body:not(.wf-ready) footer{visibility:hidden}</style>
 <noscript><style>footer{visibility:visible!important}</style></noscript>
+<script>
+  window.addEventListener('error', function (event) {
+    var target = event.target;
+    if (target && target.tagName === 'SCRIPT' && target.src && target.src.indexOf('/warframe-news/news.js') !== -1) {
+      document.body.classList.add('wf-ready');
+      var front = document.getElementById('front');
+      if (front && !front.innerHTML.trim()) front.innerHTML = '<div class="empty">动态数据加载失败，请刷新。</div>';
+    }
+  }, true);
+  setTimeout(function () {
+    if (document.body && !document.body.classList.contains('wf-ready')) {
+      document.body.classList.add('wf-ready');
+      var front = document.getElementById('front');
+      if (front && !front.innerHTML.trim()) front.innerHTML = '<div class="empty">动态数据加载失败，请刷新。</div>';
+    }
+  }, 4000);
+</script>
 </head>
 <body>
 <a class="skip-link" href="#front">跳到情报内容</a>
@@ -27,6 +44,7 @@
     <div class="mast-top">
       <a href="/soys-prime-personal/">← 返回 SOYS Prime Personal</a>
       <span id="dateline"></span>
+      <script>document.getElementById('dateline').textContent = new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });</script>
       <span>持续整理 · soys prime 译</span>
     </div>
     <h1>Warframe 情报站</h1>

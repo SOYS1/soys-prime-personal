@@ -16,10 +16,11 @@ const fmt = (d) => {
 function loadState() {
   try {
     const raw = localStorage.getItem(LS);
-    if (!raw) return {};
+    if (!raw) return Object.create(null);
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-  } catch (e) { return {}; }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return Object.create(null);
+    return Object.assign(Object.create(null), parsed);
+  } catch (e) { return Object.create(null); }
 }
 
 let posts = [];
@@ -32,10 +33,17 @@ function save() {
 }
 function st(id) {
   const key = String(id);
-  const cur = state[key];
+  const cur = Object.prototype.hasOwnProperty.call(state, key) ? state[key] : undefined;
   if (cur && typeof cur === 'object' && !Array.isArray(cur)) return cur;
   state[key] = {};
   return state[key];
+}
+function safeHttpUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  try {
+    const u = new URL(value.trim(), location.href);
+    return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : '';
+  } catch (e) { return ''; }
 }
 function deadline(p) {
   if (!p.deadlineAt) return '';
@@ -158,15 +166,28 @@ $('#copyBrief').onclick = async () => {
   try { await navigator.clipboard.writeText(md); $('#copyBrief').textContent = '已复制 ✓'; } catch (e) { prompt('复制下面的简报：', md); }
   setTimeout(() => $('#copyBrief').textContent = '复制简报给 Orca', 2000);
 };
-$('#dateline').textContent = new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
 fetch(new URL('data/posts.json', BASE)).then(r => {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }).then(d => {
   const raw = d && Array.isArray(d.posts) ? d.posts : null;
   if (!raw) throw new Error('invalid posts.json');
-  posts = raw.filter(p => p && p.id != null && typeof p.titleZh === 'string');
-  const cats = ['全部', ...new Set(posts.map(p => p.category).filter(Boolean))];
+  posts = raw
+    .filter(p => p && p.id != null && typeof p.titleZh === 'string' && typeof p.category === 'string' && safeHttpUrl(p.sourceUrl))
+    .map(p => {
+      const id = String(p.id).trim().replace(/\s+/g, '-');
+      const imageUrl = safeHttpUrl(p.imageUrl);
+      return {
+        ...p,
+        id,
+        category: p.category.trim(),
+        sourceUrl: safeHttpUrl(p.sourceUrl),
+        imageUrl: imageUrl || null,
+        imageCaption: imageUrl && typeof p.imageCaption === 'string' ? p.imageCaption : '',
+      };
+    })
+    .filter(p => p.id);
+  const cats = ['全部', ...new Set(posts.map(p => p.category).filter(c => c && c !== '全部'))];
   $('#cats').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" class="${c === cat ? 'on' : ''}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
   document.querySelectorAll('#cats button').forEach(b => b.onclick = () => {
     cat = b.dataset.cat;

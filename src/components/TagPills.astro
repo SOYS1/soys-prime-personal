@@ -1,15 +1,16 @@
 ---
 import { withBase } from '../lib/paths';
-import { tagSlug } from '../lib/tags';
+import { buildTagSlugMap, tagSlug } from '../lib/tags';
 
 interface Props {
   tags: string[];
 }
 
 const { tags } = Astro.props;
+const slugMap = buildTagSlugMap(tags);
 ---
 {tags.length > 0 && (
   <ul class="tags">
-    {tags.map((tag) => <li><a href={withBase(`/tags/${encodeURIComponent(tagSlug(tag))}/`)}>#{tag}</a></li>)}
+    {tags.map((tag) => <li><a href={withBase(`/tags/${encodeURIComponent(slugMap.get(tag) ?? tagSlug(tag))}/`)}>#{tag}</a></li>)}
   </ul>
 )}

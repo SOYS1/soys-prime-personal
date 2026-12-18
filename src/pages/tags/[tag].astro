@@ -6,12 +6,11 @@ import ArticleCard from '../../components/ArticleCard.astro';
 import TagPills from '../../components/TagPills.astro';
 import { getAllEntries, getTagStats } from '../../lib/content';
 import { withBase } from '../../lib/paths';
-import { tagSlug } from '../../lib/tags';
 
 export async function getStaticPaths() {
   const entries = await getAllEntries();
   const tags = getTagStats(entries);
-  return tags.map((tag) => ({ params: { tag: tagSlug(tag.tag) }, props: { tag } }));
+  return tags.map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
 }
 
 const { tag } = Astro.props;

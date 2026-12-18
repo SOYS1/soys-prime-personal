@@ -17,7 +17,9 @@
   const resolveSrc = s => {
     const v = String(s || '').trim();
     if (!v) return '';
-    return isHttp(v) ? v : new URL(v.replace(/^\.?\//, ''), BASE).href;
+    if (isHttp(v)) return v;
+    if (v.startsWith('/')) return new URL(v, location.origin).href;
+    return new URL(v.replace(/^\.?\//, ''), BASE).href;
   };
 
   function loadSaved() {
@@ -50,6 +52,7 @@
   let desiredPosition = Number.isFinite(savedRaw.position) && savedRaw.position > 0 ? savedRaw.position : 0;
   let wantResume = !!savedRaw.wasPlaying && idx >= 0;
   let saved = {};
+  let userInteracted = false;
 
   const audio = new Audio();
   audio.preload = 'metadata';
@@ -141,16 +144,21 @@
   }
   function handlePlayError(err, token) {
     if (token !== undefined && token !== playToken) return;
-    setPlayButton(false);
+    restorePending = false;
+    cancelPendingResume();
     if (err && err.name === 'NotAllowedError') {
+      setPlayButton(false);
       showNow('点播放继续：');
     } else {
       desiredPosition = 0;
       resetProgressUi();
+      try { audio.pause(); } catch (e) {}
+      setPlayButton(false);
       showPlaybackError('无法播放：');
     }
   }
   function startPlayback() {
+    userInteracted = true;
     restorePending = false;
     const token = ++playToken;
     const p = audio.play();
@@ -168,6 +176,7 @@
   }
   function playAt(i, position) {
     if (!queue.length) return;
+    userInteracted = true;
     const len = queue.length;
     idx = ((Math.trunc(i) % len) + len) % len;
     const t = queue[idx];
@@ -229,6 +238,7 @@
     if (audio.paused || restorePending) {
       startPlayback();
     } else {
+      userInteracted = true;
       ++playToken;
       restorePending = false;
       audio.pause();
@@ -261,13 +271,17 @@
     if (Date.now() - lastSave > 3000) { lastSave = Date.now(); persist(); }
   };
   audio.onended = () => next(true);
-  audio.onpause = persist;
+  audio.onpause = () => { setPlayButton(false); persist(); };
+  audio.onplay = () => setPlayButton(true);
   audio.addEventListener('error', () => {
     if (!audio.src) return;
-    setPlayButton(false);
     restorePending = false;
+    clearSeekHandler();
+    cancelPendingResume();
     desiredPosition = 0;
     resetProgressUi();
+    try { audio.pause(); } catch (e) {}
+    setPlayButton(false);
     showPlaybackError('无法播放：');
   });
   window.addEventListener('beforeunload', persist);
@@ -289,6 +303,7 @@
 
   function restore() {
     if (idx < 0 || !queue[idx]) return;
+    setPlayButton(false);
     const t = queue[idx];
     const restorePos = Number.isFinite(savedRaw.position) && savedRaw.position > 0 ? savedRaw.position : 0;
     const tToken = ++trackToken;
@@ -297,8 +312,10 @@
     cancelPendingResume();
     desiredPosition = restorePos;
     audio.src = t.src;
+    let metaApplied = false;
     seekHandler = function h() {
-      if (tToken !== trackToken) return;
+      if (metaApplied || tToken !== trackToken) return;
+      metaApplied = true;
       clearSeekHandler();
       const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
       const pos = dur ? Math.min(restorePos, Math.max(0, dur - 0.25)) : restorePos;
@@ -306,38 +323,40 @@
       desiredPosition = pos;
       $('wf-time').textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
       if (audio.duration && Number.isFinite(audio.duration)) $('wf-seek').value = audio.currentTime / audio.duration * 100;
+      if (wantResume && !userInteracted && token === playToken) {
+        restorePending = true;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (token !== playToken) return;
+            restorePending = false;
+            setPlayButton(true);
+            showNow();
+          }).catch(err => {
+            if (token !== playToken) return;
+            restorePending = false;
+            setPlayButton(false);
+            if (err && err.name === 'NotAllowedError') {
+              showNow('点任意处继续：');
+              pendingResume = (e) => {
+                if (e && e.target && e.target.closest && e.target.closest('#wf-play')) { cancelPendingResume(); return; }
+                cancelPendingResume();
+                startPlayback();
+              };
+              document.addEventListener('pointerdown', pendingResume);
+            } else {
+              desiredPosition = 0;
+              resetProgressUi();
+              try { audio.pause(); } catch (e) {}
+              showPlaybackError('无法播放：');
+            }
+          });
+        }
+      }
     };
     audio.addEventListener('loadedmetadata', seekHandler);
     showNow(wantResume ? '上次听到：' : '');
-    if (wantResume) {
-      restorePending = true;
-      const p = audio.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          if (token !== playToken) return;
-          restorePending = false;
-          setPlayButton(true);
-          showNow();
-        }).catch(err => {
-          if (token !== playToken) return;
-          restorePending = false;
-          setPlayButton(false);
-          if (err && err.name === 'NotAllowedError') {
-            showNow('点任意处继续：');
-            pendingResume = (e) => {
-              if (e && e.target && e.target.closest && e.target.closest('#wf-play')) { cancelPendingResume(); return; }
-              cancelPendingResume();
-              startPlayback();
-            };
-            document.addEventListener('pointerdown', pendingResume);
-          } else {
-            desiredPosition = 0;
-            resetProgressUi();
-            showPlaybackError('无法播放：');
-          }
-        });
-      }
-    }
+    if (audio.readyState >= 1) seekHandler();
   }
 
   function stopPlaybackForLibraryChange() {
@@ -355,6 +374,7 @@
   }
 
   function syncQueueAfterLibraryChange() {
+    userInteracted = true;
     const visible = allTracks();
     if (!visible.length) {
       queue = [];
@@ -398,6 +418,8 @@
           focusKey = { type: 'track', title: active.dataset.title, album: active.dataset.albumName };
         } else if (active.dataset && active.dataset.hide) {
           focusKey = { type: 'hide', key: active.dataset.hide };
+        } else if (active.dataset && active.dataset.album !== undefined) {
+          focusKey = { type: 'album', album: active.dataset.album };
         } else if (active.dataset && active.dataset.delLocal !== undefined) {
           focusKey = { type: 'delLocal', index: active.dataset.delLocal };
         } else if (active.id) {
@@ -488,6 +510,8 @@
           target = [...panel.querySelectorAll('.track-play')].find(b => b.dataset.title === focusKey.title && b.dataset.albumName === focusKey.album) || null;
         } else if (focusKey.type === 'hide') {
           target = [...panel.querySelectorAll('[data-hide]')].find(b => b.dataset.hide === focusKey.key) || null;
+        } else if (focusKey.type === 'album') {
+          target = [...panel.querySelectorAll('[data-album]')].find(b => b.dataset.album === focusKey.album) || null;
         } else if (focusKey.type === 'delLocal') {
           target = panel.querySelector('[data-del-local="' + focusKey.index + '"]');
         } else if (focusKey.type === 'id') {
@@ -504,6 +528,7 @@
     panel.classList.toggle('hidden', !open);
     panel.setAttribute('aria-hidden', String(!open));
     $('wf-list').setAttribute('aria-expanded', String(open));
+    $('wf-list').setAttribute('aria-label', open ? '关闭歌单' : '打开歌单');
     if (open) renderPanel();
   }
   $('wf-list').onclick = () => setPanelOpen(panel.classList.contains('hidden'));
@@ -535,12 +560,14 @@
   }).then(d => {
     albums = normalizeAlbums(d);
     reconcileQueue();
-    restore();
+    if (!userInteracted) restore();
     renderPanel();
   }).catch(() => {
     albums = [];
-    reconcileQueue();
-    restore();
+    if (!userInteracted) {
+      reconcileQueue();
+      restore();
+    }
     renderPanel();
   });
 })();

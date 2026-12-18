@@ -6,7 +6,7 @@ const noteSchema = z.object({
   description: z.string().optional(),
   status: z.enum(['draft', 'published', 'archived']).default('published'),
   created: z.coerce.date(),
-  tags: z.array(z.string()).default([]),
+  tags: z.array(z.string()).default([]).transform((tags) => [...new Set(tags.map((tag) => tag.trim()).filter(Boolean))]),
   maturity: z.enum(['seed', 'growing', 'evergreen']).default('seed'),
   aliases: z.array(z.string()).default([]),
   type: z.enum(['note', 'post', 'journal', 'index', 'guide']).default('note'),
