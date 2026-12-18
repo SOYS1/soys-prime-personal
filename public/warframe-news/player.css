@@ -40,5 +40,10 @@
   #wf-list{order:5;padding:6px 8px}
   #wf-panel{bottom:104px;max-height:55vh}
 }
+@media(max-width:380px){
+  #wf-player .row{gap:4px}
+  #wf-player button{font-size:13px;padding:6px 6px}
+  #wf-seek{flex:1 1 30px;min-width:28px}
+}
 body{padding-bottom:96px}
 @media(max-width:720px){body{padding-bottom:116px}}

@@ -172,6 +172,7 @@ fetch(new URL('data/posts.json', BASE)).then(r => {
 }).then(d => {
   const raw = d && Array.isArray(d.posts) ? d.posts : null;
   if (!raw) throw new Error('invalid posts.json');
+  const usedIds = new Set();
   posts = raw
     .filter(p => p && p.id != null && typeof p.titleZh === 'string' && typeof p.category === 'string' && safeHttpUrl(p.sourceUrl))
     .map(p => {
@@ -186,7 +187,14 @@ fetch(new URL('data/posts.json', BASE)).then(r => {
         imageCaption: imageUrl && typeof p.imageCaption === 'string' ? p.imageCaption : '',
       };
     })
-    .filter(p => p.id);
+    .filter(p => p.id)
+    .map(p => {
+      let id = p.id;
+      let n = 2;
+      while (usedIds.has(id)) id = p.id + '-' + (n++);
+      usedIds.add(id);
+      return id === p.id ? p : { ...p, id };
+    });
   const cats = ['全部', ...new Set(posts.map(p => p.category).filter(c => c && c !== '全部'))];
   $('#cats').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" class="${c === cat ? 'on' : ''}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
   document.querySelectorAll('#cats button').forEach(b => b.onclick = () => {

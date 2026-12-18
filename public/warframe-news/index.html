@@ -20,21 +20,21 @@
 <style>body:not(.wf-ready) footer{visibility:hidden}</style>
 <noscript><style>footer{visibility:visible!important}</style></noscript>
 <script>
+  function wfFail() {
+    if (!document.body) return;
+    document.body.classList.add('wf-ready');
+    var front = document.getElementById('front');
+    if (front && !front.innerHTML.trim()) front.innerHTML = '<div class="empty">动态数据加载失败，请刷新。</div>';
+  }
   window.addEventListener('error', function (event) {
     var target = event.target;
-    if (target && target.tagName === 'SCRIPT' && target.src && target.src.indexOf('/warframe-news/news.js') !== -1) {
-      document.body.classList.add('wf-ready');
-      var front = document.getElementById('front');
-      if (front && !front.innerHTML.trim()) front.innerHTML = '<div class="empty">动态数据加载失败，请刷新。</div>';
-    }
+    var scriptLoad = target && target.tagName === 'SCRIPT' && target.src && target.src.indexOf('/warframe-news/news.js') !== -1;
+    var scriptRuntime = event.filename && event.filename.indexOf('/warframe-news/news.js') !== -1;
+    if (scriptLoad || scriptRuntime) wfFail();
   }, true);
   setTimeout(function () {
-    if (document.body && !document.body.classList.contains('wf-ready')) {
-      document.body.classList.add('wf-ready');
-      var front = document.getElementById('front');
-      if (front && !front.innerHTML.trim()) front.innerHTML = '<div class="empty">动态数据加载失败，请刷新。</div>';
-    }
-  }, 4000);
+    if (document.body && !document.body.classList.contains('wf-ready')) wfFail();
+  }, 10000);
 </script>
 </head>
 <body>

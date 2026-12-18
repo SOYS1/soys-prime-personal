@@ -21,12 +21,12 @@ function isActive(href: string) {
       <a class="nav-link" href={withBase('/posts/')} aria-current={pathname.startsWith(withBase('/posts/')) ? 'page' : undefined}>文章</a>
       <a class="nav-link" href={withBase('/tags/')} aria-current={pathname.startsWith(withBase('/tags/')) ? 'page' : undefined}>标签</a>
       <a class="nav-link" href={withBase('/search/')} aria-current={pathname.startsWith(withBase('/search/')) ? 'page' : undefined}>搜索</a>
-      <a class="nav-link" href={withBase('/warframe-news/index.html')} aria-current={pathname.startsWith(withBase('/warframe-news/')) ? 'page' : undefined}>Warframe</a>
+      <a class="nav-link" href={withBase('/warframe-news/')} aria-current={pathname.startsWith(withBase('/warframe-news/')) ? 'page' : undefined}>Warframe</a>
     </nav>
   ) : (
     <nav class="main-nav" aria-label="主导航">
       {site.nav.map((item) => <a class="nav-link" href={withBase(item.href)} aria-current={isActive(withBase(item.href)) ? 'page' : undefined}>{item.label}</a>)}
-      <a class="nav-link" href={withBase('/warframe-news/index.html')} aria-current={pathname.startsWith(withBase('/warframe-news/')) ? 'page' : undefined}>Warframe</a>
+      <a class="nav-link" href={withBase('/warframe-news/')} aria-current={pathname.startsWith(withBase('/warframe-news/')) ? 'page' : undefined}>Warframe</a>
     </nav>
   )}
   <div class="header-actions"><a class="icon-link mobile-search" href={withBase('/search/')} aria-label="搜索">⌕</a><a class="icon-link" href={withBase(site.rss)} aria-label="RSS 订阅">RSS</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">☾</button></div>

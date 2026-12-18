@@ -38,6 +38,8 @@ npm run preview
 
 GitHub Pages：Settings → Pages → Build and deployment 选择 GitHub Actions，推送 `main` 后由 `.github/workflows/deploy.yml` 构建并部署。
 
+> 说明：`public/robots.txt` 会发布到 `/soys-prime-personal/robots.txt`；GitHub Pages 项目页的爬虫默认读取域名根 `/robots.txt`，如需根级生效需在用户站点仓库提供。
+
 网址：<https://soys1.github.io/soys-prime-personal/>
 
 SOYS = Sunset Over Yellow Springs.

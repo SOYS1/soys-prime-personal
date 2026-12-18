@@ -6,7 +6,7 @@ import { site } from '../lib/site';
 import { withBase } from '../lib/paths';
 ---
 <BaseLayout title="关于" description="关于 soys">
-  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
   <div class="simple-page">
     <div class="eyebrow">ABOUT / SOYS</div>
     <h1 class="page-title">关于 soys</h1>
@@ -35,7 +35,7 @@ import { withBase } from '../lib/paths';
       <article class="about-card">
         <span class="about-number">04</span>
         <h2>继续探索</h2>
-        <p><a href={withBase('/posts/')}>读文章</a> · <a href={withBase('/tags/')}>看主题</a> · <a href={withBase('/search/')}>搜索知识库</a> · <a href={withBase('/rss.xml')}>RSS 订阅</a> · <a href={withBase('/warframe-news/index.html')}>Warframe 情报站</a></p>
+        <p><a href={withBase('/posts/')}>读文章</a> · <a href={withBase('/tags/')}>看主题</a> · <a href={withBase('/search/')}>搜索知识库</a> · <a href={withBase('/rss.xml')}>RSS 订阅</a> · <a href={withBase('/warframe-news/')}>Warframe 情报站</a></p>
       </article>
     </section>
   </div>

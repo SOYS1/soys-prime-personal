@@ -13,8 +13,10 @@ function hashTag(tag: string): string {
 function baseTagSlug(tag: string): string {
   const original = String(tag ?? '');
   const raw = original.trim();
+  const rawChars = Array.from(raw);
   const isSimpleSafe = raw.length > 0
     && raw === original
+    && rawChars.length <= 48
     && SAFE_TAG_RE.test(raw)
     && raw === raw.toLowerCase()
     && raw === raw.normalize('NFC')
@@ -22,11 +24,12 @@ function baseTagSlug(tag: string): string {
     && !raw.endsWith('.');
   if (isSimpleSafe) return raw;
   const normalized = original.normalize('NFKC');
-  const base = Array.from(
-    normalized
-      .replace(/[^\p{L}\p{N}._~@+&-]+/gu, '-')
-      .replace(/^[-. ]+|[-. ]+$/g, ''),
-  ).slice(0, 48).join('') || 'tag';
+  const reservedStem = /^(con|prn|aux|nul|com[1-9]|lpt[1-9]|conin\$|conout\$)(?:\.|$)/i.test(raw);
+  let cleaned = normalized
+    .replace(/[^\p{L}\p{N}._~@+&-]+/gu, '-')
+    .replace(/^[-. ]+|[-. ]+$/g, '');
+  if (reservedStem) cleaned = cleaned.replace(/\./g, '-');
+  const base = Array.from(cleaned).slice(0, 48).join('') || 'tag';
   return `${base}-${hashTag(original)}`;
 }
 

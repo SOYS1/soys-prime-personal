@@ -66,6 +66,11 @@ export async function getAllEntries(): Promise<EntryView[]> {
   return [...posts, ...notes].sort((a, b) => b.created.getTime() - a.created.getTime());
 }
 
+export async function getGlobalTagSlugMap(): Promise<Map<string, string>> {
+  const entries = await getAllEntries();
+  return buildTagSlugMap([...new Set(entries.flatMap((entry) => entry.tags))]);
+}
+
 export function getTagStats(entries: EntryView[]): TagView[] {
   const map = new Map<string, EntryView[]>();
   for (const entry of entries) {

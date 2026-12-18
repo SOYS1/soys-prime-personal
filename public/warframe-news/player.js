@@ -53,6 +53,9 @@
   let wantResume = !!savedRaw.wasPlaying && idx >= 0;
   let saved = {};
   let userInteracted = false;
+  let playlistFailed = false;
+  let playlistLoaded = false;
+  let pendingPlay = null;
 
   const audio = new Audio();
   audio.preload = 'metadata';
@@ -82,6 +85,13 @@
   panel.setAttribute('aria-hidden', 'true');
   document.body.appendChild(panel);
   const $ = id => document.getElementById(id);
+  function positionPanel() {
+    const h = bar.getBoundingClientRect().height;
+    const base = window.innerWidth <= 720 ? 104 : 70;
+    panel.style.bottom = Math.max(base, Math.ceil(h + 12)) + 'px';
+  }
+  positionPanel();
+  window.addEventListener('resize', positionPanel);
 
   function setPlayButton(playing) {
     const btn = $('wf-play');
@@ -161,6 +171,9 @@
     userInteracted = true;
     restorePending = false;
     const token = ++playToken;
+    if (audio.error) {
+      try { audio.load(); } catch (e) {}
+    }
     const p = audio.play();
     if (p && typeof p.then === 'function') {
       p.then(() => {
@@ -231,11 +244,14 @@
     cancelPendingResume();
     if (!audio.src || idx < 0) {
       if (!queue.length) queue = allTracks();
-      if (!queue.length) return;
+      if (!queue.length) {
+        if (!playlistLoaded) pendingPlay = 'play';
+        return;
+      }
       playAt(idx >= 0 ? idx : 0, desiredPosition);
       return;
     }
-    if (audio.paused || restorePending) {
+    if (audio.paused || restorePending || audio.error) {
       startPlayback();
     } else {
       userInteracted = true;
@@ -246,9 +262,18 @@
       persist();
     }
   };
-  $('wf-next').onclick = () => next(false);
+  $('wf-next').onclick = () => {
+    if (!queue.length) {
+      if (!playlistLoaded) pendingPlay = 'next';
+      return;
+    }
+    next(false);
+  };
   $('wf-prev').onclick = () => {
-    if (!queue.length) return;
+    if (!queue.length) {
+      if (!playlistLoaded) pendingPlay = 'prev';
+      return;
+    }
     playAt(idx < 0 ? queue.length - 1 : idx - 1);
   };
   $('wf-mode').onclick = () => {
@@ -415,7 +440,9 @@
       let focusKey = null;
       if (active && panel.contains(active)) {
         if (active.classList && active.classList.contains('track-play')) {
-          focusKey = { type: 'track', title: active.dataset.title, album: active.dataset.albumName };
+          focusKey = active.dataset && active.dataset.queueIndex !== undefined
+            ? { type: 'queue', index: active.dataset.queueIndex }
+            : { type: 'track', title: active.dataset.title, album: active.dataset.albumName };
         } else if (active.dataset && active.dataset.hide) {
           focusKey = { type: 'hide', key: active.dataset.hide };
         } else if (active.dataset && active.dataset.album !== undefined) {
@@ -427,7 +454,10 @@
         }
       }
       const visible = allTracks();
-      const total = visible.length;
+      const fallbackTracks = (playlistFailed || userInteracted)
+        ? queue.map((t, i) => ({ t, i })).filter(({ t }) => !visible.some(v => v.src === t.src && v.title === t.title && v.album === t.album))
+        : [];
+      const total = visible.length + fallbackTracks.length;
       let html = '<h2>🎵 情报站歌单</h2><p class="sub">边看报纸边听；记住上次进度，下次进来接着听。</p>'
         + '<div class="toolbar"><button id="wf-all" type="button">▶ 播放全部</button><button id="wf-shuffle" type="button">🔀 随机播放全部</button></div>';
       if (!total) {
@@ -444,6 +474,15 @@
             return '<div class="track' + (playing ? ' playing' : '') + '"><button type="button" class="track-play" data-title="' + esc(t.title) + '" data-album-name="' + esc(a.name) + '"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + (t.artist ? ' <small>' + esc(t.artist) + '</small>' : '') + '</span></button><button type="button" class="del" data-hide="' + esc(a.name + '/' + t.title) + '">隐藏</button></div>';
           }).join('') + '</div>';
       });
+      if (fallbackTracks.length) {
+        const fallbackTitle = playlistFailed ? '上次播放队列' : '当前播放队列';
+        const fallbackNote = playlistFailed ? '歌单加载失败，以下为上次保存的队列' : '当前队列与最新歌单不一致，保留正在播放的曲目';
+        html += '<div class="album"><h3>' + fallbackTitle + '</h3><div class="artist">' + fallbackNote + '</div>'
+          + fallbackTracks.map(({ t, i }) => {
+              const playing = i === idx;
+              return '<div class="track' + (playing ? ' playing' : '') + '"><button type="button" class="track-play" data-queue-index="' + i + '"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + (t.artist ? ' <small>' + esc(t.artist) + '</small>' : '') + '</span></button></div>';
+            }).join('') + '</div>';
+      }
       if (local.added.length) {
         html += '<div class="album"><h3>本地添加</h3><div class="artist">只存在这台浏览器</div>'
           + local.added.map((t, i) => {
@@ -473,6 +512,11 @@
       });
       panel.querySelectorAll('.track-play').forEach(btn => {
         btn.onclick = () => {
+          if (btn.dataset.queueIndex !== undefined) {
+            const qi = Number(btn.dataset.queueIndex);
+            if (Number.isInteger(qi) && qi >= 0 && qi < queue.length) playAt(qi);
+            return;
+          }
           queue = allTracks();
           const i = queue.findIndex(t => t.title === btn.dataset.title && t.album === btn.dataset.albumName);
           if (i < 0) return;
@@ -508,6 +552,8 @@
         let target = null;
         if (focusKey.type === 'track') {
           target = [...panel.querySelectorAll('.track-play')].find(b => b.dataset.title === focusKey.title && b.dataset.albumName === focusKey.album) || null;
+        } else if (focusKey.type === 'queue') {
+          target = panel.querySelector('[data-queue-index="' + focusKey.index + '"]');
         } else if (focusKey.type === 'hide') {
           target = [...panel.querySelectorAll('[data-hide]')].find(b => b.dataset.hide === focusKey.key) || null;
         } else if (focusKey.type === 'album') {
@@ -529,7 +575,10 @@
     panel.setAttribute('aria-hidden', String(!open));
     $('wf-list').setAttribute('aria-expanded', String(open));
     $('wf-list').setAttribute('aria-label', open ? '关闭歌单' : '打开歌单');
-    if (open) renderPanel();
+    if (open) {
+      positionPanel();
+      renderPanel();
+    }
   }
   $('wf-list').onclick = () => setPanelOpen(panel.classList.contains('hidden'));
   document.addEventListener('keydown', e => {
@@ -558,11 +607,31 @@
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(d => {
+    playlistFailed = false;
+    playlistLoaded = true;
     albums = normalizeAlbums(d);
-    reconcileQueue();
-    if (!userInteracted) restore();
+    if (pendingPlay) {
+      const action = pendingPlay;
+      pendingPlay = null;
+      userInteracted = true;
+      queue = allTracks();
+      if (queue.length) {
+        if (action === 'prev') playAt(queue.length - 1);
+        else playAt(0);
+      } else {
+        renderPanel();
+      }
+      return;
+    }
+    if (!userInteracted) {
+      reconcileQueue();
+      restore();
+    }
     renderPanel();
   }).catch(() => {
+    playlistFailed = true;
+    playlistLoaded = true;
+    pendingPlay = null;
     albums = [];
     if (!userInteracted) {
       reconcileQueue();
