@@ -75,6 +75,7 @@
     <button id="wf-mode" type="button" title="播放模式" aria-label="播放模式">顺序</button>
     <input id="wf-vol" type="range" min="0" max="100" value="${Math.round(audio.volume * 100)}" title="音量" aria-label="音量">
     <button id="wf-list" type="button" title="歌单" aria-label="打开歌单" aria-expanded="false" aria-controls="wf-panel">歌单</button>
+    <button id="wf-retry" type="button" title="重试歌单" aria-label="重试歌单" class="hidden">重试</button>
   </div>`;
   document.body.appendChild(bar);
   const panel = document.createElement('div');
@@ -127,6 +128,19 @@
     local.added.forEach(t => list.push({ title: t.title, artist: t.artist || '', album: '本地添加', src: resolveSrc(t.src), local: true }));
     return list;
   }
+  function mergeTracks(...groups) {
+    const out = [];
+    const seen = new Set();
+    for (const group of groups) {
+      for (const t of group || []) {
+        const key = [t.src, t.title, t.album].join('|');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(t);
+      }
+    }
+    return out;
+  }
   function showNow(prefix) {
     const t = queue[idx];
     if (!t) {
@@ -139,6 +153,16 @@
     const t = queue[idx];
     if (!t) { $('wf-now').innerHTML = '⚠️ 音频加载失败'; return; }
     $('wf-now').innerHTML = '⚠️ ' + (prefix || '无法播放：') + esc(t.title) + '<small>' + esc((t.artist ? t.artist + ' · ' : '') + t.album) + '</small>';
+  }
+  function showPlaylistFailureNote() {
+    const now = $('wf-now');
+    if (!now) return;
+    const t = queue[idx];
+    if (t) {
+      now.innerHTML = '🎵 ' + esc(t.title) + '<small>歌单加载失败，已保留上次队列</small>';
+    } else {
+      now.innerHTML = '⚠️ 歌单加载失败，请刷新重试<small>点「歌单」查看说明或点「重试」</small>';
+    }
   }
 
   let playToken = 0;
@@ -459,14 +483,13 @@
         : [];
       const total = visible.length + fallbackTracks.length;
       let html = '<h2>🎵 情报站歌单</h2><p class="sub">边看报纸边听；记住上次进度，下次进来接着听。</p>'
-        + '<div class="toolbar"><button id="wf-all" type="button">▶ 播放全部</button><button id="wf-shuffle" type="button">🔀 随机播放全部</button></div>';
-      if (!total) {
-        if (playlistFailed) {
-          html += '<p><b>歌单加载失败。</b>请刷新页面重试，或使用下方“临时加歌”。</p>';
-        } else {
-          html += '<p><b>还没有歌。</b>把音频上传到仓库 <code>public/warframe-news/music/</code> 下按专辑建文件夹，再编辑 <code>public/warframe-news/music/playlist.json</code> 登记：</p>'
-            + '<pre>{"albums":[{"name":"Tau 原声带","artist":"Warframe","tracks":[\n {"title":"Lifeline","file":"tau-ost/lifeline.mp3"}\n]}]}</pre>';
-        }
+        + '<div class="toolbar"><button id="wf-all" type="button">▶ 播放全部</button><button id="wf-shuffle" type="button">🔀 随机播放全部</button><button id="wf-retry-panel" type="button">重试歌单</button></div>';
+      if (playlistFailed) {
+        html += '<p><b>歌单加载失败。</b>可点「重试歌单」，或使用下方「临时加歌」。' + (queue.length ? '当前显示上次保存队列。' : '') + '</p>';
+      }
+      if (!total && !playlistFailed) {
+        html += '<p><b>还没有歌。</b>把音频上传到仓库 <code>public/warframe-news/music/</code> 下按专辑建文件夹，再编辑 <code>public/warframe-news/music/playlist.json</code> 登记：</p>'
+          + '<pre>{"albums":[{"name":"Tau 原声带","artist":"Warframe","tracks":[\n {"title":"Lifeline","file":"tau-ost/lifeline.mp3"}\n]}]}</pre>';
       }
       albums.forEach(a => {
         const tracks = (a.tracks || []).filter(t => !local.hidden.includes(a.name + '/' + t.title));
@@ -483,7 +506,7 @@
         const fallbackNote = playlistFailed ? '歌单加载失败，以下为上次保存的队列' : '当前队列与最新歌单不一致，保留正在播放的曲目';
         html += '<div class="album"><h3>' + fallbackTitle + '</h3><div class="artist">' + fallbackNote + '</div>'
           + fallbackTracks.map(({ t, i }) => {
-              const playing = i === idx;
+              const playing = !audio.paused && idx >= 0 && i === idx;
               return '<div class="track' + (playing ? ' playing' : '') + '"><button type="button" class="track-play" data-queue-index="' + i + '"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + (t.artist ? ' <small>' + esc(t.artist) + '</small>' : '') + '</span></button></div>';
             }).join('') + '</div>';
       }
@@ -491,7 +514,7 @@
         html += '<div class="album"><h3>本地添加</h3><div class="artist">只存在这台浏览器</div>'
           + local.added.map((t, i) => {
             const src = resolveSrc(t.src);
-            const playing = idx >= 0 && queue[idx] && queue[idx].local && queue[idx].album === '本地添加' && queue[idx].title === t.title && queue[idx].src === src;
+            const playing = idx >= 0 && queue[idx] && queue[idx].album === '本地添加' && queue[idx].title === t.title && queue[idx].src === src;
             return '<div class="track' + (playing ? ' playing' : '') + '"><button type="button" class="track-play" data-title="' + esc(t.title) + '" data-album-name="本地添加"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + '</span></button><button type="button" class="del" data-del-local="' + i + '">删除</button></div>';
           }).join('') + '</div>';
       }
@@ -500,7 +523,7 @@
         + '<button id="wf-add" type="button">添加</button> <button id="wf-unhide" type="button">恢复隐藏曲目</button></div>';
       panel.innerHTML = html;
       panel.querySelector('#wf-all').onclick = () => {
-        const tracks = allTracks();
+        const tracks = mergeTracks(playlistFailed ? queue : [], allTracks());
         if (tracks.length) queue = tracks;
         if (!queue.length) return;
         mode = 'seq';
@@ -508,13 +531,21 @@
         playAt(0);
       };
       panel.querySelector('#wf-shuffle').onclick = () => {
-        const tracks = allTracks();
+        const tracks = mergeTracks(playlistFailed ? queue : [], allTracks());
         if (tracks.length) queue = tracks;
         if (!queue.length) return;
         mode = 'shuffle';
         modeLabel();
         playAt(Math.floor(Math.random() * queue.length));
       };
+      const retryPlaylist = () => {
+        panel.querySelector('#wf-retry-panel')?.setAttribute('disabled', 'disabled');
+        $('wf-retry')?.classList.add('hidden');
+        loadPlaylist();
+      };
+      panel.querySelector('#wf-retry-panel').onclick = retryPlaylist;
+      panel.querySelector('#wf-retry-panel').disabled = !playlistFailed;
+      panel.querySelector('#wf-retry-panel').style.display = playlistFailed ? '' : 'none';
       panel.querySelectorAll('[data-album]').forEach(b => b.onclick = () => {
         queue = allTracks().filter(t => t.album === b.dataset.album);
         if (!queue.length) return;
@@ -593,6 +624,7 @@
     }
   }
   $('wf-list').onclick = () => setPanelOpen(panel.classList.contains('hidden'));
+  $('wf-retry').onclick = () => loadPlaylist();
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
       setPanelOpen(false);
@@ -615,39 +647,41 @@
     }).filter(Boolean);
   }
 
-  fetch(new URL('music/playlist.json', BASE)).then(r => {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }).then(d => {
-    playlistFailed = false;
-    playlistLoaded = true;
-    albums = normalizeAlbums(d);
-    if (pendingPlay) {
-      const action = pendingPlay;
-      pendingPlay = null;
-      userInteracted = true;
-      queue = allTracks();
-      if (queue.length) {
-        if (action === 'prev') playAt(queue.length - 1);
-        else playAt(0);
-      } else {
-        renderPanel();
+  function loadPlaylist() {
+    fetch(new URL('music/playlist.json', BASE)).then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(d => {
+      playlistFailed = false;
+      playlistLoaded = true;
+      albums = normalizeAlbums(d);
+      $('wf-retry')?.classList.add('hidden');
+      if (pendingPlay) {
+        const action = pendingPlay;
+        pendingPlay = null;
+        userInteracted = true;
+        queue = allTracks();
+        if (queue.length) {
+          if (action === 'prev') playAt(queue.length - 1);
+          else playAt(0);
+        } else {
+          renderPanel();
+        }
+        return;
       }
-      return;
-    }
-    if (!userInteracted) {
-      reconcileQueue();
-      restore();
-    }
-    renderPanel();
-  }).catch(() => {
-    playlistFailed = true;
-    playlistLoaded = true;
-    pendingPlay = null;
-    albums = [];
-    renderPanel();
-    if (!queue.length) {
-      $('wf-now').innerHTML = '⚠️ 歌单加载失败，请刷新重试<small>点「歌单」查看说明</small>';
-    }
-  });
+      if (!userInteracted) {
+        reconcileQueue();
+        restore();
+      }
+      renderPanel();
+    }).catch(() => {
+      playlistFailed = true;
+      playlistLoaded = true;
+      pendingPlay = null;
+      albums = [];
+      showPlaylistFailureNote();
+      renderPanel();
+    });
+  }
+  loadPlaylist();
 })();

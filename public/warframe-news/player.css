@@ -38,6 +38,7 @@
   #wf-time,#wf-vol{display:none}
   #wf-mode{order:4;padding:6px 8px}
   #wf-list{order:5;padding:6px 8px}
+  #wf-retry{display:none}
   #wf-panel{bottom:104px;max-height:55vh}
 }
 @media(max-width:380px){
