@@ -34,6 +34,7 @@ const canonicalURL = new URL(canonicalPath, Astro.site).href;
     {!noindex && <meta name="twitter:title" content={fullTitle} />}
     {!noindex && <meta name="twitter:description" content={description} />}
     <link rel="stylesheet" href={withBase('/styles.css')} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <script is:inline>
       try {
         const saved = localStorage.getItem('soys-theme');

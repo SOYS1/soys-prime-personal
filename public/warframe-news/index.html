@@ -14,8 +14,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Warframe 情报站 · SOYS Prime Personal">
 <meta name="twitter:description" content="纯 Warframe 动态报纸：中文翻译、视频价值星级、选题角度与站内音乐播放器。">
+<link rel="icon" type="image/svg+xml" href="/soys-prime-personal/favicon.svg">
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/news.css">
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/player.css">
+<style>body:not(.wf-ready) footer{visibility:hidden}</style>
+<noscript><style>footer{visibility:visible!important}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#front">跳到情报内容</a>
@@ -31,7 +34,11 @@
     <div class="rule-double"></div>
   </header>
 
-  <section class="briefing" id="briefing" aria-label="本期简报"></section>
+  <section class="briefing" id="briefing" aria-label="本期简报">
+    <div><b>— 条</b><span>本期动态 · 未读 — 条</span></div>
+    <div><b>—</b><span>最近截止</span></div>
+    <div><b>—</b><span>最值得拍</span></div>
+  </section>
 
   <div class="toolbar">
     <label class="sr-only" for="search">搜索动态、奖励、兑换码</label>
@@ -49,6 +56,7 @@
     <button id="copyBrief" class="stamp-btn" type="button">复制简报给 Orca</button>
   </div>
 
+  <noscript><div class="empty">Warframe 情报站需要启用 JavaScript 才能加载动态内容。</div></noscript>
   <main id="front"></main>
   <section id="guides" aria-label="编辑小攻略"></section>
   <section id="list" aria-label="动态列表"></section>

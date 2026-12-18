@@ -17,10 +17,12 @@
 #wf-panel .album{border-top:1px solid #c9b992;padding:12px 0}
 #wf-panel .album h3{margin:0 0 2px;font-size:18px}
 #wf-panel .artist{color:#6b5d45;font-size:13px}
-#wf-panel .track{display:flex;gap:10px;align-items:center;padding:7px 4px;cursor:pointer;border-bottom:1px dotted #c9b992}
+#wf-panel .track{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px dotted #c9b992}
 #wf-panel .track:hover{background:rgba(185,28,28,.07)}
 #wf-panel .track.playing{color:#b91c1c;font-weight:700}
-#wf-panel .track .t{flex:1}
+#wf-panel .track-play{display:flex;gap:10px;align-items:center;flex:1;min-width:0;background:transparent;border:0;padding:0;color:inherit;font:inherit;font-weight:inherit;text-align:left;cursor:pointer}
+#wf-panel .track-play:hover{background:transparent;color:inherit}
+#wf-panel .track-play .t{flex:1;min-width:0}
 #wf-panel .track small{color:#6b5d45}
 #wf-panel .del{font-size:12px;padding:2px 9px}
 #wf-panel code{background:#e7dcc0;padding:1px 6px}

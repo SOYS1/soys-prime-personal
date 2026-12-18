@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { withBase } from './paths';
 import { readingMinutes } from './reading-time';
+import { tagSlug } from './tags';
 
 
 type Entry = CollectionEntry<'posts'> | CollectionEntry<'notes'>;
@@ -77,7 +78,7 @@ export function getTagStats(entries: EntryView[]): TagView[] {
       count: items.length,
       latest: items[0].created,
       sample: items[0],
-      href: withBase(`/tags/${encodeURIComponent(tag)}/`),
+      href: withBase(`/tags/${encodeURIComponent(tagSlug(tag))}/`),
     }))
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }

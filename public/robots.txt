@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /soys-prime-personal/
+Sitemap: https://soys1.github.io/soys-prime-personal/sitemap-index.xml

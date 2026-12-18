@@ -19,11 +19,14 @@ a{color:inherit}
 .briefing div{padding:14px 16px;border-right:1px solid var(--line)}
 .briefing div:last-child{border-right:none}
 .briefing b{font-size:26px;display:block}
-.briefing span{color:var(--muted);font-size:13px}
+.briefing span{color:var(--muted);font-size:13px;display:block;min-height:45px}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:22px;font-size:14px}
 .toolbar input[type=search]{flex:1 1 220px;padding:9px 12px;background:#fff8e7;border:1px solid var(--line);font:inherit}
 .toolbar select{padding:8px;background:#fff8e7;border:1px solid var(--line);font:inherit}
 .cats{display:flex;gap:6px;flex-wrap:wrap}
+.toolbar .cats{flex:1 1 100%;order:2;min-height:34px}
+@media(max-width:768px){.toolbar .cats{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}}
+@media(max-width:768px){.toolbar .cats button{flex:0 0 auto}}
 .cats button,.stamp-btn{background:transparent;border:1.5px solid var(--line);padding:6px 13px;cursor:pointer;font:inherit;font-weight:700}
 .cats button.on{background:var(--ink);color:var(--paper)}
 .stamp-btn{color:var(--red);border-color:var(--red);transform:rotate(-1deg)}

@@ -54,7 +54,7 @@ function actions(p) {
   const open = openIds.has(String(p.id));
   const bodyLabel = open ? '收起正文' : (p.depth === 'full' ? '看全文翻译' : '看要点');
   return `<div class="actions">
-    <button type="button" data-act="body" data-id="${esc(p.id)}" aria-expanded="${open}">${bodyLabel}</button>
+    <button type="button" data-act="body" data-id="${esc(p.id)}" aria-expanded="${open}" aria-controls="body-${esc(p.id)}">${bodyLabel}</button>
     <button type="button" data-act="fav" data-id="${esc(p.id)}" class="${s.fav ? 'on' : ''}">${s.fav ? '★ 已收藏' : '收藏'}</button>
     <button type="button" data-act="read" data-id="${esc(p.id)}" class="${s.read ? 'on' : ''}">${s.read ? '已读' : '标记已读'}</button>
     <button type="button" data-act="done" data-id="${esc(p.id)}" class="${s.done ? 'on' : ''}">${s.done ? '已做视频' : '标记已做视频'}</button>
@@ -124,24 +124,33 @@ function render() {
     ${fig(p)}<p>${esc(p.summaryZh)}</p>${angle(p)}${actions(p)}
   </article>`).join('')}</div>`).join('');
 }
+function restoreFocus(act, id) {
+  if (!act || id == null) return;
+  const target = [...document.querySelectorAll('button[data-act]')].find(b => b.dataset.act === act && b.dataset.id === String(id));
+  if (target) target.focus({ preventScroll: true });
+  else { const fallback = $('#search'); if (fallback) fallback.focus({ preventScroll: true }); }
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-act]');
   if (!b) return;
   const id = b.dataset.id;
+  const act = b.dataset.act;
   const s = st(id);
-  if (b.dataset.act === 'body') {
+  if (act === 'body') {
     const key = String(id);
     if (openIds.has(key)) openIds.delete(key); else openIds.add(key);
     s.read = true;
     save();
     render();
+    restoreFocus(act, id);
     return;
   }
-  if (b.dataset.act === 'fav') s.fav = !s.fav;
-  if (b.dataset.act === 'read') s.read = !s.read;
-  if (b.dataset.act === 'done') s.done = !s.done;
+  if (act === 'fav') s.fav = !s.fav;
+  if (act === 'read') s.read = !s.read;
+  if (act === 'done') s.done = !s.done;
   save();
   render();
+  restoreFocus(act, id);
 });
 ['search', 'onlyUnread', 'onlyFav', 'hideDone', 'sort'].forEach(id => document.getElementById(id)?.addEventListener('input', render));
 $('#copyBrief').onclick = async () => {
@@ -158,13 +167,19 @@ fetch(new URL('data/posts.json', BASE)).then(r => {
   if (!raw) throw new Error('invalid posts.json');
   posts = raw.filter(p => p && p.id != null && typeof p.titleZh === 'string');
   const cats = ['全部', ...new Set(posts.map(p => p.category).filter(Boolean))];
-  $('#cats').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" class="${c === cat ? 'on' : ''}">${esc(c)}</button>`).join('');
+  $('#cats').innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" class="${c === cat ? 'on' : ''}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
   document.querySelectorAll('#cats button').forEach(b => b.onclick = () => {
     cat = b.dataset.cat;
-    document.querySelectorAll('#cats button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('#cats button').forEach(x => {
+      const on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
     render();
   });
   render();
+  document.body.classList.add('wf-ready');
 }).catch(() => {
   $('#front').innerHTML = '<div class="empty">动态数据加载失败，请刷新。</div>';
+  document.body.classList.add('wf-ready');
 });

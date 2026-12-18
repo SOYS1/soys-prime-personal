@@ -39,8 +39,7 @@
         local: !!t.local,
       }))
     : [];
-  let idx = Number.isInteger(savedRaw.idx) ? savedRaw.idx : -1;
-  if (idx >= queue.length) idx = -1;
+  let idx = Number.isInteger(savedRaw.idx) && savedRaw.idx >= 0 && savedRaw.idx < queue.length ? savedRaw.idx : -1;
   let mode = modeIds.includes(savedRaw.mode) ? savedRaw.mode : 'seq';
   const local = {
     added: Array.isArray(savedRaw.local?.added)
@@ -54,8 +53,9 @@
 
   const audio = new Audio();
   audio.preload = 'metadata';
-  const savedVolume = Number(savedRaw.volume);
-  audio.volume = Number.isFinite(savedVolume) ? Math.min(1, Math.max(0, savedVolume)) : .8;
+  const rawVol = savedRaw.volume;
+  const parsedVol = (typeof rawVol === 'number' || (typeof rawVol === 'string' && rawVol.trim() !== '')) ? Number(rawVol) : NaN;
+  audio.volume = Number.isFinite(parsedVol) ? Math.min(1, Math.max(0, parsedVol)) : .8;
 
   const bar = document.createElement('div');
   bar.id = 'wf-player';
@@ -68,12 +68,15 @@
     <span id="wf-time">0:00 / 0:00</span>
     <button id="wf-mode" type="button" title="播放模式" aria-label="播放模式">顺序</button>
     <input id="wf-vol" type="range" min="0" max="100" value="${Math.round(audio.volume * 100)}" title="音量" aria-label="音量">
-    <button id="wf-list" type="button" title="歌单" aria-label="打开歌单">歌单</button>
+    <button id="wf-list" type="button" title="歌单" aria-label="打开歌单" aria-expanded="false" aria-controls="wf-panel">歌单</button>
   </div>`;
   document.body.appendChild(bar);
   const panel = document.createElement('div');
   panel.id = 'wf-panel';
   panel.className = 'hidden';
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-label', '歌单');
+  panel.setAttribute('aria-hidden', 'true');
   document.body.appendChild(panel);
   const $ = id => document.getElementById(id);
 
@@ -90,6 +93,10 @@
   }
   modeLabel();
 
+  function resetProgressUi() {
+    $('wf-seek').value = 0;
+    $('wf-time').textContent = '0:00 / 0:00';
+  }
   function persist() {
     const pos = Number.isFinite(audio.currentTime) && audio.currentTime > 0 ? audio.currentTime : desiredPosition;
     saved = { queue, idx, mode, volume: audio.volume, local, position: pos, wasPlaying: !audio.paused && !!audio.src };
@@ -122,8 +129,10 @@
   }
 
   let playToken = 0;
+  let trackToken = 0;
   let seekHandler = null;
   let pendingResume = null;
+  let restorePending = false;
   function clearSeekHandler() {
     if (seekHandler) { audio.removeEventListener('loadedmetadata', seekHandler); seekHandler = null; }
   }
@@ -133,10 +142,16 @@
   function handlePlayError(err, token) {
     if (token !== undefined && token !== playToken) return;
     setPlayButton(false);
-    if (err && err.name === 'NotAllowedError') { showNow('点播放继续：'); }
-    else { showPlaybackError('无法播放：'); }
+    if (err && err.name === 'NotAllowedError') {
+      showNow('点播放继续：');
+    } else {
+      desiredPosition = 0;
+      resetProgressUi();
+      showPlaybackError('无法播放：');
+    }
   }
   function startPlayback() {
+    restorePending = false;
     const token = ++playToken;
     const p = audio.play();
     if (p && typeof p.then === 'function') {
@@ -157,19 +172,23 @@
     idx = ((Math.trunc(i) % len) + len) % len;
     const t = queue[idx];
     const token = ++playToken;
+    const tToken = ++trackToken;
+    restorePending = false;
     clearSeekHandler();
     cancelPendingResume();
     desiredPosition = Number.isFinite(position) && position > 0 ? position : 0;
+    resetProgressUi();
     audio.src = t.src;
     if (desiredPosition > 0) {
       seekHandler = function h() {
-        if (token !== playToken) return;
+        if (tToken !== trackToken) return;
         clearSeekHandler();
         const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
         const pos = dur ? Math.min(desiredPosition, Math.max(0, dur - 0.25)) : desiredPosition;
         try { audio.currentTime = pos; } catch (e) {}
         desiredPosition = pos;
         $('wf-time').textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+        if (audio.duration && Number.isFinite(audio.duration)) $('wf-seek').value = audio.currentTime / audio.duration * 100;
       };
       audio.addEventListener('loadedmetadata', seekHandler);
     }
@@ -207,10 +226,11 @@
       playAt(idx >= 0 ? idx : 0, desiredPosition);
       return;
     }
-    if (audio.paused) {
+    if (audio.paused || restorePending) {
       startPlayback();
     } else {
       ++playToken;
+      restorePending = false;
       audio.pause();
       setPlayButton(false);
       persist();
@@ -245,6 +265,9 @@
   audio.addEventListener('error', () => {
     if (!audio.src) return;
     setPlayButton(false);
+    restorePending = false;
+    desiredPosition = 0;
+    resetProgressUi();
     showPlaybackError('无法播放：');
   });
   window.addEventListener('beforeunload', persist);
@@ -268,38 +291,50 @@
     if (idx < 0 || !queue[idx]) return;
     const t = queue[idx];
     const restorePos = Number.isFinite(savedRaw.position) && savedRaw.position > 0 ? savedRaw.position : 0;
+    const tToken = ++trackToken;
     const token = ++playToken;
     clearSeekHandler();
+    cancelPendingResume();
     desiredPosition = restorePos;
     audio.src = t.src;
     seekHandler = function h() {
-      if (token !== playToken) return;
+      if (tToken !== trackToken) return;
       clearSeekHandler();
       const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
       const pos = dur ? Math.min(restorePos, Math.max(0, dur - 0.25)) : restorePos;
       if (pos > 0) { try { audio.currentTime = pos; } catch (e) {} }
       desiredPosition = pos;
       $('wf-time').textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+      if (audio.duration && Number.isFinite(audio.duration)) $('wf-seek').value = audio.currentTime / audio.duration * 100;
     };
     audio.addEventListener('loadedmetadata', seekHandler);
     showNow(wantResume ? '上次听到：' : '');
     if (wantResume) {
+      restorePending = true;
       const p = audio.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
           if (token !== playToken) return;
+          restorePending = false;
           setPlayButton(true);
           showNow();
-        }).catch(() => {
+        }).catch(err => {
           if (token !== playToken) return;
+          restorePending = false;
           setPlayButton(false);
-          showNow('点任意处继续：');
-          pendingResume = (e) => {
-            if (e && e.target && e.target.closest && e.target.closest('#wf-play')) { cancelPendingResume(); return; }
-            cancelPendingResume();
-            startPlayback();
-          };
-          document.addEventListener('pointerdown', pendingResume);
+          if (err && err.name === 'NotAllowedError') {
+            showNow('点任意处继续：');
+            pendingResume = (e) => {
+              if (e && e.target && e.target.closest && e.target.closest('#wf-play')) { cancelPendingResume(); return; }
+              cancelPendingResume();
+              startPlayback();
+            };
+            document.addEventListener('pointerdown', pendingResume);
+          } else {
+            desiredPosition = 0;
+            resetProgressUi();
+            showPlaybackError('无法播放：');
+          }
         });
       }
     }
@@ -307,14 +342,15 @@
 
   function stopPlaybackForLibraryChange() {
     ++playToken;
+    ++trackToken;
+    restorePending = false;
     clearSeekHandler();
     cancelPendingResume();
     audio.pause();
     try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
     setPlayButton(false);
-    $('wf-time').textContent = '0:00 / 0:00';
-    $('wf-seek').value = 0;
     desiredPosition = 0;
+    resetProgressUi();
     showNow();
   }
 
@@ -328,24 +364,26 @@
       renderPanel();
       return;
     }
+    const sameTrack = (a, b) => a && b && a.src === b.src && a.title === b.title && a.album === b.album;
     const current = idx >= 0 ? queue[idx] : null;
+    const filtered = queue.filter(t => visible.some(v => sameTrack(t, v)));
     if (current) {
-      const ni = visible.findIndex(t => t.src === current.src && t.title === current.title && t.album === current.album);
+      const ni = filtered.findIndex(t => sameTrack(t, current));
       if (ni >= 0) {
-        queue = visible;
+        queue = filtered;
         idx = ni;
         persist();
         renderPanel();
         return;
       }
-      queue = visible;
+      queue = filtered.length ? filtered : visible;
       idx = -1;
       stopPlaybackForLibraryChange();
       persist();
       renderPanel();
       return;
     }
-    queue = visible;
+    queue = filtered.length ? filtered : visible;
     idx = -1;
     persist();
     renderPanel();
@@ -353,6 +391,19 @@
 
   function renderPanel() {
     try {
+      const active = document.activeElement;
+      let focusKey = null;
+      if (active && panel.contains(active)) {
+        if (active.classList && active.classList.contains('track-play')) {
+          focusKey = { type: 'track', title: active.dataset.title, album: active.dataset.albumName };
+        } else if (active.dataset && active.dataset.hide) {
+          focusKey = { type: 'hide', key: active.dataset.hide };
+        } else if (active.dataset && active.dataset.delLocal !== undefined) {
+          focusKey = { type: 'delLocal', index: active.dataset.delLocal };
+        } else if (active.id) {
+          focusKey = { type: 'id', id: active.id };
+        }
+      }
       const visible = allTracks();
       const total = visible.length;
       let html = '<h2>🎵 情报站歌单</h2><p class="sub">边看报纸边听；记住上次进度，下次进来接着听。</p>'
@@ -368,18 +419,22 @@
           + '<p><button type="button" data-album="' + esc(a.name) + '">▶ 播放这张专辑</button></p>'
           + tracks.map((t, i) => {
             const playing = idx >= 0 && queue[idx] && queue[idx].title === t.title && queue[idx].album === a.name;
-            return '<div class="track' + (playing ? ' playing' : '') + '" role="button" tabindex="0" data-title="' + esc(t.title) + '" data-album-name="' + esc(a.name) + '"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + (t.artist ? ' <small>' + esc(t.artist) + '</small>' : '') + '</span><button type="button" class="del" data-hide="' + esc(a.name + '/' + t.title) + '">隐藏</button></div>';
+            return '<div class="track' + (playing ? ' playing' : '') + '"><button type="button" class="track-play" data-title="' + esc(t.title) + '" data-album-name="' + esc(a.name) + '"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + (t.artist ? ' <small>' + esc(t.artist) + '</small>' : '') + '</span></button><button type="button" class="del" data-hide="' + esc(a.name + '/' + t.title) + '">隐藏</button></div>';
           }).join('') + '</div>';
       });
       if (local.added.length) {
         html += '<div class="album"><h3>本地添加</h3><div class="artist">只存在这台浏览器</div>'
-          + local.added.map((t, i) => '<div class="track" role="button" tabindex="0" data-title="' + esc(t.title) + '" data-album-name="本地添加"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + '</span><button type="button" class="del" data-del-local="' + i + '">删除</button></div>').join('') + '</div>';
+          + local.added.map((t, i) => {
+            const src = resolveSrc(t.src);
+            const playing = idx >= 0 && queue[idx] && queue[idx].local && queue[idx].album === '本地添加' && queue[idx].title === t.title && queue[idx].src === src;
+            return '<div class="track' + (playing ? ' playing' : '') + '"><button type="button" class="track-play" data-title="' + esc(t.title) + '" data-album-name="本地添加"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + '</span></button><button type="button" class="del" data-del-local="' + i + '">删除</button></div>';
+          }).join('') + '</div>';
       }
       html += '<div class="album"><h3>临时加歌（只存本机）</h3><p class="sub">静态站不能写回仓库；长期保留请按上面方式上传到仓库。</p>'
         + '<label class="sr-only" for="wf-add-title">歌名</label><input id="wf-add-title" placeholder="歌名" aria-label="歌名"><label class="sr-only" for="wf-add-src">音频地址</label><input id="wf-add-src" placeholder="音频直链，或 music/tau-ost/lifeline.mp3" aria-label="音频地址">'
         + '<button id="wf-add" type="button">添加</button> <button id="wf-unhide" type="button">恢复隐藏曲目</button></div>';
       panel.innerHTML = html;
-      panel.querySelector('#wf-all').onclick = () => { queue = allTracks(); if (!queue.length) return; playAt(0); };
+      panel.querySelector('#wf-all').onclick = () => { queue = allTracks(); if (!queue.length) return; mode = 'seq'; modeLabel(); playAt(0); };
       panel.querySelector('#wf-shuffle').onclick = () => {
         queue = allTracks();
         if (!queue.length) return;
@@ -390,19 +445,16 @@
       panel.querySelectorAll('[data-album]').forEach(b => b.onclick = () => {
         queue = allTracks().filter(t => t.album === b.dataset.album);
         if (!queue.length) return;
+        mode = 'seq';
+        modeLabel();
         playAt(0);
       });
-      panel.querySelectorAll('.track').forEach(el => {
-        const activate = () => {
+      panel.querySelectorAll('.track-play').forEach(btn => {
+        btn.onclick = () => {
           queue = allTracks();
-          const i = queue.findIndex(t => t.title === el.dataset.title && t.album === el.dataset.albumName);
+          const i = queue.findIndex(t => t.title === btn.dataset.title && t.album === btn.dataset.albumName);
           if (i < 0) return;
           playAt(i);
-        };
-        el.onclick = e => { if (e.target.closest('button')) return; activate(); };
-        el.onkeydown = e => {
-          if (e.target.closest('button')) return;
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
         };
       });
       panel.querySelectorAll('[data-hide]').forEach(b => b.onclick = () => {
@@ -430,11 +482,37 @@
         persist();
         renderPanel();
       };
+      if (focusKey) {
+        let target = null;
+        if (focusKey.type === 'track') {
+          target = [...panel.querySelectorAll('.track-play')].find(b => b.dataset.title === focusKey.title && b.dataset.albumName === focusKey.album) || null;
+        } else if (focusKey.type === 'hide') {
+          target = [...panel.querySelectorAll('[data-hide]')].find(b => b.dataset.hide === focusKey.key) || null;
+        } else if (focusKey.type === 'delLocal') {
+          target = panel.querySelector('[data-del-local="' + focusKey.index + '"]');
+        } else if (focusKey.type === 'id') {
+          target = panel.querySelector('#' + focusKey.id);
+        }
+        if (!target) target = panel.querySelector('#wf-unhide') || $('wf-list');
+        if (target) target.focus({ preventScroll: true });
+      }
     } catch (err) {
       panel.innerHTML = '<h2>🎵 情报站歌单</h2><p>歌单渲染失败，请刷新页面重试。</p>';
     }
   }
-  $('wf-list').onclick = () => { panel.classList.toggle('hidden'); if (!panel.classList.contains('hidden')) renderPanel(); };
+  function setPanelOpen(open) {
+    panel.classList.toggle('hidden', !open);
+    panel.setAttribute('aria-hidden', String(!open));
+    $('wf-list').setAttribute('aria-expanded', String(open));
+    if (open) renderPanel();
+  }
+  $('wf-list').onclick = () => setPanelOpen(panel.classList.contains('hidden'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+      setPanelOpen(false);
+      $('wf-list').focus();
+    }
+  });
 
   function normalizeAlbums(data) {
     const rawAlbums = data && Array.isArray(data.albums) ? data.albums : [];
