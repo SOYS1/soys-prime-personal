@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import TagCard from '../components/TagCard.astro';
+import { getAllEntries, getTagStats, totalMinutes, formatDate } from '../lib/content';
+import { site } from '../lib/site';
+import { withBase } from '../lib/paths';
+
+
+const entries = await getAllEntries();
+const tags = getTagStats(entries);
+const featured = entries[0];
+const latest = entries.slice(0, 3);
+const updated = featured ? formatDate(featured.created) : '暂无';
+const minutes = totalMinutes(entries);
+---
+<BaseLayout title={site.name} description={site.description}>
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+
+  <section class="masthead">
+    <div class="masthead-copy">
+      <div class="eyebrow">PERSONAL KNOWLEDGE / {new Date().getFullYear()}</div>
+      <h1>把用过的工具，<br />写成能找回的经验。</h1>
+      <p class="lede">{site.description}</p>
+      <div class="hero-actions">
+        <a class="button primary" href={withBase('/posts/')}>进入文章库</a>
+        <a class="button ghost" href={withBase('/search/')}>搜索知识库</a>
+      </div>
+      <div class="hero-meta">
+        <span>{entries.length} 条内容</span>
+        <span>{tags.length} 个主题</span>
+        <span>最近更新 {updated}</span>
+      </div>
+    </div>
+
+    <aside class="now-panel">
+      <div class="now-top">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>此刻的 soys</span>
+        <span class="meta">{updated}</span>
+      </div>
+      <div class="now-value">{entries.length}<span>条可检索实践</span></div>
+      <ol class="now-list">
+        {latest.map((entry) => (
+          <li><a href={entry.href}><span>{formatDate(entry.created)}</span>{entry.title}</a></li>
+        ))}
+      </ol>
+      <a class="now-link" href={withBase('/tags/')}>看主题地图 →</a>
+    </aside>
+  </section>
+
+  {featured && (
+    <section class="featured-section">
+      <div class="section-title">
+        <h2>本期焦点</h2>
+        <span class="meta">FEATURED / 编辑推荐</span>
+      </div>
+      <ArticleCard entry={featured as any} href={featured.href} featured />
+    </section>
+  )}
+
+  <section class="stat-strip compact" aria-label="站点概览">
+    <div class="stat-item"><div class="stat-value">{entries.length}</div><div class="stat-label">内容条目</div><div class="stat-note">持续修订</div></div>
+    <div class="stat-item"><div class="stat-value">{tags.length}</div><div class="stat-label">主题标签</div><div class="stat-note">跨文章串联</div></div>
+    <div class="stat-item"><div class="stat-value">{minutes}</div><div class="stat-label">阅读分钟</div><div class="stat-note">按正文估算</div></div>
+    <div class="stat-item"><div class="stat-value">{updated.slice(5)}</div><div class="stat-label">最近更新</div><div class="stat-note">{updated.slice(0, 4)}</div></div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-title">
+      <h2>最近写入</h2>
+      <a class="section-link" href={withBase('/posts/')}>查看全部 →</a>
+    </div>
+    <div class="recent-list">
+      {latest.map((entry) => (
+        <a class="recent-row" href={entry.href}>
+          <span class="recent-date">{formatDate(entry.created).slice(5).replace('-', '.')}</span>
+          <span class="recent-main">
+            <strong>{entry.title}</strong>
+            <span class="recent-desc">{entry.description}</span>
+            <span class="tag-line">{entry.tags.slice(0, 3).map((tag) => `#${tag}`).join(' · ')}</span>
+          </span>
+          <span class="recent-time">约 {entry.minutes} 分钟</span>
+          <span class="recent-arrow">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-title">
+      <h2>按主题进入</h2>
+      <a class="section-link" href={withBase('/tags/')}>全部标签 →</a>
+    </div>
+    <div class="tag-grid">
+      {tags.slice(0, 6).map((tag) => (
+        <TagCard tag={tag.tag} count={tag.count} href={tag.href} latest={formatDate(tag.latest)} sample={tag.sample.title} />
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-title">
+      <h2>阅读路径</h2>
+      <span class="meta">从真实内容开始</span>
+    </div>
+    <div class="feature-grid">
+      <a class="feature-card accent-amber" href={withBase('/posts/orca-help-guide/')}>
+        <span class="path-number">01</span>
+        <h3>CLI 工具线</h3>
+        <p>从 Orca 命令速查开始，继续到多项目群聊工作流。</p>
+        <span class="feature-cta">进入路径 →</span>
+      </a>
+      <a class="feature-card accent-blue" href={withBase('/posts/s-ui-setup-guide/')}>
+        <span class="path-number">02</span>
+        <h3>服务搭建线</h3>
+        <p>按步骤复盘 S-UI 面板、节点创建和客户端导入。</p>
+        <span class="feature-cta">进入路径 →</span>
+      </a>
+      <a class="feature-card accent-green" href={withBase('/posts/orca-multi-project-chat/')}>
+        <span class="path-number">03</span>
+        <h3>工作流线</h3>
+        <p>用项目标签和 bot item，在一个群聊里并行跟进多个项目。</p>
+        <span class="feature-cta">进入路径 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="principles-band">
+    <div class="eyebrow">GARDEN RULES</div>
+    <h2>这个站点怎么维护</h2>
+    <ol>
+      {site.principles.map((principle, index) => <li><span>0{index + 1}</span>{principle}</li>)}
+    </ol>
+  </section>
+
+  <SiteFooter slot="footer" />
+</BaseLayout>

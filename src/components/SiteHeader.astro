@@ -1,0 +1,30 @@
+---
+import { site } from '../lib/site';
+import { withBase } from '../lib/paths';
+
+interface Props { pathname: string }
+const { pathname } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+function isActive(href: string) {
+  const clean = href.startsWith(base) ? href.slice(base.length) || '/' : href;
+  if (clean === '/') return pathname === base + '/' || pathname === '/';
+  return pathname === href || pathname.startsWith(href);
+}
+---
+<header class="site-header">
+  <a class="brand" href={import.meta.env.BASE_URL} aria-label="soys 首页"><span class="brand-mark" aria-hidden="true">s</span><span class="brand-name">soys<span class="dot">.</span></span><span class="brand-sub">prime personal</span></a>
+  <nav class="main-nav" aria-label="主导航">
+    {site.nav.map((item) => <a class="nav-link" href={withBase(item.href)} aria-current={isActive(withBase(item.href)) ? 'page' : undefined}>{item.label}</a>)}
+    <a class="nav-link" href={withBase('/warframe-news/')}>Warframe</a>
+  </nav>
+  <div class="header-actions"><a class="icon-link" href={withBase(site.rss)} aria-label="RSS 订阅">RSS</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">☾</button></div>
+</header>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.querySelector('#theme-toggle');
+    if (!button) return;
+    const update = () => { const dark = document.documentElement.dataset.theme === 'dark'; button.textContent = dark ? '☀' : '☾'; button.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式'); };
+    update();
+    button.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; localStorage.setItem('soys-theme', next); update(); });
+  });
+</script>

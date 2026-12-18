@@ -1,0 +1,18 @@
+---
+interface Props {
+  date: Date;
+  minutes: number;
+  maturity?: string;
+  type?: string;
+  updated?: Date;
+}
+
+const { date, minutes, maturity, type, updated } = Astro.props;
+---
+<div class="reading-meta">
+  <span>发布于 {date.toISOString().slice(0, 10)}</span>
+  {updated && <span>更新于 {updated.toISOString().slice(0, 10)}</span>}
+  <span>约 {minutes} 分钟</span>
+  {type && <span class="meta-badge">{type}</span>}
+  {maturity && <span class="meta-badge">{maturity}</span>}
+</div>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  cta?: string;
+  accent?: string;
+}
+
+const { title, description, href, cta = '开始阅读', accent = 'blue' } = Astro.props;
+---
+<a class:list={['feature-card', `accent-${accent}`]} href={href}>
+  <div class="feature-card-icon" aria-hidden="true">↗</div>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <span class="feature-cta">{cta} <span aria-hidden="true">→</span></span>
+</a>

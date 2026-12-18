@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import TagPills from '../../components/TagPills.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import PostNav from '../../components/PostNav.astro';
+import CopyLinkButton from '../../components/CopyLinkButton.astro';
+import ReadingMeta from '../../components/ReadingMeta.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
+import { getCollection, render } from 'astro:content';
+import { getPublishedPosts, getRelated, formatDate } from '../../lib/content';
+import { readingMinutes } from '../../lib/reading-time';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('posts'))
+    .filter((post) => post.data.status === 'published')
+    .sort((a, b) => b.data.created.getTime() - a.data.created.getTime());
+  return all.map((post, index) => ({ params: { slug: post.id }, props: { post, prev: all[index + 1], next: all[index - 1] } }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+const minutes = readingMinutes(post.body ?? '');
+const published = await getPublishedPosts();
+const current = published.find((item) => item.href === `/posts/${post.id}/`) ?? published[0];
+const related = current ? getRelated(current, published, 2) : [];
+const prevNav = prev ? { href: `/posts/${prev.id}/`, title: prev.data.title } : undefined;
+const nextNav = next ? { href: `/posts/${next.id}/`, title: next.data.title } : undefined;
+---
+<BaseLayout title={post.data.title} description={post.data.description ?? post.data.title}>
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <div class="article-shell">
+    <article class="article-main">
+      <nav class="breadcrumbs"><a href="/posts/">文章库</a><span>/</span><span>{post.data.title}</span></nav>
+      <div class="eyebrow article-eyebrow">{post.data.type} · {post.data.maturity}</div>
+      <h1>{post.data.title}</h1>
+      {post.data.description && <p class="article-subtitle">{post.data.description}</p>}
+      <ReadingMeta date={post.data.created} minutes={minutes} maturity={post.data.maturity} type={post.data.type} />
+      <TagPills tags={post.data.tags} />
+      <div class="mobile-toc"><details><summary>本文目录</summary><TableOfContents headings={headings} bare /></details></div>
+      <Content />
+      <RelatedPosts items={related} />
+      <div class="article-actions"><CopyLinkButton /></div>
+      <PostNav prev={prevNav} next={nextNav} />
+    </article>
+    <aside class="article-sidebar">
+      <TableOfContents headings={headings} />
+      <section class="side-card">
+        <div class="toc-title">关于这篇</div>
+        <p class="meta">发布于 {formatDate(post.data.created)} · 约 {minutes} 分钟</p>
+        <p class="meta">类型 {post.data.type} · 成熟度 {post.data.maturity}</p>
+      </section>
+    </aside>
+  </div>
+  <SiteFooter slot="footer" />
+</BaseLayout>

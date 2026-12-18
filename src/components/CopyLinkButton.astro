@@ -1,0 +1,22 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = '复制链接' } = Astro.props;
+---
+<button class="copy-link" type="button" data-copy-link aria-live="polite">{label}</button>
+<script is:inline>
+  document.querySelectorAll('[data-copy-link]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const original = button.textContent;
+      try {
+        await navigator.clipboard.writeText(location.href);
+        button.textContent = '已复制';
+      } catch {
+        button.textContent = '请复制地址栏';
+      }
+      setTimeout(() => { button.textContent = original; }, 1500);
+    });
+  });
+</script>

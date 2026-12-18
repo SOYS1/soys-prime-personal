@@ -1,0 +1,20 @@
+---
+interface Props {
+  items: { href: string; title: string; description?: string }[];
+}
+
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="related-posts">
+    <div class="section-title"><h2>顺便看看</h2><span class="meta">RELATED</span></div>
+    <div class="related-grid">
+      {items.map((item) => (
+        <a class="related-card" href={item.href}>
+          <strong>{item.title}</strong>
+          {item.description && <span>{item.description}</span>}
+        </a>
+      ))}
+    </div>
+  </section>
+)}

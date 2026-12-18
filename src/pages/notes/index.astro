@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getPublishedNotes } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+
+const notes = await getPublishedNotes();
+---
+<BaseLayout title="笔记" description="全部笔记">
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <div class="library-page">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">NOTES</div>
+        <h1 class="page-title">笔记</h1>
+        <p class="lede">原子化、可复用的想法。值得长期引用的内容会从文章或日记里提炼到这里。</p>
+      </div>
+      <div class="page-stat"><strong>{notes.length}</strong><span>条笔记</span></div>
+    </div>
+    {notes.length === 0 ? (
+      <section class="empty-state visible">
+        <h2>这里还没有公开笔记</h2>
+        <p>先去文章库阅读完整实践；遇到可独立复用的想法，再把它提炼成笔记。</p>
+        <a class="button primary" href={withBase('/posts/')}>去文章库</a>
+      </section>
+    ) : (
+      <div class="card-grid">
+        {notes.map((note) => <ArticleCard entry={note as any} href={note.href} />)}
+      </div>
+    )}
+  </div>
+  <SiteFooter slot="footer" />
+</BaseLayout>

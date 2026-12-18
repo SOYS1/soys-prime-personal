@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import TagPills from '../../components/TagPills.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import ReadingMeta from '../../components/ReadingMeta.astro';
+import { getCollection, render } from 'astro:content';
+import { readingMinutes } from '../../lib/reading-time';
+
+export async function getStaticPaths() {
+  const notes = (await getCollection('notes'))
+    .filter((note) => note.data.status === 'published')
+    .map((note) => ({ params: { slug: note.id }, props: { note } }));
+  return notes;
+}
+
+const { note } = Astro.props;
+const { Content, headings } = await render(note);
+const minutes = readingMinutes(note.body ?? '');
+---
+<BaseLayout title={note.data.title} description={note.data.description ?? note.data.title}>
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <div class="article-shell single">
+    <article class="article-main">
+      <nav class="breadcrumbs"><a href="/notes/">笔记</a><span>/</span><span>{note.data.title}</span></nav>
+      <div class="eyebrow article-eyebrow">{note.data.type} · {note.data.maturity}</div>
+      <h1>{note.data.title}</h1>
+      {note.data.description && <p class="article-subtitle">{note.data.description}</p>}
+      <ReadingMeta date={note.data.created} minutes={minutes} maturity={note.data.maturity} type={note.data.type} />
+      <TagPills tags={note.data.tags} />
+      {headings.length > 0 && (
+        <div class="mobile-toc always"><details open><summary>本文目录</summary><TableOfContents headings={headings} bare /></details></div>
+      )}
+      <Content />
+    </article>
+  </div>
+  <SiteFooter slot="footer" />
+</BaseLayout>

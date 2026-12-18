@@ -1,0 +1,17 @@
+---
+interface Props {
+  headings: { depth: number; text: string; slug: string }[];
+  bare?: boolean;
+}
+
+const { headings, bare = false } = Astro.props;
+const visible = headings.filter((h) => h.depth === 2 || h.depth === 3).slice(0, 8);
+---
+{visible.length > 0 && (
+  <div class:list={['toc-panel', { bare }]} role={bare ? undefined : 'complementary'} aria-label={bare ? undefined : '本文目录'}>
+    <div class="toc-title">本文目录</div>
+    <ol>
+      {visible.map((h) => <li class:list={['toc-level-' + h.depth]}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+    </ol>
+  </div>
+)}

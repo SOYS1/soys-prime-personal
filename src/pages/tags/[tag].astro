@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import TagPills from '../../components/TagPills.astro';
+import { getAllEntries, getTagStats } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getAllEntries();
+  const tags = getTagStats(entries);
+  return tags.map((tag) => ({ params: { tag: tag.tag }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+const entries = await getAllEntries();
+const items = entries.filter((entry) => entry.tags.includes(tag.tag));
+const relatedTags = getTagStats(items)
+  .filter((item) => item.tag !== tag.tag)
+  .slice(0, 5);
+---
+<BaseLayout title={`#${tag.tag}`} description={`标签 ${tag.tag}`}>
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <div class="library-page">
+    <nav class="breadcrumbs"><a href="/tags/">主题地图</a><span>/</span><span>#{tag.tag}</span></nav>
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">TOPIC</div>
+        <h1 class="page-title">#{tag.tag}</h1>
+        <p class="lede">共 {items.length} 条内容。下面是可以继续阅读的文章与笔记。</p>
+      </div>
+      <div class="page-stat"><strong>{items.length}</strong><span>条内容</span></div>
+    </div>
+    <div class="card-grid">
+      {items.map((entry) => <ArticleCard entry={entry as any} href={entry.href} />)}
+    </div>
+    {relatedTags.length > 0 && (
+      <section class="related-topics">
+        <div class="section-title"><h2>相关主题</h2></div>
+        <TagPills tags={relatedTags.map((item) => item.tag)} />
+      </section>
+    )}
+  </div>
+  <SiteFooter slot="footer" />
+</BaseLayout>

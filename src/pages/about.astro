@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../lib/site';
+import { withBase } from '../lib/paths';
+---
+<BaseLayout title="关于" description="关于 soys">
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <div class="simple-page">
+    <div class="eyebrow">ABOUT / SOYS</div>
+    <h1 class="page-title">关于 soys</h1>
+    <p class="lede">{site.description}</p>
+    <section class="about-grid">
+      <article class="about-card">
+        <span class="about-number">01</span>
+        <h2>这里是什么</h2>
+        <p>soys 是我的个人知识库：记录工具、方法、问题和可复用的想法。它不是内容流水线，也不是等待更新的博客。</p>
+      </article>
+      <article class="about-card">
+        <span class="about-number">02</span>
+        <h2>内容怎么分</h2>
+        <p>文章承载完整实践；笔记记录可独立复用的原子想法；标签负责把跨文章的主题串起来。</p>
+      </article>
+      <article class="about-card">
+        <span class="about-number">03</span>
+        <h2>维护原则</h2>
+        <ul>
+          <li>Markdown 是长期资产</li>
+          <li>GitHub 是主远程和发布入口</li>
+          <li>网站只是内容的一种视图</li>
+          <li>真实内容优先于完美样式</li>
+        </ul>
+      </article>
+      <article class="about-card">
+        <span class="about-number">04</span>
+        <h2>继续探索</h2>
+        <p><a href={withBase('/posts/')}>读文章</a> · <a href={withBase('/tags/')}>看主题</a> · <a href={withBase('/search/')}>搜索知识库</a> · <a href={withBase('/rss.xml')}>RSS 订阅</a> · <a href={withBase('/warframe-news/')}>Warframe 情报站</a></p>
+      </article>
+    </section>
+  </div>
+  <SiteFooter slot="footer" />
+</BaseLayout>

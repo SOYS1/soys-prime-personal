@@ -1,0 +1,22 @@
+---
+interface Props {
+  prev?: { href: string; title: string };
+  next?: { href: string; title: string };
+}
+
+const { prev, next } = Astro.props;
+---
+<nav class="post-nav" aria-label="文章导航">
+  {prev ? (
+    <a class="post-nav-item" href={prev.href}>
+      <span class="meta">← 上一篇</span>
+      <strong>{prev.title}</strong>
+    </a>
+  ) : <div class="post-nav-item empty"></div>}
+  {next ? (
+    <a class="post-nav-item next" href={next.href}>
+      <span class="meta">下一篇 →</span>
+      <strong>{next.title}</strong>
+    </a>
+  ) : <div class="post-nav-item empty"></div>}
+</nav>

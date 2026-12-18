@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import TagCard from '../../components/TagCard.astro';
+import { getAllEntries, getTagStats, formatDate } from '../../lib/content';
+
+const entries = await getAllEntries();
+const tags = getTagStats(entries);
+---
+<BaseLayout title="标签" description="主题地图">
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <div class="library-page">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">TOPIC MAP</div>
+        <h1 class="page-title">主题地图</h1>
+        <p class="lede">用主题串联文章与笔记。每个标签都是一个可以继续深入的入口。</p>
+      </div>
+      <div class="page-stat"><strong>{tags.length}</strong><span>个主题</span></div>
+    </div>
+    <div class="tag-grid">
+      {tags.map((tag) => (
+        <TagCard
+          tag={tag.tag}
+          count={tag.count}
+          href={tag.href}
+          latest={formatDate(tag.latest)}
+          sample={tag.sample.title}
+        />
+      ))}
+    </div>
+  </div>
+  <SiteFooter slot="footer" />
+</BaseLayout>

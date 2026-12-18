@@ -1,0 +1,30 @@
+---
+import { withBase } from '../lib/paths';
+
+const { title = 'soys', description = '个人知识库' } = Astro.props;
+const fullTitle = title === 'soys' ? 'soys · 个人知识库' : `soys · ${title}`;
+---
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="stylesheet" href={withBase('/styles.css')} />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('soys-theme');
+        const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) { document.documentElement.dataset.theme = 'light'; }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <slot name="header" />
+    <main id="main-content"><slot /></main>
+    <slot name="footer" />
+  </body>
+</html>

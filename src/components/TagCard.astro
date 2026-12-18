@@ -1,0 +1,19 @@
+---
+interface Props {
+  tag: string;
+  count: number;
+  href: string;
+  latest: string;
+  sample: string;
+}
+
+const { tag, count, href, latest, sample } = Astro.props;
+---
+<a class="tag-card" href={href}>
+  <div class="tag-card-top">
+    <strong>#{tag}</strong>
+    <span class="meta">{count} 条</span>
+  </div>
+  <p class="tag-sample">{sample}</p>
+  <div class="meta">最近更新 {latest}</div>
+</a>

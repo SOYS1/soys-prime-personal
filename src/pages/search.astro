@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import TagPills from '../components/TagPills.astro';
+import { getAllEntries, getTagStats, formatDate } from '../lib/content';
+import { site } from '../lib/site';
+import { withBase } from '../lib/paths';
+
+const entries = await getAllEntries();
+const tagStats = getTagStats(entries);
+const latest = entries.slice(0, 3);
+const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
+---
+<BaseLayout title={site.name} description={site.description}>
+  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <div class="search-page">
+    <div class="eyebrow">BROWSE / SEARCH</div>
+    <h1 class="page-title">搜索与浏览</h1>
+    <p class="lede">输入关键词，快速定位文章标题、摘要和主题标签。当前版本使用本地索引，不依赖第三方服务。</p>
+
+    <section class="search-box-wrap">
+      <label class="sr-only" for="site-search">搜索文章、笔记或标签</label>
+      <input id="site-search" class="search-input" type="search" placeholder="搜索文章、笔记或标签…" autocomplete="off" />
+      <div id="search-result-count" class="search-count" aria-live="polite">共 {entries.length} 条内容</div>
+    </section>
+
+    <section class="search-initial">
+      <div class="section-title">
+        <h2>最近更新</h2>
+        <span class="meta">更新于 {updated}</span>
+      </div>
+      <div id="search-results" class="card-grid">
+        {latest.map((entry) => (
+          <div class="search-result-item" data-search-entry data-text={`${entry.title} ${entry.description} ${entry.tags.join(' ')}`.toLowerCase()}>
+            <ArticleCard entry={entry as any} href={entry.href} />
+          </div>
+        ))}
+      </div>
+      <p id="search-empty" class="empty-state" hidden>没有命中内容。试试关键词 <button class="inline-tag" type="button" data-query="orca">orca</button> 或 <button class="inline-tag" type="button" data-query="s-ui">s-ui</button>。</p>
+    </section>
+
+    <section class="search-topics">
+      <div class="section-title">
+        <h2>热门主题</h2>
+        <a class="section-link" href={withBase('/tags/')}>全部标签 →</a>
+      </div>
+      <TagPills tags={tagStats.slice(0, 8).map((item) => item.tag)} />
+    </section>
+  </div>
+  <SiteFooter slot="footer" />
+
+  <script define:vars={{ allEntries: entries.map((entry) => ({ title: entry.title, description: entry.description, tags: entry.tags, href: entry.href, date: formatDate(entry.created), type: entry.type, kind: entry.kind })) }}>
+    const input = document.querySelector('#site-search');
+    const results = document.querySelector('#search-results');
+    const count = document.querySelector('#search-result-count');
+    const empty = document.querySelector('#search-empty');
+    const initialHTML = results ? results.innerHTML : '';
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+    }
+
+    function render(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        results.innerHTML = initialHTML;
+        empty.hidden = true;
+        count.textContent = `共 ${allEntries.length} 条内容`;
+        return;
+      }
+      const matches = allEntries.filter((entry) =>
+        `${entry.title} ${entry.description} ${entry.tags.join(' ')} ${entry.type}`.toLowerCase().includes(q)
+      );
+      count.textContent = `找到 ${matches.length} 条结果`;
+      empty.hidden = matches.length > 0;
+      results.innerHTML = matches.map((entry) => `
+        <a class="article-card" href="${entry.href}">
+          <div class="article-card-top"><span class="kind-badge">${entry.kind === 'post' ? '文章' : '笔记'}</span><span class="meta">${entry.date}</span></div>
+          <h3>${escapeHTML(entry.title)}</h3>
+          <p>${escapeHTML(entry.description)}</p>
+          <div class="tag-line">${entry.tags.map((tag) => `#${escapeHTML(tag)}`).join(' · ')}</div>
+        </a>
+      `).join('');
+    }
+
+    input?.addEventListener('input', (event) => render(event.target.value));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === '/' && document.activeElement !== input) {
+        event.preventDefault();
+        input?.focus();
+      }
+      if (event.key === 'Escape' && document.activeElement === input) {
+        input.value = '';
+        render('');
+        input.blur();
+      }
+    });
+    document.querySelectorAll('[data-query]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!input) return;
+        input.value = button.dataset.query || '';
+        render(input.value);
+        input.focus();
+      });
+    });
+  </script>
+</BaseLayout>

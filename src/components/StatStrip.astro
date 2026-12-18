@@ -1,0 +1,22 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+  note: string;
+}
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+---
+<section class="stat-strip" aria-label="站点概览">
+  {stats.map((stat) => (
+    <div class="stat-item">
+      <div class="stat-value">{stat.value}</div>
+      <div class="stat-label">{stat.label}</div>
+      <div class="stat-note">{stat.note}</div>
+    </div>
+  ))}
+</section>

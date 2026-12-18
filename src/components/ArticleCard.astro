@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Entry = CollectionEntry<'posts'> | CollectionEntry<'notes'> | any;
+
+interface Props {
+  entry: Entry;
+  href: string;
+  featured?: boolean;
+}
+
+const { entry, href, featured = false } = Astro.props;
+const date = entry.data?.created?.toISOString?.().slice(0, 10) ?? entry.created?.toISOString?.().slice(0, 10) ?? '';
+const tags = entry.data?.tags ?? entry.tags ?? [];
+const minutes = entry.minutes ?? 1;
+---
+<a class:list={['article-card', { featured }]} href={href}>
+  <div class="article-card-top">
+    <span class="kind-badge">{entry.collection === 'posts' || entry.kind === 'post' ? '文章' : '笔记'}</span>
+    <span class="meta">{date}</span>
+  </div>
+  <h3>{entry.data?.title ?? entry.title}</h3>
+  {(entry.data?.description ?? entry.description) && <p>{entry.data?.description ?? entry.description}</p>}
+  <div class="article-card-bottom">
+    <span class="tag-line">{tags.slice(0, 3).map((tag: string) => `#${tag}`).join(' · ')}</span>
+    <span class="read-time">约 {minutes} 分钟</span>
+  </div>
+  <span class="article-card-arrow" aria-hidden="true">↗</span>
+</a>

@@ -1,0 +1,13 @@
+---
+import { site } from '../lib/site';
+import { withBase } from '../lib/paths';
+---
+<footer class="site-footer">
+  <div class="footer-brand"><strong>soys<span class="dot">.</span></strong><p>{site.description}</p></div>
+  <nav class="footer-nav" aria-label="页脚导航">
+    {site.nav.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
+    <a href={withBase(site.rss)}>RSS</a>
+    <a href={withBase('/warframe-news/')}>Warframe 情报站</a>
+  </nav>
+  <div class="footer-meta"><span>© 2026 soys</span><span>Markdown-first · Astro</span><span>GitHub-first · SOYS Prime Personal</span></div>
+</footer>
