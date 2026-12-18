@@ -1,5 +1,1 @@
-# Node version for the soys site
 22.23.4
-
-# package manager
-package-manager: npm

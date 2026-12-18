@@ -19,17 +19,24 @@ const tags = getTagStats(entries);
       </div>
       <div class="page-stat"><strong>{tags.length}</strong><span>个主题</span></div>
     </div>
-    <div class="tag-grid">
-      {tags.map((tag) => (
-        <TagCard
-          tag={tag.tag}
-          count={tag.count}
-          href={tag.href}
-          latest={formatDate(tag.latest)}
-          sample={tag.sample.title}
-        />
-      ))}
-    </div>
+    {tags.length === 0 ? (
+      <section class="empty-state visible">
+        <h2>还没有主题标签</h2>
+        <p>给文章或笔记添加标签后，主题地图会自动生成。</p>
+      </section>
+    ) : (
+      <div class="tag-grid">
+        {tags.map((tag) => (
+          <TagCard
+            tag={tag.tag}
+            count={tag.count}
+            href={tag.href}
+            latest={formatDate(tag.latest)}
+            sample={tag.sample.title}
+          />
+        ))}
+      </div>
+    )}
   </div>
   <SiteFooter slot="footer" />
 </BaseLayout>

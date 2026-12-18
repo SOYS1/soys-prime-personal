@@ -1,4 +1,6 @@
 ---
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteCard from '../components/SiteCard.astro';
@@ -9,9 +11,16 @@ import { withBase } from '../lib/paths';
 const entries = await getAllEntries();
 const tags = getTagStats(entries);
 const latest = entries.slice(0, 3);
-const updated = latest[0] ? formatDate(latest[0].created) : '暂无';
+const updatedDate = latest[0] ? formatDate(latest[0].created) : '';
+
+let warframeCount = 0;
+try {
+  const raw = await readFile(path.resolve(process.cwd(), 'public/warframe-news/data/posts.json'), 'utf8');
+  const data = JSON.parse(raw);
+  if (Array.isArray(data?.posts)) warframeCount = data.posts.length;
+} catch {}
 ---
-<BaseLayout title="SOYS Prime Personal" description="一个网址，进入所有频道。">
+<BaseLayout title="SOYS Prime Personal" description="一个网址，进入所有频道。" portal>
   <header class="portal-header">
     <a class="brand" href={import.meta.env.BASE_URL} aria-label="SOYS Prime Personal">
       <span class="brand-mark brand-sun" aria-hidden="true">S</span>
@@ -28,7 +37,7 @@ const updated = latest[0] ? formatDate(latest[0].created) : '暂无';
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">☾</button>
     </div>
   </header>
-  <main class="portal-main">
+  <main id="main-content" class="portal-main">
     <section class="portal-hero">
       <div class="portal-hero-copy">
         <div class="eyebrow">SOYS PRIME PERSONAL · SUNSET OVER YELLOW SPRINGS</div>
@@ -43,7 +52,7 @@ const updated = latest[0] ? formatDate(latest[0].created) : '暂无';
         <PortalWidget title="活跃频道" value="2" note="Knowledge + Intel" icon="☀" />
         <PortalWidget title="内容条目" value={String(entries.length)} note="持续修订" icon="✦" />
         <PortalWidget title="主题标签" value={String(tags.length)} note="跨文章串联" icon="#" />
-        <PortalWidget title="最近更新" value={updated.slice(5)} note={updated.slice(0, 4)} icon="↗" />
+        <PortalWidget title="最近更新" value={updatedDate ? updatedDate.slice(5) : '—'} note={updatedDate ? updatedDate.slice(0, 4) : '暂无内容'} icon="↗" />
       </aside>
     </section>
 
@@ -68,8 +77,8 @@ const updated = latest[0] ? formatDate(latest[0].created) : '暂无';
           eyebrow="INTEL CHANNEL"
           title="Warframe 情报站"
           description="纯 Warframe 动态报纸：中文翻译、视频价值星级、选题角度与音乐播放器。"
-          status="每小时更新"
-          metric="18 条动态"
+          status="持续整理"
+          metric={warframeCount ? `${warframeCount} 条动态` : '暂无动态'}
           variant="warframe"
           cta="打开情报站"
         />
@@ -92,18 +101,22 @@ const updated = latest[0] ? formatDate(latest[0].created) : '暂无';
           <h2>知识库最近更新</h2>
           <a class="section-link" href={withBase('/posts/')}>全部文章 →</a>
         </div>
-        <div class="recent-list compact-list">
-          {latest.map((entry) => (
-            <a class="recent-row" href={entry.href}>
-              <span class="recent-date">{formatDate(entry.created).slice(5).replace('-', '.')}</span>
-              <span class="recent-main">
-                <strong>{entry.title}</strong>
-                <span class="recent-desc">{entry.description}</span>
-              </span>
-              <span class="recent-arrow">→</span>
-            </a>
-          ))}
-        </div>
+        {latest.length > 0 ? (
+          <div class="recent-list compact-list">
+            {latest.map((entry) => (
+              <a class="recent-row" href={entry.href}>
+                <span class="recent-date">{formatDate(entry.created).slice(5).replace('-', '.')}</span>
+                <span class="recent-main">
+                  <strong>{entry.title}</strong>
+                  <span class="recent-desc">{entry.description}</span>
+                </span>
+                <span class="recent-arrow">→</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-state">还没有已发布内容。写下一篇 Markdown 后，这里会自动出现。</p>
+        )}
       </div>
       <aside class="intel-snapshot">
         <div class="intel-kicker">INTEL SNAPSHOT</div>
@@ -137,7 +150,12 @@ const updated = latest[0] ? formatDate(latest[0].created) : '暂无';
       if (!button) return;
       const update = () => { const dark = document.documentElement.dataset.theme === 'dark'; button.textContent = dark ? '☀' : '☾'; button.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式'); };
       update();
-      button.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; localStorage.setItem('soys-theme', next); update(); });
+      button.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('soys-theme', next); } catch (error) {}
+        update();
+      });
     });
   </script>
   <SiteFooter slot="footer" />

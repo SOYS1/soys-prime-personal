@@ -11,13 +11,21 @@ const entries = await getAllEntries();
 const tags = getTagStats(entries);
 const featured = entries[0];
 const latest = entries.slice(0, 3);
-const updated = featured ? formatDate(featured.created) : '暂无';
+const updatedDate = featured ? formatDate(featured.created) : '';
+const updatedLabel = updatedDate || '暂无';
 const minutes = totalMinutes(entries);
+const readingPaths = entries.slice(0, 3).map((entry, index) => ({
+  href: entry.href,
+  number: String(index + 1).padStart(2, '0'),
+  title: entry.title,
+  description: entry.description || '继续阅读这篇内容。',
+  accent: ['accent-amber', 'accent-blue', 'accent-green'][index % 3],
+}));
 ---
 <BaseLayout title="知识库" description="SOYS 知识库频道：工具实践、问题记录与可复用想法。">
   <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
   <div class="knowledge-page">
-    <nav class="breadcrumbs"><a href={import.meta.env.BASE_URL}>SOYS 门户</a><span>/</span><span>知识库</span></nav>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href={import.meta.env.BASE_URL}>SOYS 门户</a><span>/</span><span>知识库</span></nav>
 
     <section class="masthead">
       <div class="masthead-copy">
@@ -28,13 +36,15 @@ const minutes = totalMinutes(entries);
           <a class="button primary" href={withBase('/posts/')}>进入文章库</a>
           <a class="button ghost" href={withBase('/search/')}>搜索知识库</a>
         </div>
-        <div class="hero-meta"><span>{entries.length} 条内容</span><span>{tags.length} 个主题</span><span>最近更新 {updated}</span></div>
+        <div class="hero-meta"><span>{entries.length} 条内容</span><span>{tags.length} 个主题</span><span>最近更新 {updatedLabel}</span></div>
       </div>
       <aside class="now-panel">
-        <div class="now-top"><span class="status-dot"></span><span>此刻的知识库</span><span class="meta">{updated}</span></div>
+        <div class="now-top"><span class="status-dot"></span><span>此刻的知识库</span><span class="meta">{updatedLabel}</span></div>
         <div class="now-value">{entries.length}<span>条可检索实践</span></div>
         <ol class="now-list">
-          {latest.map((entry) => <li><a href={entry.href}><span>{formatDate(entry.created)}</span>{entry.title}</a></li>)}
+          {latest.length > 0
+            ? latest.map((entry) => <li><a href={entry.href}><span>{formatDate(entry.created)}</span>{entry.title}</a></li>)
+            : <li class="meta">暂无最近更新</li>}
         </ol>
         <a class="now-link" href={withBase('/tags/')}>看主题地图 →</a>
       </aside>
@@ -51,37 +61,52 @@ const minutes = totalMinutes(entries);
       <div class="stat-item"><div class="stat-value">{entries.length}</div><div class="stat-label">内容条目</div><div class="stat-note">持续修订</div></div>
       <div class="stat-item"><div class="stat-value">{tags.length}</div><div class="stat-label">主题标签</div><div class="stat-note">跨文章串联</div></div>
       <div class="stat-item"><div class="stat-value">{minutes}</div><div class="stat-label">阅读分钟</div><div class="stat-note">按正文估算</div></div>
-      <div class="stat-item"><div class="stat-value">{updated.slice(5)}</div><div class="stat-label">最近更新</div><div class="stat-note">{updated.slice(0, 4)}</div></div>
+      <div class="stat-item"><div class="stat-value">{updatedDate ? updatedDate.slice(5) : '—'}</div><div class="stat-label">最近更新</div><div class="stat-note">{updatedDate ? updatedDate.slice(0, 4) : '暂无内容'}</div></div>
     </section>
 
     <section class="home-section">
       <div class="section-title"><h2>最近写入</h2><a class="section-link" href={withBase('/posts/')}>查看全部 →</a></div>
-      <div class="recent-list">
-        {latest.map((entry) => (
-          <a class="recent-row" href={entry.href}>
-            <span class="recent-date">{formatDate(entry.created).slice(5).replace('-', '.')}</span>
-            <span class="recent-main"><strong>{entry.title}</strong><span class="recent-desc">{entry.description}</span></span>
-            <span class="recent-time">约 {entry.minutes} 分钟</span><span class="recent-arrow">→</span>
-          </a>
-        ))}
-      </div>
+      {latest.length > 0 ? (
+        <div class="recent-list">
+          {latest.map((entry) => (
+            <a class="recent-row" href={entry.href}>
+              <span class="recent-date">{formatDate(entry.created).slice(5).replace('-', '.')}</span>
+              <span class="recent-main"><strong>{entry.title}</strong><span class="recent-desc">{entry.description}</span></span>
+              <span class="recent-time">约 {entry.minutes} 分钟</span><span class="recent-arrow">→</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">还没有已发布内容。</p>
+      )}
     </section>
 
     <section class="home-section">
       <div class="section-title"><h2>按主题进入</h2><a class="section-link" href={withBase('/tags/')}>全部标签 →</a></div>
-      <div class="tag-grid">
-        {tags.slice(0, 6).map((tag) => <TagCard tag={tag.tag} count={tag.count} href={tag.href} latest={formatDate(tag.latest)} sample={tag.sample.title} />)}
-      </div>
+      {tags.length > 0 ? (
+        <div class="tag-grid">
+          {tags.slice(0, 6).map((tag) => <TagCard tag={tag.tag} count={tag.count} href={tag.href} latest={formatDate(tag.latest)} sample={tag.sample.title} />)}
+        </div>
+      ) : (
+        <p class="empty-state">还没有主题标签。</p>
+      )}
     </section>
 
-    <section class="home-section">
-      <div class="section-title"><h2>阅读路径</h2><span class="meta">从真实内容开始</span></div>
-      <div class="feature-grid">
-        <a class="feature-card accent-amber" href={withBase('/posts/orca-help-guide/')}><span class="path-number">01</span><h3>CLI 工具线</h3><p>从 Orca 命令速查开始，继续到多项目群聊工作流。</p><span class="feature-cta">进入路径 →</span></a>
-        <a class="feature-card accent-blue" href={withBase('/posts/s-ui-setup-guide/')}><span class="path-number">02</span><h3>服务搭建线</h3><p>按步骤复盘 S-UI 面板、节点创建和客户端导入。</p><span class="feature-cta">进入路径 →</span></a>
-        <a class="feature-card accent-green" href={withBase('/posts/orca-multi-project-chat/')}><span class="path-number">03</span><h3>工作流线</h3><p>用项目标签和 bot item，在一个群聊里并行跟进多个项目。</p><span class="feature-cta">进入路径 →</span></a>
-      </div>
-    </section>
+    {readingPaths.length > 0 && (
+      <section class="home-section">
+        <div class="section-title"><h2>阅读路径</h2><span class="meta">从真实内容开始</span></div>
+        <div class="feature-grid">
+          {readingPaths.map((path) => (
+            <a class={`feature-card ${path.accent}`} href={path.href}>
+              <span class="path-number">{path.number}</span>
+              <h3>{path.title}</h3>
+              <p>{path.description}</p>
+              <span class="feature-cta">进入路径 →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="principles-band">
       <div class="eyebrow">GARDEN RULES</div><h2>这个站点怎么维护</h2>

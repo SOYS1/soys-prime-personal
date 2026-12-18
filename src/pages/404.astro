@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { withBase } from '../lib/paths';
+---
+<BaseLayout title="页面未找到" description="页面不存在或已经移动。" noindex>
+  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
+  <div class="simple-page">
+    <div class="eyebrow">404 / NOT FOUND</div>
+    <h1 class="page-title">这一页暂时不在这里。</h1>
+    <p class="lede">链接可能已经移动，或者地址写错了。可以从下面重新进入站点。</p>
+    <div class="hero-actions">
+      <a class="button primary" href={withBase('/')}>返回门户</a>
+      <a class="button ghost" href={withBase('/knowledge/')}>进入知识库</a>
+      <a class="button ghost" href={withBase('/search/')}>搜索内容</a>
+    </div>
+  </div>
+  <SiteFooter slot="footer" />
+</BaseLayout>

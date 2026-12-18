@@ -7,6 +7,7 @@ import TableOfContents from '../../components/TableOfContents.astro';
 import ReadingMeta from '../../components/ReadingMeta.astro';
 import { getCollection, render } from 'astro:content';
 import { readingMinutes } from '../../lib/reading-time';
+import { withBase } from '../../lib/paths';
 
 export async function getStaticPaths() {
   const notes = (await getCollection('notes'))
@@ -19,11 +20,11 @@ const { note } = Astro.props;
 const { Content, headings } = await render(note);
 const minutes = readingMinutes(note.body ?? '');
 ---
-<BaseLayout title={note.data.title} description={note.data.description ?? note.data.title}>
+<BaseLayout title={note.data.title} description={note.data.description ?? note.data.title} ogType="article">
   <SiteHeader slot="header" pathname={Astro.url.pathname} />
   <div class="article-shell single">
     <article class="article-main">
-      <nav class="breadcrumbs"><a href="/notes/">笔记</a><span>/</span><span>{note.data.title}</span></nav>
+      <nav class="breadcrumbs" aria-label="面包屑"><a href={withBase('/notes/')}>笔记</a><span>/</span><span>{note.data.title}</span></nav>
       <div class="eyebrow article-eyebrow">{note.data.type} · {note.data.maturity}</div>
       <h1>{note.data.title}</h1>
       {note.data.description && <p class="article-subtitle">{note.data.description}</p>}

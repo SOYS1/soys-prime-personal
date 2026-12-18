@@ -5,12 +5,10 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import TagPills from '../components/TagPills.astro';
 import { getAllEntries, getTagStats, formatDate } from '../lib/content';
-import { site } from '../lib/site';
 import { withBase } from '../lib/paths';
 
 const entries = await getAllEntries();
 const tagStats = getTagStats(entries);
-const latest = entries.slice(0, 3);
 const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
 ---
 <BaseLayout title="搜索与浏览" description="搜索与浏览 SOYS 知识库内容">
@@ -28,16 +26,17 @@ const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
 
     <section class="search-initial">
       <div class="section-title">
-        <h2>最近更新</h2>
+        <h2 id="search-heading">最近更新</h2>
         <span class="meta">更新于 {updated}</span>
       </div>
       <div id="search-results" class="card-grid">
-        {latest.map((entry) => (
+        {entries.map((entry) => (
           <div class="search-result-item" data-search-entry data-text={`${entry.title} ${entry.description} ${entry.tags.join(' ')}`.toLowerCase()}>
             <ArticleCard entry={entry as any} href={entry.href} />
           </div>
         ))}
       </div>
+      {entries.length === 0 && <p id="search-initial-empty" class="empty-state">还没有已发布内容。</p>}
       <p id="search-empty" class="empty-state" hidden>没有命中内容。试试关键词 <button class="inline-tag" type="button" data-query="orca">orca</button> 或 <button class="inline-tag" type="button" data-query="s-ui">s-ui</button>。</p>
     </section>
 
@@ -56,6 +55,8 @@ const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
     const results = document.querySelector('#search-results');
     const count = document.querySelector('#search-result-count');
     const empty = document.querySelector('#search-empty');
+    const initialEmpty = document.querySelector('#search-initial-empty');
+    const heading = document.querySelector('#search-heading');
     const initialHTML = results ? results.innerHTML : '';
 
     function escapeHTML(value) {
@@ -64,12 +65,15 @@ const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
 
     function render(query) {
       const q = query.trim().toLowerCase();
+      if (heading) heading.textContent = q ? '搜索结果' : '最近更新';
       if (!q) {
         results.innerHTML = initialHTML;
         empty.hidden = true;
+        if (initialEmpty) initialEmpty.hidden = false;
         count.textContent = `共 ${allEntries.length} 条内容`;
         return;
       }
+      if (initialEmpty) initialEmpty.hidden = true;
       const matches = allEntries.filter((entry) =>
         `${entry.title} ${entry.description} ${entry.tags.join(' ')} ${entry.type}`.toLowerCase().includes(q)
       );

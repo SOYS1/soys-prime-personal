@@ -33,9 +33,14 @@ const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
       {tags.slice(0, 8).map((tag) => <a class="filter-chip" href={tag.href}>#{tag.tag} · {tag.count}</a>)}
     </nav>
 
-    {grouped.map((group) => (
+    {entries.length === 0 ? (
+      <section class="empty-state visible">
+        <h2>还没有已发布文章</h2>
+        <p>在 <code>content/posts/</code> 中新增 Markdown 文章并发布后，这里会自动出现。</p>
+      </section>
+    ) : grouped.map((group) => (
       <section class="month-group">
-        <div class="month-title">{group.label} · {group.entries.length} 条</div>
+        <h2 class="month-title">{group.label} · {group.entries.length} 条</h2>
         <div class="card-grid">
           {group.entries.map((entry, index) => (
             <ArticleCard entry={entry as any} href={entry.href} featured={index === 0 && group === grouped[0]} />

@@ -26,9 +26,12 @@ const notes = await getPublishedNotes();
         <a class="button primary" href={withBase('/posts/')}>去文章库</a>
       </section>
     ) : (
-      <div class="card-grid">
-        {notes.map((note) => <ArticleCard entry={note as any} href={note.href} />)}
-      </div>
+      <>
+        <h2 class="sr-only">全部笔记</h2>
+        <div class="card-grid">
+          {notes.map((note) => <ArticleCard entry={note as any} href={note.href} />)}
+        </div>
+      </>
     )}
   </div>
   <SiteFooter slot="footer" />

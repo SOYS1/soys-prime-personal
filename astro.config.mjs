@@ -11,5 +11,9 @@ export default defineConfig({
       wrap: true,
     },
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      customPages: ['https://soys1.github.io/soys-prime-personal/warframe-news/'],
+    }),
+  ],
 });

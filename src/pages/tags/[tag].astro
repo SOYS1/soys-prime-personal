@@ -5,6 +5,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import TagPills from '../../components/TagPills.astro';
 import { getAllEntries, getTagStats } from '../../lib/content';
+import { withBase } from '../../lib/paths';
 
 export async function getStaticPaths() {
   const entries = await getAllEntries();
@@ -22,7 +23,7 @@ const relatedTags = getTagStats(items)
 <BaseLayout title={`#${tag.tag}`} description={`标签 ${tag.tag}`}>
   <SiteHeader slot="header" pathname={Astro.url.pathname} />
   <div class="library-page">
-    <nav class="breadcrumbs"><a href="/tags/">主题地图</a><span>/</span><span>#{tag.tag}</span></nav>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href={withBase('/tags/')}>主题地图</a><span>/</span><span>#{tag.tag}</span></nav>
     <div class="page-heading">
       <div>
         <div class="eyebrow">TOPIC</div>
@@ -31,6 +32,7 @@ const relatedTags = getTagStats(items)
       </div>
       <div class="page-stat"><strong>{items.length}</strong><span>条内容</span></div>
     </div>
+    <h2 class="sr-only">包含 #{tag.tag} 的内容</h2>
     <div class="card-grid">
       {items.map((entry) => <ArticleCard entry={entry as any} href={entry.href} />)}
     </div>

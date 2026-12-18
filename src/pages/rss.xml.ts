@@ -10,7 +10,7 @@ export async function GET(context) {
   return rss({
     title: 'soys',
     description: '个人知识库',
-    site: context.site,
+    site: new URL(withBase('/'), context.site).href,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description ?? '',

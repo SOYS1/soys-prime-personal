@@ -10,6 +10,7 @@ import ReadingMeta from '../../components/ReadingMeta.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
 import { getCollection, render } from 'astro:content';
 import { getPublishedPosts, getRelated, formatDate } from '../../lib/content';
+import { withBase } from '../../lib/paths';
 import { readingMinutes } from '../../lib/reading-time';
 
 export async function getStaticPaths() {
@@ -23,16 +24,16 @@ const { post, prev, next } = Astro.props;
 const { Content, headings } = await render(post);
 const minutes = readingMinutes(post.body ?? '');
 const published = await getPublishedPosts();
-const current = published.find((item) => item.href === `/posts/${post.id}/`) ?? published[0];
+const current = published.find((item) => item.id === post.id) ?? published[0];
 const related = current ? getRelated(current, published, 2) : [];
-const prevNav = prev ? { href: `/posts/${prev.id}/`, title: prev.data.title } : undefined;
-const nextNav = next ? { href: `/posts/${next.id}/`, title: next.data.title } : undefined;
+const prevNav = prev ? { href: withBase(`/posts/${prev.id}/`), title: prev.data.title } : undefined;
+const nextNav = next ? { href: withBase(`/posts/${next.id}/`), title: next.data.title } : undefined;
 ---
-<BaseLayout title={post.data.title} description={post.data.description ?? post.data.title}>
+<BaseLayout title={post.data.title} description={post.data.description ?? post.data.title} ogType="article">
   <SiteHeader slot="header" pathname={Astro.url.pathname} />
   <div class="article-shell">
     <article class="article-main">
-      <nav class="breadcrumbs"><a href="/posts/">文章库</a><span>/</span><span>{post.data.title}</span></nav>
+      <nav class="breadcrumbs" aria-label="面包屑"><a href={withBase('/posts/')}>文章库</a><span>/</span><span>{post.data.title}</span></nav>
       <div class="eyebrow article-eyebrow">{post.data.type} · {post.data.maturity}</div>
       <h1>{post.data.title}</h1>
       {post.data.description && <p class="article-subtitle">{post.data.description}</p>}

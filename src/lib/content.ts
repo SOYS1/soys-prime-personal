@@ -85,7 +85,7 @@ export function getTagStats(entries: EntryView[]): TagView[] {
 export function groupByMonth(entries: EntryView[]): { label: string; entries: EntryView[] }[] {
   const map = new Map<string, EntryView[]>();
   for (const entry of entries) {
-    const label = `${entry.created.getFullYear()}-${String(entry.created.getMonth() + 1).padStart(2, '0')}`;
+    const label = `${entry.created.getUTCFullYear()}-${String(entry.created.getUTCMonth() + 1).padStart(2, '0')}`;
     map.set(label, [...(map.get(label) ?? []), entry]);
   }
   return [...map.entries()].map(([label, items]) => ({ label, entries: items }));
@@ -108,5 +108,5 @@ export function totalMinutes(entries: EntryView[]): number {
 }
 
 export function formatDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
 }
