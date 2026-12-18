@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warframe 情报站 · SOYS Prime Personal</title>
+<meta name="description" content="纯 Warframe 动态报纸：中文翻译、视频价值星级、选题角度，每小时更新。">
+<link rel="stylesheet" href="news.css">
+<link rel="stylesheet" href="../assets/player.css">
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="mast-top">
+      <a href="../home.html">← SOYS Prime Personal</a>
+      <span id="dateline"></span>
+      <span>每小时更新 · soys prime 译</span>
+    </div>
+    <h1>Warframe 情报站</h1>
+    <p class="mast-sub">THE WARFRAME GAZETTE · 黄泉上的夕阳 专属情报报纸 · 纯 Warframe，无杂讯</p>
+    <div class="rule-double"></div>
+  </header>
+
+  <section class="briefing" id="briefing"></section>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="搜索动态、奖励、兑换码…">
+    <div id="cats" class="cats"></div>
+    <label><input type="checkbox" id="onlyUnread"> 只看未读</label>
+    <label><input type="checkbox" id="onlyFav"> 只看收藏</label>
+    <label><input type="checkbox" id="hideDone"> 隐藏已做视频</label>
+    <select id="sort">
+      <option value="new">最新优先</option>
+      <option value="score">视频价值优先</option>
+      <option value="deadline">截止优先</option>
+    </select>
+    <button id="copyBrief" class="stamp-btn">复制简报给 Orca</button>
+  </div>
+
+  <main id="front"></main>
+  <section id="guides"></section>
+  <main id="list"></main>
+
+  <footer>
+    <p>术语译名参考 <a href="https://wf.wiki/" target="_blank" rel="noopener">wf.wiki</a> · 点击标题或图片打开原文 · 收藏/已读/评分保存在本机浏览器</p>
+    <p>SOYS Prime Personal · 黄泉上的夕阳 · 由 soys prime 维护</p>
+  </footer>
+</div>
+<script src="news.js"></script>
+<script src="../assets/player.js" data-base="../"></script>
+</body>
+</html>
