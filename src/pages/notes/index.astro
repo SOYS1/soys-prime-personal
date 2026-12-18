@@ -9,7 +9,7 @@ import { withBase } from '../../lib/paths';
 const notes = await getPublishedNotes();
 ---
 <BaseLayout title="笔记" description="全部笔记">
-  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
   <div class="library-page">
     <div class="page-heading">
       <div>

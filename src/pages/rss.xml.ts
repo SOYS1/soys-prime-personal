@@ -1,5 +1,7 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { withBase } from '../lib/paths';
+
 
 export async function GET(context) {
   const posts = (await getCollection('posts'))
@@ -13,7 +15,7 @@ export async function GET(context) {
       title: post.data.title,
       description: post.data.description ?? '',
       pubDate: post.data.created,
-      link: `/posts/${post.id}/`,
+      link: withBase(`/posts/${post.id}/`),
     })),
   });
 }

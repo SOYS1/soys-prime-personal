@@ -34,7 +34,7 @@ function normalize(entry: Entry): EntryView {
     collection: entry.collection,
     title: entry.data.title,
     description: entry.data.description ?? '',
-    href: entry.collection === 'posts' ? `/posts/${entry.id}/` : `/notes/${entry.id}/`,
+    href: withBase(entry.collection === 'posts' ? `/posts/${entry.id}/` : `/notes/${entry.id}/`),
     created: entry.data.created,
     tags: entry.data.tags ?? [],
     type: entry.data.type ?? entry.collection,

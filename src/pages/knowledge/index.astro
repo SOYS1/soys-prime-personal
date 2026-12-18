@@ -15,7 +15,7 @@ const updated = featured ? formatDate(featured.created) : '暂无';
 const minutes = totalMinutes(entries);
 ---
 <BaseLayout title="知识库" description="SOYS 知识库频道：工具实践、问题记录与可复用想法。">
-  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
   <div class="knowledge-page">
     <nav class="breadcrumbs"><a href={import.meta.env.BASE_URL}>SOYS 门户</a><span>/</span><span>知识库</span></nav>
 

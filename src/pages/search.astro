@@ -13,8 +13,8 @@ const tagStats = getTagStats(entries);
 const latest = entries.slice(0, 3);
 const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
 ---
-<BaseLayout title={site.name} description={site.description}>
-  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+<BaseLayout title="搜索与浏览" description="搜索与浏览 SOYS 知识库内容">
+  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
   <div class="search-page">
     <div class="eyebrow">BROWSE / SEARCH</div>
     <h1 class="page-title">搜索与浏览</h1>

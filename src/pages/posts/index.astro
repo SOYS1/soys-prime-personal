@@ -12,7 +12,7 @@ const grouped = groupByMonth(entries);
 const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
 ---
 <BaseLayout title="文章" description="全部文章">
-  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
   <div class="library-page">
     <div class="page-heading">
       <div>

@@ -9,7 +9,7 @@ const entries = await getAllEntries();
 const tags = getTagStats(entries);
 ---
 <BaseLayout title="标签" description="主题地图">
-  <SiteHeader slot="header" pathname={Astro.url.pathname} />
+  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
   <div class="library-page">
     <div class="page-heading">
       <div>
