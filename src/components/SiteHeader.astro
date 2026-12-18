@@ -10,18 +10,37 @@ function isActive(href: string) {
   if (clean === '/') return pathname === base + '/' || pathname === '/';
   return pathname === href || pathname.startsWith(href);
 }
+
+const knowledgePath = withBase('/knowledge/');
+const isKnowledge = pathname.startsWith(knowledgePath)
+  || pathname.startsWith(withBase('/posts/'))
+  || pathname.startsWith(withBase('/notes/'))
+  || pathname.startsWith(withBase('/tags/'))
+  || pathname.startsWith(withBase('/search/'));
+const knowledgeChildren = [
+  { href: '/knowledge/', label: '概览', active: pathname.startsWith(knowledgePath) },
+  { href: '/posts/', label: '文章', active: pathname.startsWith(withBase('/posts/')) },
+  { href: '/notes/', label: '笔记', active: pathname.startsWith(withBase('/notes/')) },
+  { href: '/tags/', label: '标签', active: pathname.startsWith(withBase('/tags/')) },
+  { href: '/search/', label: '搜索', active: pathname.startsWith(withBase('/search/')) },
+];
 ---
 <header class="site-header">
   <a class="brand" href={import.meta.env.BASE_URL} aria-label="soys 首页"><span class="brand-mark" aria-hidden="true">s</span><span class="brand-name">soys<span class="dot">.</span></span><span class="brand-sub">prime personal</span></a>
   {compact ? (
     <nav class="main-nav channel-nav" aria-label="频道导航">
-      <a class="nav-link" href={withBase('/')} aria-current={pathname === withBase('/') ? 'page' : undefined}>SOYS 门户</a>
-      <a class="nav-link" href={withBase('/knowledge/')} aria-current={pathname.startsWith(withBase('/knowledge/')) ? 'page' : pathname.startsWith(withBase('/notes/')) ? 'true' : undefined}>知识库</a>
-      <span class="channel-divider" aria-hidden="true">/</span>
-      <a class="nav-link" href={withBase('/posts/')} aria-current={pathname.startsWith(withBase('/posts/')) ? 'page' : undefined}>文章</a>
-      <a class="nav-link" href={withBase('/tags/')} aria-current={pathname.startsWith(withBase('/tags/')) ? 'page' : undefined}>标签</a>
-      <a class="nav-link" href={withBase('/search/')} aria-current={pathname.startsWith(withBase('/search/')) ? 'page' : undefined}>搜索</a>
-      <a class="nav-link" href={withBase('/warframe-news/')} aria-current={pathname.startsWith(withBase('/warframe-news/')) ? 'page' : undefined}>Warframe</a>
+      <div class="channel-nav-row channel-nav-top" role="group" aria-label="顶层频道">
+        <span class="channel-nav-label" aria-hidden="true">频道</span>
+        <a class="channel-link" href={withBase('/')} aria-current={pathname === withBase('/') ? 'page' : undefined}>SOYS 门户</a>
+        <a class="channel-link" href={knowledgePath} aria-current={isKnowledge ? 'true' : undefined}>知识库</a>
+        <a class="channel-link" href={withBase('/warframe-news/')} aria-current={pathname.startsWith(withBase('/warframe-news/')) ? 'page' : undefined}>Warframe</a>
+      </div>
+      <div class="channel-nav-row channel-nav-sub" role="group" aria-label="知识库子频道">
+        <span class="channel-nav-label" aria-hidden="true">知识库内</span>
+        {knowledgeChildren.map((item) => (
+          <a class="nav-link" href={withBase(item.href)} aria-current={item.active ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </div>
     </nav>
   ) : (
     <nav class="main-nav" aria-label="主导航">
