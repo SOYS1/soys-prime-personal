@@ -1,0 +1,49 @@
+---
+interface Props {
+  href: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  status: string;
+  metric: string;
+  variant: 'knowledge' | 'warframe' | 'planned';
+  cta?: string;
+}
+
+const { href, eyebrow, title, description, status, metric, variant, cta = '进入频道' } = Astro.props;
+---
+<a class:list={['site-card', `site-card-${variant}`]} href={href}>
+  <div class="site-card-visual" aria-hidden="true">
+    {variant === 'knowledge' && (
+      <div class="mini-knowledge">
+        <span class="mini-kicker">KNOWLEDGE</span>
+        <span class="mini-title">文章 · 笔记 · 标签</span>
+        <span class="mini-lines"><i></i><i></i><i></i></span>
+        <span class="mini-pills"><b>orca</b><b>cli</b><b>workflow</b></span>
+      </div>
+    )}
+    {variant === 'warframe' && (
+      <div class="mini-warframe">
+        <span class="mini-kicker">THE WARFRAME GAZETTE</span>
+        <span class="mini-title">情 报 站</span>
+        <span class="mini-rule"></span>
+        <span class="mini-columns"><i></i><i></i><i></i></span>
+        <span class="mini-seal">HOURLY</span>
+      </div>
+    )}
+    {variant === 'planned' && (
+      <div class="mini-planned">
+        <span class="mini-kicker">COMING NEXT</span>
+        <span class="mini-title">{title}</span>
+        <span class="mini-sprout">✦</span>
+      </div>
+    )}
+  </div>
+  <div class="site-card-body">
+    <div class="site-card-top"><span class="site-status">{status}</span><span class="site-metric">{metric}</span></div>
+    <div class="site-eyebrow">{eyebrow}</div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <span class="site-cta">{cta} →</span>
+  </div>
+</a>

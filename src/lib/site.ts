@@ -5,7 +5,8 @@ export const site = {
   github: 'https://github.com/',
   rss: '/rss.xml',
   nav: [
-    { href: '/', label: '首页' },
+    { href: '/', label: '门户' },
+    { href: '/knowledge/', label: '知识库' },
     { href: '/posts/', label: '文章' },
     { href: '/notes/', label: '笔记' },
     { href: '/tags/', label: '标签' },

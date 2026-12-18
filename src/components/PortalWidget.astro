@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  value: string;
+  note: string;
+  icon?: string;
+}
+
+const { title, value, note, icon = '✦' } = Astro.props;
+---
+<div class="portal-widget">
+  <div class="portal-widget-icon" aria-hidden="true">{icon}</div>
+  <div class="portal-widget-value">{value}</div>
+  <div class="portal-widget-title">{title}</div>
+  <div class="portal-widget-note">{note}</div>
+</div>
