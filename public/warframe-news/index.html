@@ -15,7 +15,9 @@
 <meta name="twitter:title" content="Warframe 情报站 · SOYS Prime Personal">
 <meta name="twitter:description" content="纯 Warframe 动态报纸：中文翻译、视频价值星级、选题角度与站内音乐播放器。">
 <link rel="icon" type="image/svg+xml" href="/soys-prime-personal/favicon.svg">
+<link rel="stylesheet" href="/soys-prime-personal/styles.css">
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/news.css">
+<script>try{var t=localStorage.getItem('soys-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){document.documentElement.dataset.theme='light';}</script>
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/player.css">
 <style>body:not(.wf-ready) footer{visibility:hidden}</style>
 <noscript><style>footer{visibility:visible!important}</style></noscript>
@@ -43,10 +45,36 @@
 </head>
 <body>
 <a class="skip-link" href="#front">跳到情报内容</a>
+<header class="site-header">
+  <a class="brand" href="/soys-prime-personal/" aria-label="soys 首页"><span class="brand-mark" aria-hidden="true">s</span><span class="brand-name">soys<span class="dot">.</span></span><span class="brand-sub">prime personal</span></a>
+  <nav class="main-nav channel-nav" aria-label="频道导航">
+    <div class="channel-nav-row channel-nav-top" role="group" aria-label="顶层频道">
+      <span class="channel-nav-label" aria-hidden="true">频道</span>
+      <a class="channel-link" href="/soys-prime-personal/">SOYS 门户</a>
+      <a class="channel-link" href="/soys-prime-personal/knowledge/">知识库</a>
+      <a class="channel-link" href="/soys-prime-personal/warframe-news/" aria-current="page">Warframe</a>
+    </div>
+    <div class="channel-nav-row channel-nav-sub" role="group" aria-label="Warframe 情报站内">
+      <span class="channel-nav-label" aria-hidden="true">情报站内</span>
+      <a class="nav-link" href="#front">头版动态</a>
+      <a class="nav-link" href="#guides">编辑小攻略</a>
+      <a class="nav-link" href="#list">全部动态</a>
+    </div>
+  </nav>
+  <div class="header-actions"><a class="icon-link mobile-search" href="/soys-prime-personal/search/" aria-label="搜索">⌕</a><a class="icon-link" href="/soys-prime-personal/rss.xml" aria-label="RSS 订阅">RSS</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">☾</button></div>
+</header>
+<script>
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.querySelector('#theme-toggle');if(!b)return;
+    var up=function(){var d=document.documentElement.dataset.theme==='dark';b.textContent=d?'☀':'☾';b.setAttribute('aria-label',d?'切换到浅色模式':'切换到深色模式');};
+    up();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('soys-theme',n);}catch(e){}up();});
+  });
+</script>
+
   <div class="paper">
-  <header class="masthead">
+  <header class="gazette-masthead">
     <div class="mast-top">
-      <a href="/soys-prime-personal/">← 返回 SOYS Prime Personal</a>
+      <span>SOYS Prime Personal · Warframe 频道</span>
       <span id="dateline"></span>
       <script>document.getElementById('dateline').textContent = new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });</script>
       <span>持续整理 · soys prime 译</span>
@@ -88,6 +116,19 @@
     <p>SOYS Prime Personal · 黄泉上的夕阳 · 由 soys prime 维护</p>
   </footer>
 </div>
+<footer class="site-footer">
+  <div class="footer-brand"><strong>soys<span class="dot">.</span></strong><p>把用过的工具、验证过的方法和值得复用的想法，写成能找回的经验。</p></div>
+  <nav class="footer-nav" aria-label="页脚导航">
+    <a href="/soys-prime-personal/knowledge/">知识库</a>
+    <a href="/soys-prime-personal/posts/">文章</a>
+    <a href="/soys-prime-personal/notes/">笔记</a>
+    <a href="/soys-prime-personal/tags/">标签</a>
+    <a href="/soys-prime-personal/search/">搜索</a>
+    <a href="/soys-prime-personal/rss.xml">RSS</a>
+    <a href="/soys-prime-personal/warframe-news/">Warframe 情报站</a>
+  </nav>
+  <div class="footer-meta"><span>© 2026 soys</span><span>Markdown-first · Astro</span><span>GitHub-first · SOYS Prime Personal</span></div>
+</footer>
 <script src="/soys-prime-personal/warframe-news/news.js"></script>
 <script src="/soys-prime-personal/warframe-news/player.js"></script>
 </body>

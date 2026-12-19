@@ -8,11 +8,11 @@
 #wf-seek{flex:1;accent-color:#b91c1c;min-width:60px}
 #wf-time{font-size:12px;color:#b8a88f;white-space:nowrap}
 #wf-vol{width:74px;accent-color:#b91c1c}
-#wf-panel{position:fixed;left:14px;right:14px;bottom:70px;z-index:998;width:auto;max-width:430px;margin-left:auto;max-height:62vh;overflow:auto;background:#f4ecd8;color:#1c1710;border:2px solid #2a2118;padding:18px;font-family:Georgia,"Songti SC","SimSun",serif;box-shadow:0 14px 44px rgba(0,0,0,.5)}
+#wf-panel{position:fixed;left:14px;right:14px;bottom:70px;z-index:998;width:auto;max-width:430px;margin-left:auto;max-height:62vh;overflow:auto;background:#f4ecd8;color:#1c1710;border:1px solid #c9b992;border-radius:var(--radius-lg);padding:20px;font-family:Georgia,"Songti SC","SimSun",serif;box-shadow:0 14px 44px rgba(0,0,0,.5)}
 #wf-panel h2{margin:0 0 4px;font-size:22px}
 #wf-panel .sub{color:#6b5d45;font-size:13px;margin:0 0 14px}
 #wf-panel .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-#wf-panel button{background:transparent;border:1.5px solid #2a2118;padding:6px 13px;cursor:pointer;font:inherit;font-weight:700}
+#wf-panel button{background:transparent;border:1px solid #c9b992;border-radius:var(--radius-pill);padding:6px 14px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
 #wf-panel button:hover{background:#1c1710;color:#f4ecd8}
 #wf-panel .album{border-top:1px solid #c9b992;padding:12px 0}
 #wf-panel .album h3{margin:0 0 2px;font-size:18px}
@@ -27,7 +27,7 @@
 #wf-panel .del{font-size:12px;padding:2px 9px}
 #wf-panel code{background:#e7dcc0;padding:1px 6px}
 #wf-panel pre{background:#e7dcc0;padding:10px;overflow:auto;font-size:12px}
-#wf-panel input{background:#fff8e7;border:1px solid #2a2118;padding:8px 10px;font:inherit;width:100%;margin-bottom:8px}
+#wf-panel input{background:#fff8e7;border:1px solid #c9b992;border-radius:var(--radius-pill);padding:9px 16px;font:inherit;width:100%;margin-bottom:8px}
 .hidden{display:none!important}
 @media(max-width:720px){
   #wf-player{padding:8px 10px}
