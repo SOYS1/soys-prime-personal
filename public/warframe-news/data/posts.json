@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T06:54:05.452741Z",
+  "updatedAt": "2026-12-19T10:17:11.402235Z",
   "posts": [
     {
       "id": 20,
@@ -51,6 +51,23 @@
       "angle": "假期免费奖励盘点：Umbra Forma 成品必拿，Tau 警报奖励对刷 Fornax 联盟等级的帮助顺带讲清。",
       "summaryZh": "两波共四条 Gift of the Lotus 警报：第一波 12 月 18 日 11:00 ET 至 12 月 26 日 11:00 ET（Umbra Forma 成品、Primary Arcane Adapter、Fornax Alliance Ace Card、20,000 Chips），第二波 12 月 26 日 11:00 ET 至 1 月 3 日 11:00 ET（Forma 成品、Orokin Reactor、Orokin Catalyst、Vespidae Lashalus、150 Distilled Lashali），打警报任务即可领取。",
       "bodyZh": "DE 进入假期休整前公布了两波 Gift of the Lotus（GOTL）警报，感谢玩家在 Tau 上线周的支持、耐心与反馈，并提到本周已部署三次较大的热修复。\n\n第一波：12 月 18 日（周五）11:00 ET 至 12 月 26 日（周六）11:00 ET\n· Origin System GOTL 警报 1：Umbra Forma（成品）、Primary Arcane Adapter\n· Tau System GOTL 警报 1：Fornax Alliance Ace Card、20,000 Chips\n\n第二波：12 月 26 日（周六）11:00 ET 至 1 月 3 日（周日）11:00 ET\n· Origin System GOTL 警报 2：Forma（成品）、Orokin Reactor、Orokin Catalyst\n· Tau System GOTL 警报 2：Vespidae Lashalus、150 Distilled Lashali\n\n完成对应警报任务即可获得奖励，注意两波各有截止时间，不要错过第一波。"
+    },
+    {
+      "id": 21,
+      "titleZh": "Tau 热修复 45.0.5.1：移除「击杀卓越者」赏金目标，特效强度可调至零",
+      "titleEn": "Tau: Hotfix 45.0.5.1",
+      "category": "更新",
+      "depth": "full",
+      "score": 2,
+      "publishedAt": "2026-12-17T21:37:27Z",
+      "deadlineAt": null,
+      "sourceName": "Warframe 官方补丁说明",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-5",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "顺带一提型选题：做 Tau 赏金/刷声望攻略时提醒观众「击杀卓越者」目标已被暂时移除、不用再等刷怪，并提一句怕闪电特效可把视觉特效强度调到零。",
+      "summaryZh": "官方在 45.0.5 补丁页追加了 45.0.5.1 小节：Fornax 赏金暂时移除「击杀 x 名卓越者」目标，Plat Flip 表情改为无限循环，视觉特效强度滑杆现在可以调到零以完全关闭 Fornax 闪电特效。",
+      "bodyZh": "官方已在 Tau 热修复 45.0.5 的补丁说明页顶部追加 45.0.5.1 小节，以下为全文翻译。\n\n改动：\n· 从 Fornax 赏金中移除「击杀 x 名卓越者（Kill x Eximus）」赏金目标。Fornax 的卓越者刷新率似乎存在更广泛的问题，导致完成这一赏金时体验很差；开发团队正在处理核心问题，因此在新年之前暂时移除该赏金挑战。\n· 应玩家要求，Plat Flip 表情动作现在会无限循环播放。\n· 新增可将「视觉特效强度（Visual Effects Intensity）」滑杆调至零的功能。这样受 Fornax 闪电视觉特效影响的玩家可以将其效果完全移除。"
     },
     {
       "id": 17,
