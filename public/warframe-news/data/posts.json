@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T10:17:49.905047Z",
+  "updatedAt": "2026-12-20T11:16:31.155501Z",
   "posts": [
     {
       "id": 22,
@@ -51,6 +51,23 @@
       "angle": "做假期警报领取攻略时顺带提醒：Tau 警报别从枢纽开，免得观众卡脚本错误白跑一趟。",
       "summaryZh": "在 Fornax 枢纽里通过 Laika 开启 Tau 警报并选择生存任务可能触发脚本错误；请改从 Base of Operations 的星图开启，本波警报 12 月 26 日截止。",
       "bodyZh": "原文未能打开，以下为摘要。\n\n官方提醒：当前 Tau 警报如果在 Fornax 枢纽内通过 Laika 开启，在选择生存（Survival）任务时可能触发脚本错误，导致任务无法正常开始。\n\n临时解决办法：不要走枢纽这条路线，改从 Base of Operations 的星图（Navigation）开启警报——可以选择一个 Fornax 生存任务，或在查看 Tau 星系时使用右上角的警报菜单进入。\n\n· 出问题路线：Fornax 枢纽内找 Laika 开警报\n· 正确路线：Base of Operations 星图，或 Tau 星系界面右上角警报菜单\n· 修复时间：官方计划在新年为后续 Tau 警报处理此问题，本波警报期间未承诺修复\n\n本波 Gift of the Lotus 警报奖励与截止时间见站内已发布的假期警报帖，截止时间为 12 月 26 日。"
+    },
+    {
+      "id": 23,
+      "titleZh": "Rebecca 年终回顾：2026 是 Warframe 史上最佳财务年，但远非完美；2027 还有 Tau 秘密与 Infested",
+      "titleEn": "A 2026 Retrospective, and Looking Ahead to 2027",
+      "category": "社区",
+      "depth": "full",
+      "score": 4,
+      "publishedAt": "2026-12-18T18:01:25Z",
+      "deadlineAt": null,
+      "sourceName": "官方论坛",
+      "sourceUrl": "https://forums.warframe.com/topic/1539646-a-2026-retrospective-and-looking-ahead-to-2027/",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "以「史上最佳财务年却自认远非完美」为钩子，盘点 DE 亲口承认的翻车点与成功点，再展望 2027 年 Tau 秘密和 Infested 内容。",
+      "summaryZh": "创意总监 Rebecca Ford 发帖回顾 2026：Warframe 创下自 2012 年创始人包以来的最佳财务年，但她直言这一年远非完美，Tau bug 太多等问题责任在领导层；2027 年将继续挖掘 Tau 的秘密，并为 Infested 的动向做准备。",
+      "bodyZh": "「Xata。真相。知识之上无神，谎言在真相面前无所遁形。」——Albrecht Entrati\n\n2026 年即将结束。这一年该如何评价？\n\n要说这是完美的一年，那是谎言——但就一个非常重要的商业指标而言，它确实是完美的。这一年，Warframe 迎来了史上最佳的财务年。从 2012 年我们推出创始人包（Founder Packs）开始，一直到 2026 年，Warframe 在今年创下了新纪录。\n\n如果我们是另一类公司，光是营收纪录就足够庆祝了。但这是非常不完美的一年，不是吗？我们是一家由修补匠、实验者和开发者组成的公司，喜欢追踪并从自己的想法中学习。今年年初，我们推出了口碑较差的想法之一（Scary Shadowgrapher），它的评价没有 Veilbreaker Kahl 那么差，但也相差不远。\n\n· Jade Shadows: Constellations 太短了。\n· Iceblade 的目标太隐晦。\n· Tau 不是《Warframe 2》，而且 bug 太多（现在依然如此）（Catulast 倒是不介意）。\n\n这些批评都成立。我们知道这一点。领导团队和我为今年这些不完美给团队与玩家带来的影响负全部责任。\n\n希望并未消失——我们也知道，今年有很多东西做得非常、非常出色。\n\n· Sirius & Orion 是 Warframe 迄今为止最有趣、最独特的设计。\n· Warframe 的 6 人内容依然行得通！\n· Tau 证明了玩家对 Sol 之外世界有胃口，我们只需要做出对的菜单。\n\n我们努力从 2026 年中学习，让 2027 年因这些教训而更强大。坚持住，Tenno。我们知道该怎么做。向前出发，去创造更多 Tau 的秘密，并确保我们准备好迎接 Infested 对 2026 年的「回应」。\n\n感谢大家今年的时间与支持！\n\n别在 Portau 里输光一切！\n\nRebecca Ford"
     },
     {
       "id": 16,
