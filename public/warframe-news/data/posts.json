@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-19T10:17:11.402235Z",
+  "updatedAt": "2026-12-20T10:17:49.905047Z",
   "posts": [
+    {
+      "id": 22,
+      "titleZh": "Pablo 确认：2027 年初 Loki 重做时将削弱 Cyte-09",
+      "titleEn": "Warframe Confirms Cyte-09 Nerfs and Loki Rework for Early 2027",
+      "category": "更新",
+      "depth": "full",
+      "score": 4,
+      "publishedAt": "2026-12-19T12:24:13Z",
+      "deadlineAt": null,
+      "sourceName": "GameRiv（转述 Pablo 在 X 的回复）",
+      "sourceUrl": "https://gameriv.com/warframe-cyte-09-nerf-loki-rework-2027/",
+      "imageUrl": "https://gameriv.com/wp-content/uploads/2026/11/Warframe-Tau-Update.jpg",
+      "imageCaption": "Warframe: Tau 更新主视觉图（图源 Digital Extremes，经 GameRiv 转载）",
+      "angle": "趁削弱落地前做一期 Cyte-09 隔墙清图配装实测，结尾带 Loki 重做前瞻，一条视频吃两个热点。",
+      "summaryZh": "设计总监 Pablo Alonso 12 月 18 日在 X 上确认，2027 年初重做 Loki 的同时会削弱 Cyte-09，具体改动尚未公布。",
+      "bodyZh": "Warframe 设计总监 Pablo Alonso 已确认，Cyte-09 将在 2027 年初迎来削弱，时间点与 Loki 的重做同步。\n\n12 月 18 日，Pablo 在 X 上回复玩家讨论时写道：「明年初。我们重做 Loki 的时候，就会削弱 Cyte。」这条回复的背景，是社区创作者 iFlynn 分享的 Cyte-09 配装实机画面引发热议——这类配装能隔墙高效清敌，几乎不停火。\n\nCyte-09 出自《Warframe: 1999》，定位是精准射击、潜行与弱点伤害。让他过强的核心是两个技能的组合：\n· 「侦察」：透墙标出敌人、提高弱点伤害，并为武器提供额外穿透。\n· 「补给」：瞬间补满武器弹匣，同时附加元素伤害与异常状态。\n两者叠加后，优化配装可以隔墙成片清敌，射击间隔的空档被压到极低。\n\nDE 此前已经动过相关组合：热修复 44.1.3 移除了元素弹药与 Sobek「酸性弹壳」模组之间的递归触发，并把爆炸半径从 15 米降到 10 米，当时官方点名的理由是这类配装在仲裁和 Operation: Taubound 中的流行度不断上升。如今玩家又开发出其他高效打法，DE 决定直接对 Cyte-09 本人下手。\n\nLoki 一侧则是好消息。DE 在 Devstream 199 上已宣布，Loki 将迎来技能调整（Retouch），为 2027 年与 Nezha 同批推出的 Heirloom 外观做准备。Loki 是游戏最老的战甲之一，技能组相对简单，这次重做如何在保留潜行与欺骗玩法的同时现代化，值得期待。\n\n目前官方尚未公布 Cyte-09 具体削弱哪些技能、Loki 重做的具体内容，玩家还需等待后续消息。"
+    },
     {
       "id": 20,
       "titleZh": "Tau 周末警报已开启：第一波 Umbra Forma 等奖励，12 月 26 日截止",
