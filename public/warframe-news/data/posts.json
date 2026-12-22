@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-21T03:42:23.053022Z",
+  "updatedAt": "2026-12-22T01:24:20.955629Z",
   "posts": [
+    {
+      "id": 26,
+      "titleZh": "官方社区直播 2027 年 1 月回归，具体日期未公布",
+      "titleEn": "Community Streams return in January, 2027!",
+      "category": "社区",
+      "depth": "summary",
+      "score": 2,
+      "publishedAt": "2026-12-21T23:25:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "官方论坛",
+      "sourceUrl": "https://forums.warframe.com/topic/1540408-community-streams-return-in-january-2027/",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "年末排期提醒：官方直播停播到 1 月，这段时间选题靠警报奖励和 Drops 挂机内容撑。",
+      "summaryZh": "DE 宣布 2026 年社区直播与 Twitch Drops 活动收尾，社区直播将于 2027 年 1 月回归；Prime Time 等具体日期未公布，假期期间可先拿 12 月 23 日截止的聊天徽章和 12 月 23 日开启的 Tau Drops 第二波。",
+      "bodyZh": "· 2026 年的社区直播和 Twitch Drops 活动随年末收尾，官方社区直播将于 2027 年 1 月回归。\n· 帖内未公布 Prime Time、Emisión Tenno 或 Devstream 的具体日期与时间，也没有新的掉落奖励安排。\n· 假期期间仍在进行的两档活动：Tau Twitch 聊天徽章（观看或订阅领取，12 月 23 日截止）；Tau 主题社区展示图 Drops 第二波（12 月 23 日至 1 月 6 日，详见站内另一条）。"
+    },
+    {
+      "id": 25,
+      "titleZh": "Tau Twitch Drops 第二波 12 月 23 日开启：挂满 3 小时拿两张社区展示图与卡包",
+      "titleEn": "Tau Directory-Wide Twitch Drops Campaign pt. 2 [STARTS DECEMBER 23]",
+      "category": "直播掉落",
+      "depth": "full",
+      "score": 4,
+      "publishedAt": "2026-12-21T23:24:00.000Z",
+      "deadlineAt": "2027-01-06T17:00:00.000Z",
+      "sourceName": "官方论坛",
+      "sourceUrl": "https://forums.warframe.com/topic/1539620-tau-directory-wide-twitch-drops-campaign-pt-2-starts-december-23/?utm_medium=in-game&utm_source=in-game&utm_campaign=2026-12-TauDrops-23",
+      "imageUrl": "https://forums.warframe.com/uploads/monthly_2026_12/image.png.4a3f0b4f8cd8d2e36c0ad6cd48c3f7d5.png",
+      "imageCaption": "Tau Twitch Drops 第二波官方宣传图",
+      "angle": "提醒观众提前绑好 Twitch 账号，12 月 24 日凌晨开挂 3 小时一次拿满，展示图以后要花白金买、现在免费。",
+      "summaryZh": "12 月 23 日美东中午（北京时间 12 月 24 日凌晨 1 点）至 1 月 6 日美东中午（北京时间 1 月 7 日凌晨 1 点），看任意开启 Drops 的 Warframe 目录直播累计 1/2/3 小时，依次拿 The Fornax Drowners 社区展示图、Brysko and Laika 社区展示图、Fornax Alliance Card Grab Bag。",
+      "bodyZh": "假期休息期间，Tau 主题 Twitch Drops 第二波来了。这次的展示图（Display）由社区画师 Eleanor Grootch 与 ZliDe 创作，主角都是 Brysko。\n\n活动时间：12 月 23 日美东时间中午 12 点至 1 月 6 日美东时间中午 12 点（北京时间 12 月 24 日凌晨 1 点至 1 月 7 日凌晨 1 点）。在 Warframe 目录下观看任意开启 Drops 的直播即可，不限频道，累计观看时长领取：\n· 累计 1 小时：The Fornax Drowners Community Display（社区展示图）\n· 累计 2 小时：Brysko and Laika Community Display（社区展示图）\n· 累计 3 小时：Fornax Alliance Card Grab Bag（Fornax 联盟卡包）\n\n领取前先在 warframe.com/user 把 Warframe 账号与 Twitch 账号绑定，绑定成功会显示你的 Twitch 用户名；若报错或没显示，解绑后重新绑定。多个 Warframe 账号绑同一个 Twitch 账号可能导致掉落发放出问题，建议全部解绑后只绑要用的那个。\n\n活动结束后，这两张展示图之后会在新一年某个时间上架游戏内 Market，用 Platinum（白金）购买，具体时间未公布。\n\n主播侧：把直播分类设为 Warframe 目录，并在 Twitch 主播后台开启 Drops（Viewer Rewards 子分类）即可参与。"
+    },
     {
       "id": 24,
       "titleZh": "小 tip：沉沦之地普通+钢铁一周能拿两份奖励",
