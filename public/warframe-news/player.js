@@ -88,8 +88,8 @@
   const $ = id => document.getElementById(id);
   function positionPanel() {
     const h = bar.getBoundingClientRect().height;
-    const base = window.innerWidth <= 720 ? 104 : 70;
-    panel.style.bottom = Math.max(base, Math.ceil(h + 12)) + 'px';
+    const base = window.innerWidth <= 720 ? 128 : 82;
+    panel.style.bottom = Math.max(base, Math.ceil(h + 24)) + 'px';
   }
   positionPanel();
   window.addEventListener('resize', positionPanel);
