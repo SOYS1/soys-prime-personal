@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:31:10.529980Z",
+  "updatedAt": "2026-12-22T04:52:32.733079Z",
   "posts": [
     {
       "id": 26,
@@ -54,9 +54,9 @@
     },
     {
       "id": 34,
-      "titleZh": "【玩家玩法】Chimeric Distillate 高效刷法（45.0.5 后）",
+      "titleZh": "Chimeric Distillate 高效刷法（45.0.5 后）",
       "titleEn": "How to Farm Chimeric Distillate",
-      "category": "冷门机制",
+      "category": "玩家玩法",
       "depth": "summary",
       "score": 4,
       "publishedAt": "2026-12-19T20:00:00.000Z",
@@ -122,9 +122,9 @@
     },
     {
       "id": 33,
-      "titleZh": "【玩家玩法】Brysko 部件刷取路线：三枢纽各掉一个",
+      "titleZh": "Brysko 部件刷取路线：三枢纽各掉一个",
       "titleEn": "How to Get Brysko",
-      "category": "冷门机制",
+      "category": "玩家玩法",
       "depth": "summary",
       "score": 4,
       "publishedAt": "2026-12-18T20:00:00.000Z",
@@ -309,9 +309,9 @@
     },
     {
       "id": 37,
-      "titleZh": "【细节】The Fornax Informer 三桩侦探案冷门规则",
+      "titleZh": "The Fornax Informer 三桩侦探案冷门规则",
       "titleEn": "The Fornax Informer Guide",
-      "category": "冷门机制",
+      "category": "细节",
       "depth": "summary",
       "score": 4,
       "publishedAt": "2026-12-15T20:00:00.000Z",
@@ -326,9 +326,9 @@
     },
     {
       "id": 36,
-      "titleZh": "【细节】Portau 牌面：被划掉脸的 Seven",
+      "titleZh": "Portau 牌面：被划掉脸的 Seven",
       "titleEn": "Portau Card Faces",
-      "category": "冷门机制",
+      "category": "细节",
       "depth": "summary",
       "score": 3,
       "publishedAt": "2026-12-15T20:00:00.000Z",
@@ -411,9 +411,9 @@
     },
     {
       "id": 32,
-      "titleZh": "【玩家玩法】Brysko 配装：Corecracker + Blood Gambit 流",
+      "titleZh": "Brysko 配装：Corecracker + Blood Gambit 流",
       "titleEn": "Best Brysko Builds",
-      "category": "冷门机制",
+      "category": "玩家玩法",
       "depth": "summary",
       "score": 4,
       "publishedAt": "2026-12-12T20:00:00.000Z",
@@ -428,9 +428,9 @@
     },
     {
       "id": 35,
-      "titleZh": "【细节】Brysko 的 Prex Card 藏在 Lastbloom Lounge",
+      "titleZh": "Brysko 的 Prex Card 藏在 Lastbloom Lounge",
       "titleEn": "Brysko Prex Card Location",
-      "category": "冷门机制",
+      "category": "细节",
       "depth": "summary",
       "score": 3,
       "publishedAt": "2026-12-11T20:00:00.000Z",
