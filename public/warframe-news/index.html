@@ -19,8 +19,6 @@
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/news.css">
 <script>try{var t=localStorage.getItem('soys-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){document.documentElement.dataset.theme='light';}</script>
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/player.css">
-<style>body:not(.wf-ready) footer{visibility:hidden}</style>
-<noscript><style>footer{visibility:visible!important}</style></noscript>
 <script>
   function wfFail() {
     if (!document.body) return;
@@ -45,34 +43,74 @@
 </head>
 <body>
 <a class="skip-link" href="#front">跳到情报内容</a>
-<header class="site-header">
-  <a class="brand" href="/soys-prime-personal/" aria-label="soys 首页"><span class="brand-mark" aria-hidden="true">s</span><span class="brand-name">soys<span class="dot">.</span></span><span class="brand-sub">prime personal</span></a>
-  <nav class="main-nav channel-nav" aria-label="频道导航">
-    <div class="channel-nav-row channel-nav-top" role="group" aria-label="顶层频道">
-      <span class="channel-nav-label" aria-hidden="true">频道</span>
-      <a class="channel-link" href="/soys-prime-personal/">SOYS 门户</a>
+<header class="site-header" id="site-header">
+  <div class="header-row-main">
+    <a class="brand" href="/soys-prime-personal/" aria-label="soys 首页">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span class="brand-name">soys<span class="dot">.</span></span>
+      <span class="brand-sub">prime personal</span>
+    </a>
+    <nav class="main-nav channel-nav-top" aria-label="频道导航">
+      <a class="channel-link" href="/soys-prime-personal/">门户</a>
       <a class="channel-link" href="/soys-prime-personal/knowledge/">知识库</a>
       <a class="channel-link" href="/soys-prime-personal/warframe-news/" aria-current="page">Warframe</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link search-link" href="/soys-prime-personal/search/" aria-label="搜索知识库">⌕</a>
+      <button class="icon-link more-toggle" id="header-more" type="button" aria-expanded="false" aria-controls="header-drawer" aria-label="更多：栏目、查找、外观与订阅">更多</button>
+      <button class="icon-link sections-toggle" id="sections-toggle" type="button" aria-expanded="false" aria-controls="header-drawer" aria-label="栏目菜单">栏目</button>
     </div>
-    <div class="channel-nav-row channel-nav-sub" role="group" aria-label="Warframe 情报站内">
-      <span class="channel-nav-label" aria-hidden="true">情报站内</span>
-      <a class="nav-link" href="#front">头版动态</a>
+  </div>
+  <nav class="header-row header-row-sub" aria-label="情报站分区">
+    <div class="header-sub-inner" id="header-sub-scroll">
+      <a class="nav-link" href="#briefing">刊头简报</a>
+      <a class="nav-link" href="#toolbar">筛选工具条</a>
+      <a class="nav-link" href="#front">头版头条</a>
+      <a class="nav-link" href="#sections">分类版面</a>
+      <a class="nav-link" href="#list">动态列表</a>
       <a class="nav-link" href="#guides">编辑小攻略</a>
-      <a class="nav-link" href="#list">全部动态</a>
     </div>
+    <span class="header-sub-fade" aria-hidden="true"></span>
   </nav>
-  <div class="header-actions"><a class="icon-link mobile-search" href="/soys-prime-personal/search/" aria-label="搜索">⌕</a><a class="icon-link" href="/soys-prime-personal/rss.xml" aria-label="RSS 订阅">RSS</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">☾</button></div>
+  <div class="header-drawer" id="header-drawer" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点菜单">
+      <div class="drawer-head">
+        <span class="drawer-title">站点菜单</span>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="关闭菜单">✕</button>
+      </div>
+      <nav class="drawer-group" aria-label="栏目">
+        <h2>栏目</h2>
+        <a class="drawer-link" href="/soys-prime-personal/">门户</a>
+        <a class="drawer-link" href="/soys-prime-personal/knowledge/">知识库</a>
+        <a class="drawer-link" href="/soys-prime-personal/warframe-news/" data-current="self">Warframe<span class="drawer-check" aria-hidden="true">✓</span></a>
+        <a class="drawer-link drawer-link-sub" href="#front">头版头条</a>
+        <a class="drawer-link drawer-link-sub" href="#sections">分类版面</a>
+        <a class="drawer-link drawer-link-sub" href="#list">动态列表</a>
+        <a class="drawer-link drawer-link-sub" href="#guides">编辑小攻略</a>
+      </nav>
+      <div class="drawer-group">
+        <h2>查找</h2>
+        <a class="drawer-link" href="/soys-prime-personal/search/">搜索</a>
+      </div>
+      <div class="drawer-group">
+        <h2>外观</h2>
+        <button class="drawer-link drawer-theme" type="button" data-theme-toggle aria-pressed="false">
+          <span data-theme-label>深色模式</span>
+        </button>
+      </div>
+      <div class="drawer-group">
+        <h2>订阅</h2>
+        <a class="drawer-link" href="/soys-prime-personal/rss.xml">RSS 订阅</a>
+      </div>
+    </div>
+  </div>
+  <span class="sr-only" role="status" aria-live="polite" id="theme-status"></span>
 </header>
-<script>
-  document.addEventListener('DOMContentLoaded',function(){
-    var b=document.querySelector('#theme-toggle');if(!b)return;
-    var up=function(){var d=document.documentElement.dataset.theme==='dark';b.textContent=d?'☀':'☾';b.setAttribute('aria-label',d?'切换到浅色模式':'切换到深色模式');};
-    up();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('soys-theme',n);}catch(e){}up();});
-  });
-</script>
+<script src="/soys-prime-personal/header.js"></script>
 
   <div class="paper">
-  <header class="gazette-masthead">
+  <header class="gazette-masthead" id="briefing">
     <div class="mast-top">
       <span>SOYS Prime Personal · Warframe 频道</span>
       <span id="dateline"></span>
@@ -82,15 +120,15 @@
     <h1>Warframe 情报站</h1>
     <p class="mast-sub">THE WARFRAME GAZETTE · 黄泉上的夕阳 专属情报报纸 · 纯 Warframe，无杂讯</p>
     <div class="rule-double"></div>
+    <section class="briefing" aria-label="本期简报">
+      <div><b>— 条</b><span>本期动态 · 未读 — 条</span></div>
+      <div><b>—</b><span>最近截止</span></div>
+      <div><b>—</b><span>最值得拍</span></div>
+      <div><b>—</b><span>即将截止</span></div>
+    </section>
   </header>
 
-  <section class="briefing" id="briefing" aria-label="本期简报">
-    <div><b>— 条</b><span>本期动态 · 未读 — 条</span></div>
-    <div><b>—</b><span>最近截止</span></div>
-    <div><b>—</b><span>最值得拍</span></div>
-  </section>
-
-  <div class="toolbar">
+  <section class="toolbar" id="toolbar" aria-label="筛选工具条">
     <label class="sr-only" for="search">搜索动态、奖励、兑换码</label>
     <input id="search" type="search" placeholder="搜索动态、奖励、兑换码…" aria-label="搜索动态、奖励、兑换码">
     <div id="cats" class="cats" role="group" aria-label="按分类筛选"></div>
@@ -104,19 +142,22 @@
       <option value="deadline">截止优先</option>
     </select>
     <button id="copyBrief" class="stamp-btn" type="button">复制简报给 Orca</button>
-  </div>
+    <button id="clearFilters" class="stamp-btn clear-btn" type="button">清除筛选</button>
+    <span class="toolbar-count" id="resultCount" aria-live="polite">当前 0 条</span>
+  </section>
 
   <noscript><div class="empty">Warframe 情报站需要启用 JavaScript 才能加载动态内容。</div></noscript>
-  <main id="front"></main>
-  <section id="guides" aria-label="编辑小攻略"></section>
+  <main id="front" aria-label="头版头条"></main>
+  <section id="sections" aria-label="分类版面"></section>
   <section id="list" aria-label="动态列表"></section>
+  <section id="guides" aria-label="编辑小攻略"></section>
 
   <footer>
     <p>术语译名参考 <a href="https://wf.wiki/" target="_blank" rel="noopener">wf.wiki</a> · 点击标题或图片打开原文 · 收藏/已读/评分保存在本机浏览器</p>
     <p>SOYS Prime Personal · 黄泉上的夕阳 · 由 soys prime 维护</p>
   </footer>
 </div>
-<footer class="site-footer">
+<footer class="site-footer" id="site-footer">
   <div class="footer-brand"><strong>soys<span class="dot">.</span></strong><p>把用过的工具、验证过的方法和值得复用的想法，写成能找回的经验。</p></div>
   <nav class="footer-nav" aria-label="页脚导航">
     <a href="/soys-prime-personal/knowledge/">知识库</a>
