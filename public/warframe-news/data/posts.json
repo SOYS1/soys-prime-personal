@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:52:32.733079Z",
+  "updatedAt": "2026-12-22T07:46:17.907126Z",
   "posts": [
     {
       "id": 26,
@@ -34,6 +34,23 @@
       "angle": "提醒观众提前绑好 Twitch 账号，12 月 24 日凌晨开挂 3 小时一次拿满，展示图以后要花白金买、现在免费。",
       "summaryZh": "12 月 23 日美东中午（北京时间 12 月 24 日凌晨 1 点）至 1 月 6 日美东中午（北京时间 1 月 7 日凌晨 1 点），看任意开启 Drops 的 Warframe 目录直播累计 1/2/3 小时，依次拿熔城溺水党社区展示图、Brysko和莱卡社区展示图、熔城联盟波陶牌卡包。",
       "bodyZh": "假期休息期间，Tau 主题 Twitch Drops 第二波来了。这次的展示图由社区画师 Eleanor Grootch 与 ZliDe 创作，主角都是 Brysko。\n\n活动时间：12 月 23 日美东时间中午 12 点至 1 月 6 日美东时间中午 12 点（北京时间 12 月 24 日凌晨 1 点至 1 月 7 日凌晨 1 点）。在 Warframe 目录下观看任意开启 Drops 的直播即可，不限频道，累计观看时长领取：\n· 累计 1 小时：熔城溺水党社区展示图\n· 累计 2 小时：Brysko和莱卡社区展示图\n· 累计 3 小时：熔城联盟波陶牌卡包\n\n领取前先在 warframe.com/user 把 Warframe 账号与 Twitch 账号绑定，绑定成功会显示你的 Twitch 用户名；若报错或没显示，解绑后重新绑定。多个 Warframe 账号绑同一个 Twitch 账号可能导致掉落发放出问题，建议全部解绑后只绑要用的那个。\n\n活动结束后，这两张展示图之后会在新一年某个时间上架游戏内 Market，用白金购买，具体时间未公布。\n\n主播侧：把直播分类设为 Warframe 目录，并在 Twitch 主播后台开启 Drops 即可参与。"
+    },
+    {
+      "id": 38,
+      "titleZh": "Tau 配音阵容公布：Brysko 是 Matthew Mercer",
+      "titleEn": "Meet the Cast of Warframe: Tau",
+      "category": "社区",
+      "depth": "summary",
+      "score": 3,
+      "publishedAt": "2026-12-21T05:45:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Warframe 官网",
+      "sourceUrl": "https://www.warframe.com/en/news/meet-the-cast-of-warframe-tau",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "",
+      "summaryZh": "官方公布 Tau 完整配音名单：Brysko 由 Matthew Mercer 配音，Hunra 是 Jonathan Bullock，Albrecht Entrati 是 Stefan Rudnicki，Lotus 仍是 Rebecca Ford，Ordis 是 Kevin Lim。拉琳德由 Aileen Mythen 配音，Takkatamma 是 Alex Cazares，Catulast 是 Nathan Wagner。",
+      "bodyZh": "官方 12 月 21 日公布 Tau 更新的完整配音阵容，含演员社交链接。\n\n主要角色：\n- Brysko：Matthew Mercer\n- Hunra：Jonathan Bullock\n- Albrecht Entrati：Stefan Rudnicki\n- The Lotus：Rebecca Ford（DE 员工）\n- Ordis：Kevin Lim\n- Ballas：Max Howarth\n- 拉琳德：Aileen Mythen\n- Zoff：Helen Phillips\n- Jeldrin：Zoe Kyranna\n- Adis：Elliot Cloud\n- Takkatamma：Alex Cazares\n- Catulast：Nathan Wagner\n- Operator/Drifter A–D：Scott Whyte、Griffin Puatu、Emily Wold、Maya Aoki Tuttle\n\n完整名单（含各 Sentient 单位与枢纽 NPC）见原文。"
     },
     {
       "id": 24,
