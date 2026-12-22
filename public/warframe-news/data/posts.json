@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:25:02.121997Z",
+  "updatedAt": "2026-12-22T04:31:10.529980Z",
   "posts": [
     {
       "id": 26,
@@ -53,6 +53,23 @@
       "bodyZh": "沉沦之地是周常模式，21 重炼狱，每周一 00:00 UTC（北京时间周一 08:00）重置。普通模式和钢铁之路是两套完全独立的奖励表，进度、祝福也分开计算——一周内两个模式各打一遍，两边的奖励全拿，不用二选一。\n\n普通模式：第 2、4、9、11、16、18 层随机给现金匣、2500 内融核心、50 荧尘、40 热火核或 5 怒火核；第 6、13 层给 1 个夜灵赋能，第 20 层给 3 个同款夜灵赋能；通关 21 层给稀有奖励。适合补夜灵赋能和基础资源。\n\n钢铁之路：热火核一次 250、怒火核 15，量大得多；第 4、11 层给裂罅 Mod、Forma 蓝图、3 天加成等罕见奖励；第 6、13、20 层给沉沦之地专属新赋能（普通模式没有）；第 18 层固定 25 钢铁精华；21 层稀有奖励档次更高。\n\n刷法建议：先普通速通拿夜灵赋能，再钢铁拿专属赋能和裂罅。7 层、14 层有检查点，可以分段打，不用一口气打完 21 层。"
     },
     {
+      "id": 34,
+      "titleZh": "【玩家玩法】Chimeric Distillate 高效刷法（45.0.5 后）",
+      "titleEn": "How to Farm Chimeric Distillate",
+      "category": "冷门机制",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-19T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "timesaver.gg（玩家攻略）",
+      "sourceUrl": "https://timesaver.gg/blog/how-to-get-chimeric-distillate-warframe",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "卡点材料刷法：Rank 5 的 100 个怎么凑最快。",
+      "summaryZh": "熔城联盟 Rank 5 要 100 个，是主要卡点。45.0.5 后掉率上调且有标记，主流是钢铁之路长时间无尽 Fornax + 资源加成；Khora 刷敌人掉落、Xaku 刷容器。",
+      "bodyZh": "· 用途卡点：Brysko 主蓝图要 10 个，熔城联盟 Rank 5 晋升要 100 个。\n· 45.0.5 后 Fornax 敌人掉率上调，掉落有标记（类似氩结晶）。\n· 主流刷法：钢铁之路长时间无尽 Fornax（Survival / Void Cascade / Racket / Mayhem）+ Resource Booster。\n· Khora 的 Pilfering Strangledome 刷敌人掉落；Xaku 高范围 The Vast Untime 刷容器。\n· 赏金终阶段有 5 个/10 个的 5.26% 奖励（低等级档），高等级赏金不掉。\n· 花费顺序建议：先 Brysko 的 10 个，再存 Rank 5 的 100 个，武器外观靠后。\n· 来源为玩家攻略站，非官方结论。"
+    },
+    {
       "id": 22,
       "titleZh": "Pablo 确认：2027 年初 Loki 重做时将削弱 Cyte-09",
       "titleEn": "Warframe Confirms Cyte-09 Nerfs and Loki Rework for Early 2027",
@@ -102,6 +119,23 @@
       "angle": "做假期警报领取攻略时顺带提醒：Tau 警报别从枢纽开，免得观众卡脚本错误白跑一趟。",
       "summaryZh": "在 Fornax 枢纽里通过 Laika 开启 Tau 警报并选择生存任务可能触发脚本错误；请改从 Base of Operations 的星图开启，本波警报 12 月 26 日截止。",
       "bodyZh": "原文未能打开，以下为摘要。\n\n官方提醒：当前 Tau 警报如果在 Fornax 枢纽内通过 Laika 开启，在选择生存（Survival）任务时可能触发脚本错误，导致任务无法正常开始。\n\n临时解决办法：不要走枢纽这条路线，改从 Base of Operations 的星图（Navigation）开启警报——可以选择一个 Fornax 生存任务，或在查看 Tau 星系时使用右上角的警报菜单进入。\n\n· 出问题路线：Fornax 枢纽内找 Laika 开警报\n· 正确路线：Base of Operations 星图，或 Tau 星系界面右上角警报菜单\n· 修复时间：官方计划在新年为后续 Tau 警报处理此问题，本波警报期间未承诺修复\n\n本波 Gift of the Lotus 警报奖励与截止时间见站内已发布的假期警报帖，截止时间为 12 月 26 日。"
+    },
+    {
+      "id": 33,
+      "titleZh": "【玩家玩法】Brysko 部件刷取路线：三枢纽各掉一个",
+      "titleEn": "How to Get Brysko",
+      "category": "冷门机制",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-18T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "GamesNews（玩家攻略）",
+      "sourceUrl": "https://www.gamesnews.gg/guides/warframe-brysko-how-to-get-abilities-blueprints-standing",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "刷取路线图：三枢纽分工 + 声望保底，新手向。",
+      "summaryZh": "主蓝图 Tau 任务邮件给；头部刷 Lastbloom Lounge 赏金、系统刷 Manifold 90-BF、机体刷 Elder Rustgarden，掉率约 13.16%–13.89%；或熔城联盟声望在 Takkatamma 换，每部件 20,000 声望（Rank 2）。",
+      "bodyZh": "· 主蓝图：完成 Tau 任务后邮件发放。\n· 头部（Neuroptics）：Lastbloom Lounge 赏金（拉琳德处接）。\n· 系统（Systems）：Manifold 90-BF 赏金。\n· 机体（Chassis）：Elder Rustgarden 赏金。\n· 掉率约 13.16%（70–85 级档）至 13.89%（90–105 级档），三个枢纽相同；任务类型不重要，出发枢纽决定掉哪个部件。\n· 保底路线：熔城联盟 Rank 2 后在 Takkatamma 用声望换，每部件 20,000 声望；主蓝图 50,000 声望（Rank 4）。\n· 制造：部件各 12 小时，整机 3 天，主蓝图需要 10 个 Chimeric Distillate。\n· 掉率与价格为社区 wiki 数据，非官方公布。"
     },
     {
       "id": 23,
@@ -274,6 +308,40 @@
       "bodyZh": "· 官方新闻《Print Your Own Brysko Sculpture》介绍与 Musingtian 合作的 Brysko 3D 打印雕像。\n· 游戏内新闻窗口至 2026 年 12 月 31 日 23:59（UTC）。\n· 下载与打印细节见官方原文。"
     },
     {
+      "id": 37,
+      "titleZh": "【细节】The Fornax Informer 三桩侦探案冷门规则",
+      "titleEn": "The Fornax Informer Guide",
+      "category": "冷门机制",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-15T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "warframetau-guide.wiki（玩家攻略）",
+      "sourceUrl": "https://warframetau-guide.wiki/guides/warframe-fornax-informer-guide",
+      "imageUrl": "https://warframetau-guide.wiki/images/warframe-tau/inline/warframe-fornax-informer-guide.webp",
+      "imageCaption": "The Fornax Informer 线索报纸（图源 Digital Extremes 更新说明，经攻略站转载）",
+      "angle": "侦探案规则避坑：一次一线索、一天一指认，适合攻略向。",
+      "summaryZh": "【正常机制】熔城联盟 Rank 3 解锁三案；线索报纸一次只刷一张，捡了才刷下一张；嫌疑人三案共用 10 人，每天只能指认一次。",
+      "bodyZh": "· 解锁：熔城联盟 Rank 3。\n· 三案：Scandal at the Lastbloom（10 线索）、The Hauler's Debt（10 线索）、The First Block（9 线索）。\n· 线索报纸一次只刷一张，捡起后才刷下一张；10 米内小地图有标记并伴音效，容易漏听。\n· 线索分布在案发枢纽及相邻 Nightwalk 区域。\n· 嫌疑人三案共用 10 人，每天只能指认一次（00:00 UTC 重置，北京时间 08:00）；指认前先集齐线索。\n· 做视频注意凶手答案防剧透。\n· 【正常机制】"
+    },
+    {
+      "id": 36,
+      "titleZh": "【细节】Portau 牌面：被划掉脸的 Seven",
+      "titleEn": "Portau Card Faces",
+      "category": "冷门机制",
+      "depth": "summary",
+      "score": 3,
+      "publishedAt": "2026-12-15T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "WARFRAME Wiki",
+      "sourceUrl": "https://wiki.warframe.com/w/Portau",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "剧情细节向：牌面划脸背后的反抗叙事，适合 lore 向短视频。",
+      "summaryZh": "【正常机制】首个官方原创卡牌游戏，四花色 Suns/Moons/Blooms/Cores；宫廷牌与 Joker 画的是 Seven 成员且脸被划掉，呼应 Tau 反抗叙事。",
+      "bodyZh": "· Portau 是 Warframe 首个官方原创卡牌游戏，四花色为 Suns / Moons / Blooms / Cores。\n· 宫廷牌与 Joker 画的是 Seven 成员，脸被划掉：Tuvul 是 King、Nitokh 是 Queen、Ballas 是 Joker。\n· 划脸呼应 Tau 的反抗叙事；Brysko 的 Deadman's Hand 扔的也是 Portau 牌。\n· 【正常机制】"
+    },
+    {
       "id": 29,
       "titleZh": "Tau 热修复 45.0.3：状态递归被砍（后被 45.0.4 回滚）",
       "titleEn": "Tau: Hotfix 45.0.3",
@@ -340,6 +408,40 @@
       "angle": "消费指南向：三个礼包值不值、哪些能游戏内刷到不用买，帮观众省钱的选题一向受欢迎。",
       "summaryZh": "三个 Tau 付费礼包：Brysko 包（含 Brysko、Chimera 皮肤、Rain & Shine 拳套、275 白金）、军械库包（Dabormu 双拐、Vondar 霰弹枪、Laika 猎犬皮肤、200 白金）、完整收藏包（两包合一+7 天经验加成）。",
       "bodyZh": "在 Fornax 雨水打湿的街道与 Perita 的战痕荒原之间，Tau 里到处是威胁，天诺。是时候用一整套新礼包武装你的军械库了。\n\n\n扑克牌在手，名字记心。Brysko 这位粗犷的 Warframe 侦探与忠犬 Laika 一起守护弱者，他的 Chimera 皮肤把硬汉独白带上 Fornax 街头。包含：\n· Brysko（Warframe）\n· Brysko Quarryhunter 头盔\n· Brysko Chimera 皮肤 + Chimera 表情动作\n· Rain & Shine（拳套近战武器）\n· Rainwalker 披饰套装\n· Brysko 的帽子（赠礼奖励）\n· 275 白金（仅真实货币购买时包含）\n\n\n为新星系的危险做好准备：Sentient 的巧思兼具工作与玩乐，还有适用于所有猎犬的 Laika 猎犬皮肤。包含：\n· Dabormu（Sentient 双拐）\n· Vondar（Sentient 霰弹枪）\n· Laika 猎犬皮肤\n· 三眼小丑装饰\n· Portau 桌子装饰\n· 200 白金（仅真实货币购买时包含）\n\n\n· Tau Brysko 礼包 + Tau 军械库礼包\n· 7 天经验值加成\n· 合计 475 白金"
+    },
+    {
+      "id": 32,
+      "titleZh": "【玩家玩法】Brysko 配装：Corecracker + Blood Gambit 流",
+      "titleEn": "Best Brysko Builds",
+      "category": "冷门机制",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-12T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Destructoid（玩家媒体）",
+      "sourceUrl": "https://www.destructoid.com/best-brysko-builds-in-warframe/",
+      "imageUrl": "https://www.destructoid.com/wp-content/uploads/2026/12/Brysko-Range-One-Forma-100.jpg?quality=75&w=840&resize=1024%2C815",
+      "imageCaption": "Brysko Range/Corecracker 配装截图（Destructoid via Overframe.gg）",
+      "angle": "新战甲配装视频：入门到进阶三档，附 Forma 数量。",
+      "summaryZh": "玩家实测配装：显赫武器 Corecracker 主输出、Blood Gambit 保命回血。入门与三档进阶思路，Laika 别放生，Core Retriever 是倒地自救关键。",
+      "bodyZh": "· 核心思路：显赫武器 Corecracker 主输出，Blood Gambit 减伤并把剩余伤害转为切割持续伤害，技能带生命窃取与多重射击加成，击杀可清除切割。\n· 入门配装：Vitality / Intensify / Continuity / Streamline；Corecracker 上 Hornet Strike、Barrel Diffusion、Target Cracker。\n· 进阶三档：Range/Corecracker（1 Forma，Takedown 拉怪 + Precision Intensify）、Balanced（2 Forma）、Strength/Range（3 Forma）；能量靠 Archon Stretch / Arcane Energize 抵消 Blind Rage 的效率惩罚。\n· Blood Gambit 给 Corecracker 的多重射击加成约在 267% 技能强度封顶（上线数值，以游戏内为准）。\n· Laika 不要放生：被动 Core Retriever 倒地后操控 Laika 收集核心自救。\n· 来源为玩家媒体实测，非官方结论。"
+    },
+    {
+      "id": 35,
+      "titleZh": "【细节】Brysko 的 Prex Card 藏在 Lastbloom Lounge",
+      "titleEn": "Brysko Prex Card Location",
+      "category": "冷门机制",
+      "depth": "summary",
+      "score": 3,
+      "publishedAt": "2026-12-11T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Lords of Gaming（玩家发现）",
+      "sourceUrl": "https://lordsofgaming.net/2026/12/warframe-brysko-prex-card-location/",
+      "imageUrl": "https://log-wp-media.s3.amazonaws.com/wp-content/uploads/2026/12/BryskoPrexCard1.jpg",
+      "imageCaption": "Brysko Prex Card 位置截图（Lords of Gaming）",
+      "angle": "收藏向细节：路过 Lastbloom 顺手捡，适合做隐藏收集合集。",
+      "summaryZh": "【正常机制】不在 Portau 牌桌，在接赏金处再往前的小台沿上，小闪光互动拾取；是飞船装饰收藏，不是蓝图或 Portau 卡。",
+      "bodyZh": "· 位置：Lastbloom Lounge，接赏金处再往前的小台沿上，有小闪光互动点。\n· 不在 Portau 牌桌上，别在牌桌周围找。\n· 用途：飞船装饰收藏，不是蓝图，也不是 Portau 卡。\n· 【正常机制】官方 Update 45 说明中有此卡图，玩家 YujintheDragon 发现具体位置。"
     },
     {
       "id": 31,
