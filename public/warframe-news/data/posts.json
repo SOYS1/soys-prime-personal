@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:41:19.377139Z",
+  "updatedAt": "2026-12-22T04:20:52.276109Z",
   "posts": [
     {
       "id": 26,
@@ -274,6 +274,23 @@
       "bodyZh": "· 官方新闻《Print Your Own Brysko Sculpture》介绍与 Musingtian 合作的 Brysko 3D 打印雕像。\n· 游戏内新闻窗口至 2026 年 12 月 31 日 23:59（UTC）。\n· 下载与打印细节见官方原文。"
     },
     {
+      "id": 29,
+      "titleZh": "Tau 热修复 45.0.3：状态递归被砍（后被 45.0.4 回滚）",
+      "titleEn": "Tau: Hotfix 45.0.3",
+      "category": "更新",
+      "depth": "summary",
+      "score": 3,
+      "publishedAt": "2026-12-15T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Warframe 官方补丁说明",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-3",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "状态递归砍了又回滚的来龙去脉，配装党必看。",
+      "summaryZh": "45.0.3 移除了所有状态几率效果的递归触发，Shotgun Chipflip 无限毒气云等配装失效；该改动已在 45.0.4 被回滚。另修复 Cleaving Glaive 晋升奖励重复、Ancient Thumper 掉落数量等。",
+      "bodyZh": "· 移除所有 Status Chance 效果的递归触发：状态伤害产生的额外状态效果不能再继续触发，Shotgun Chipflip 无限自持毒气云配装失效。官方说明这是为防止递归伤害失控，并表示会关注副作用——后续 45.0.4 已回滚此改动。\n· Brysko 的 Takedown 伤害分摊改为类似 Kullervo 的 Collective Curse，不再被敌人护甲二次减免，对装甲目标伤害显著提升。\n· 修复 Cleaving Glaive 集团晋升奖励重复出现导致无法晋升的问题，卡住的玩家更新后可正常晋升。\n· Ancient Thumper 死亡掉落修正为必掉 5 个 Distilled Lashali（钢铁之路 10 个）。\n· Mayhem 无尽模式平衡调整：卓越者刷新率提高，物体与敌人价值随轮次递减。\n· 完整列表见官方原文。"
+    },
+    {
       "id": 14,
       "titleZh": "Ghoul Purge 活动进行中：刷 Hunter 系列模组与 Aya，1 月 6 日截止",
       "titleEn": "Ghoul Purge",
@@ -325,6 +342,57 @@
       "bodyZh": "在 Fornax 雨水打湿的街道与 Perita 的战痕荒原之间，Tau 里到处是威胁，天诺。是时候用一整套新礼包武装你的军械库了。\n\n\n扑克牌在手，名字记心。Brysko 这位粗犷的 Warframe 侦探与忠犬 Laika 一起守护弱者，他的 Chimera 皮肤把硬汉独白带上 Fornax 街头。包含：\n· Brysko（Warframe）\n· Brysko Quarryhunter 头盔\n· Brysko Chimera 皮肤 + Chimera 表情动作\n· Rain & Shine（拳套近战武器）\n· Rainwalker 披饰套装\n· Brysko 的帽子（赠礼奖励）\n· 275 白金（仅真实货币购买时包含）\n\n\n为新星系的危险做好准备：Sentient 的巧思兼具工作与玩乐，还有适用于所有猎犬的 Laika 猎犬皮肤。包含：\n· Dabormu（Sentient 双拐）\n· Vondar（Sentient 霰弹枪）\n· Laika 猎犬皮肤\n· 三眼小丑装饰\n· Portau 桌子装饰\n· 200 白金（仅真实货币购买时包含）\n\n\n· Tau Brysko 礼包 + Tau 军械库礼包\n· 7 天经验值加成\n· 合计 475 白金"
     },
     {
+      "id": 31,
+      "titleZh": "官方展示 Hoku Props 的 Brysko 真人 Cosplay",
+      "titleEn": "Hoku Props Goes All In on This Brysko Cosplay",
+      "category": "社区",
+      "depth": "summary",
+      "score": 2,
+      "publishedAt": "2026-12-10T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Warframe 官方新闻",
+      "sourceUrl": "https://www.warframe.com/en/news/hoku-props-goes-all-in-on-this-brysko-cosplay",
+      "imageUrl": "https://www-static.warframe.com/uploads/thumbnails/fc628b1d701d4f55eff64c7de210b257_1600x900.png",
+      "imageCaption": "Hoku Props 的 Brysko 真人 Cosplay（官方）",
+      "angle": "周边向小选题：真人还原 Brysko 的制作过程盘点。",
+      "summaryZh": "官方新闻展示 Hoku Props 制作的 Brysko 真人 Cosplay，包含 3D 打印制作过程。",
+      "bodyZh": "· 官方新闻展示 Hoku Props 的 Brysko 真人 Cosplay，制作过程包含 3D 打印。\n· 细节与图片见官方原文。"
+    },
+    {
+      "id": 30,
+      "titleZh": "免费 Caliban：Twitch Drop 与四条补领警报（已结束，归档）",
+      "titleEn": "Free Caliban Twitch Drop and Alerts",
+      "category": "活动奖励",
+      "depth": "summary",
+      "score": 2,
+      "publishedAt": "2026-12-10T20:00:00.000Z",
+      "deadlineAt": "2026-12-18T23:59:00.000Z",
+      "sourceName": "Warframe 官方活动页",
+      "sourceUrl": "https://www.warframe.com/en/tau/events",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "已过期，仅归档；以后同类免费战甲活动可提前提醒观众绑 Twitch。",
+      "summaryZh": "12 月 10 日 The Game Awards 直播看满 30 分钟得免费 Caliban + 战甲槽位；错过的可在 12 月 11–18 日打四条警报补领部件（不含槽位）。活动已结束，本条为归档。",
+      "bodyZh": "· 12 月 10 日 The Game Awards 期间，绑定 Twitch 观看 Warframe 相关直播满 30 分钟，领取免费 Caliban 与一个 Warframe 槽位。\n· 错过直播的玩家可在 12 月 11–18 日完成四条警报，依次获得 Caliban 机体、头部、系统与蓝图；警报路线不含槽位。\n· 活动已结束，本条仅作归档记录。"
+    },
+    {
+      "id": 28,
+      "titleZh": "Tau 热修复 45.0.2：Meso V20 换 V21，修复 Tau 任务开启问题",
+      "titleEn": "Tau: Hotfix 45.0.2",
+      "category": "更新",
+      "depth": "summary",
+      "score": 3,
+      "publishedAt": "2026-12-10T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Warframe 官方补丁说明",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-2",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "遗物替换影响刷 Prime 路线，顺带提醒。",
+      "summaryZh": "Meso V20 遗物被 Meso V21 替换；修复部分账号无法开启 Tau 任务及 Fornax/Perita 多处 bug；45.0.2.1 修复 The Hex 流程卡死。",
+      "bodyZh": "· Meso V20 从掉落表中移除，替换为 Meso V21。\n· 修复部分账号无法开启 Tau 任务的问题。\n· 修复 Fornax、Perita 多处 bug。\n· 45.0.2.1 追加修复 The Hex 任务流程卡死。\n· 完整列表见官方原文。"
+    },
+    {
       "id": 9,
       "titleZh": "Kullervo Prime Access 上线，附免费兑换码",
       "titleEn": "Kullervo Prime Access",
@@ -340,6 +408,23 @@
       "angle": "Prime 刷取指南：遗物出处+开核顺序，或者 Rauta Prime 状态几率拉满的配装实测；兑换码记得在视频里提醒。",
       "summaryZh": "Kullervo Prime 与专属武器 Rauta Prime、Vitrica Prime 同步 Tau 上线，可刷虚空遗物免费获得；另有兑换码 KULLERVO-PRIME（至 12 月 31 日）领 Captura 场景与展示图。",
       "bodyZh": "通过武器包、Prime 包、完整包与配件包（依平台与偏好）立即获得你想要的 Prime 物品；也可以在游戏内收集并开启虚空遗物，免费获得 Kullervo Prime 与他的专属 Prime 武器！\n\nKullervo Prime Access 包含：\n\n\nKullervo 出身的金色承诺被他背叛的命运无情斩断。恢复他的尊严，引领他走向新的、更好的命运。\n\n\nKullervo Prime 专属霰弹枪的铁被嬗变为闪耀的金，状态几率与弹匣容量大幅提升。\n\n\nNihil 的可怖重剑，如今缠绕 Orokin 之金，与 Kullervo Prime 共享救赎的机会。\n\n\n· Kotinos Prime 护甲套装\n· Laenta Prime 披饰\n· 90 天经验值加成\n· 90 天资源加成\n· Kullervo Prime 专属浮印\n\n官方提示：完整包性价比最高，包含 Kullervo Prime、Prime 武器、配件与白金。\n\n在 12 月 31 日前使用兑换码 KULLERVO-PRIME，可领取 Kullervo's Hold Captura 场景与社区作者 Kirdy 的 Brothers In Arms 展示图（官方社区页公布）。"
+    },
+    {
+      "id": 27,
+      "titleZh": "Tau 热修复 45.0.1：Tau 任务前置条件明确",
+      "titleEn": "Tau: Hotfix 45.0.1",
+      "category": "更新",
+      "depth": "summary",
+      "score": 3,
+      "publishedAt": "2026-12-09T20:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Warframe 官方补丁说明",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-1",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "新手入坑 Tau 前置条件一次讲清，避免观众卡在任务门口。",
+      "summaryZh": "Tau 上线首个热修复：开启 Tau 任务除完成 Prologue to Tau 三章外，还须完成 Rising Tide 拿到 Railjack 并装好 Reliquary Drive，未满足会被移出任务。",
+      "bodyZh": "· Tau 任务前置条件明确：完成 Prologue to Tau 三章之外，还必须完成 Rising Tide 任务获得 Railjack，并安装 Reliquary Drive。\n· 未满足前置条件的玩家会被移出 Tau 任务。\n· 完整修复列表见官方原文。"
     },
     {
       "id": 8,
