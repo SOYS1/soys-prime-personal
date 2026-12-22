@@ -29,8 +29,8 @@
       "deadlineAt": "2027-01-06T17:00:00.000Z",
       "sourceName": "官方论坛",
       "sourceUrl": "https://forums.warframe.com/topic/1539620-tau-directory-wide-twitch-drops-campaign-pt-2-starts-december-23/?utm_medium=in-game&utm_source=in-game&utm_campaign=2026-12-TauDrops-23",
-      "imageUrl": "https://forums.warframe.com/uploads/monthly_2026_12/image.png.4a3f0b4f8cd8d2e36c0ad6cd48c3f7d5.png",
-      "imageCaption": "Tau Twitch Drops 第二波官方宣传图",
+      "imageUrl": "https://www-static.warframe.com/uploads/thumbnails/faaff42d635e7c29acbf6081be283dfe_1600x900.jpg",
+      "imageCaption": "Tau 活动官方宣传图（官方，替代被源站拦截的原帖图）",
       "angle": "提醒观众提前绑好 Twitch 账号，12 月 24 日凌晨开挂 3 小时一次拿满，展示图以后要花白金买、现在免费。",
       "summaryZh": "12 月 23 日美东中午（北京时间 12 月 24 日凌晨 1 点）至 1 月 6 日美东中午（北京时间 1 月 7 日凌晨 1 点），看任意开启 Drops 的 Warframe 目录直播累计 1/2/3 小时，依次拿熔城溺水党社区展示图、Brysko和莱卡社区展示图、熔城联盟波陶牌卡包。",
       "bodyZh": "假期休息期间，Tau 主题 Twitch Drops 第二波来了。这次的展示图由社区画师 Eleanor Grootch 与 ZliDe 创作，主角都是 Brysko。\n\n活动时间：12 月 23 日美东时间中午 12 点至 1 月 6 日美东时间中午 12 点（北京时间 12 月 24 日凌晨 1 点至 1 月 7 日凌晨 1 点）。在 Warframe 目录下观看任意开启 Drops 的直播即可，不限频道，累计观看时长领取：\n· 累计 1 小时：熔城溺水党社区展示图\n· 累计 2 小时：Brysko和莱卡社区展示图\n· 累计 3 小时：熔城联盟波陶牌卡包\n\n领取前先在 warframe.com/user 把 Warframe 账号与 Twitch 账号绑定，绑定成功会显示你的 Twitch 用户名；若报错或没显示，解绑后重新绑定。多个 Warframe 账号绑同一个 Twitch 账号可能导致掉落发放出问题，建议全部解绑后只绑要用的那个。\n\n活动结束后，这两张展示图之后会在新一年某个时间上架游戏内 Market，用白金购买，具体时间未公布。\n\n主播侧：把直播分类设为 Warframe 目录，并在 Twitch 主播后台开启 Drops 即可参与。"
@@ -80,8 +80,8 @@
       "deadlineAt": null,
       "sourceName": "GameRiv（转述 Pablo 在 X 的回复）",
       "sourceUrl": "https://gameriv.com/warframe-cyte-09-nerf-loki-rework-2027/",
-      "imageUrl": "https://gameriv.com/wp-content/uploads/2026/11/Warframe-Tau-Update.jpg",
-      "imageCaption": "Warframe: Tau 更新主视觉图（图源 Digital Extremes，经 GameRiv 转载）",
+      "imageUrl": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/mainframe/dynamic-config/tau-mafia-overview-page/31/conversions/9742ba5f-3212-4548-9a85-1d3038422116-webp.webp",
+      "imageCaption": "Tau 更新主视觉图（官方）",
       "angle": "趁削弱落地前做一期 Cyte-09 隔墙清图配装实测，结尾带 Loki 重做前瞻，一条视频吃两个热点。",
       "summaryZh": "设计总监 Pablo Alonso 12 月 18 日在 X 上确认，2027 年初重做 Loki 的同时会削弱 Cyte-09，具体改动尚未公布。",
       "bodyZh": "Warframe 设计总监 Pablo Alonso 已确认，Cyte-09 将在 2027 年初迎来削弱，时间点与 Loki 的重做同步。\n\n12 月 18 日，Pablo 在 X 上回复玩家讨论时写道：「明年初。我们重做 Loki 的时候，就会削弱 Cyte。」这条回复的背景，是社区创作者 iFlynn 分享的 Cyte-09 配装实机画面引发热议——这类配装能隔墙高效清敌，几乎不停火。\n\nCyte-09 出自《Warframe: 1999》，定位是精准射击、潜行与弱点伤害。让他过强的核心是两个技能的组合：\n· 「侦察」：透墙标出敌人、提高弱点伤害，并为武器提供额外穿透。\n· 「补给」：瞬间补满武器弹匣，同时附加元素伤害与异常状态。\n两者叠加后，优化配装可以隔墙成片清敌，射击间隔的空档被压到极低。\n\nDE 此前已经动过相关组合：热修复 44.1.3 移除了元素弹药与 Sobek「酸性弹壳」模组之间的递归触发，并把爆炸半径从 15 米降到 10 米，当时官方点名的理由是这类配装在仲裁和 Operation: Taubound 中的流行度不断上升。如今玩家又开发出其他高效打法，DE 决定直接对 Cyte-09 本人下手。\n\nLoki 一侧则是好消息。DE 在 Devstream 199 上已宣布，Loki 将迎来技能调整（Retouch），为 2027 年与 Nezha 同批推出的 Heirloom 外观做准备。Loki 是游戏最老的战甲之一，技能组相对简单，这次重做如何在保留潜行与欺骗玩法的同时现代化，值得期待。\n\n目前官方尚未公布 Cyte-09 具体削弱哪些技能、Loki 重做的具体内容，玩家还需等待后续消息。"
@@ -420,8 +420,8 @@
       "deadlineAt": null,
       "sourceName": "Destructoid（玩家媒体）",
       "sourceUrl": "https://www.destructoid.com/best-brysko-builds-in-warframe/",
-      "imageUrl": "https://www.destructoid.com/wp-content/uploads/2026/12/Brysko-Range-One-Forma-100.jpg?quality=75&w=840&resize=1024%2C815",
-      "imageCaption": "Brysko Range/Corecracker 配装截图（Destructoid via Overframe.gg）",
+      "imageUrl": "https://www-static.warframe.com/uploads/thumbnails/1df79fbf0b2ed5ee981b8432466f2c0e_1600x900.png",
+      "imageCaption": "Tau Brysko 礼包官方图（非配装截图）",
       "angle": "新战甲配装视频：入门到进阶三档，附 Forma 数量。",
       "summaryZh": "玩家实测配装：显赫武器 Corecracker 主输出、Blood Gambit 保命回血。入门与三档进阶思路，Laika 别放生，Core Retriever 是倒地自救关键。",
       "bodyZh": "· 核心思路：显赫武器 Corecracker 主输出，Blood Gambit 减伤并把剩余伤害转为切割持续伤害，技能带生命窃取与多重射击加成，击杀可清除切割。\n· 入门配装：Vitality / Intensify / Continuity / Streamline；Corecracker 上 Hornet Strike、Barrel Diffusion、Target Cracker。\n· 进阶三档：Range/Corecracker（1 Forma，Takedown 拉怪 + Precision Intensify）、Balanced（2 Forma）、Strength/Range（3 Forma）；能量靠 Archon Stretch / Arcane Energize 抵消 Blind Rage 的效率惩罚。\n· Blood Gambit 给 Corecracker 的多重射击加成约在 267% 技能强度封顶（上线数值，以游戏内为准）。\n· Laika 不要放生：被动 Core Retriever 倒地后操控 Laika 收集核心自救。\n· 来源为玩家媒体实测，非官方结论。"

@@ -5,6 +5,8 @@
    重新进入情报站时恢复，浏览器禁止自动播放时在首次点击后继续。 */
 (function () {
   const LS = 'soys-wf-music-v1';
+  const POS_LS = 'soys-wf-music-pos-v1';
+  const POS_SCOPE = location.origin + location.pathname + '|' + (localStorage.getItem('soys-wf-music-device-v1') || '');
   const BASE = (() => {
     try { const cs = document.currentScript; if (cs && cs.src) return new URL('./', cs.src).href; } catch (e) {}
     return new URL('./', location.href).href;
@@ -33,20 +35,16 @@
   const savedRaw = loadSaved();
   let albums = [];
   let queue = Array.isArray(savedRaw.queue)
-    ? savedRaw.queue.filter(t => t && typeof t.title === 'string' && typeof t.src === 'string' && t.src).map(t => ({
+    ? savedRaw.queue.filter(t => t && !t.local && typeof t.title === 'string' && typeof t.src === 'string' && t.src).map(t => ({
         title: t.title,
         artist: typeof t.artist === 'string' ? t.artist : '',
         album: typeof t.album === 'string' ? t.album : '',
         src: resolveSrc(t.src),
-        local: !!t.local,
       }))
     : [];
   let idx = Number.isInteger(savedRaw.idx) && savedRaw.idx >= 0 && savedRaw.idx < queue.length ? savedRaw.idx : -1;
   let mode = modeIds.includes(savedRaw.mode) ? savedRaw.mode : 'seq';
   const local = {
-    added: Array.isArray(savedRaw.local?.added)
-      ? savedRaw.local.added.filter(t => t && typeof t.title === 'string' && t.title.trim() && typeof t.src === 'string' && t.src.trim()).map(t => ({ title: t.title.trim(), src: t.src.trim() }))
-      : [],
     hidden: Array.isArray(savedRaw.local?.hidden) ? savedRaw.local.hidden.filter(x => typeof x === 'string') : [],
   };
   let desiredPosition = Number.isFinite(savedRaw.position) && savedRaw.position > 0 ? savedRaw.position : 0;
@@ -65,17 +63,26 @@
 
   const bar = document.createElement('div');
   bar.id = 'wf-player';
-  bar.innerHTML = `<div class="row">
-    <div id="wf-now">🎵 未播放<small>点「歌单」选歌，边看报纸边听</small></div>
-    <button id="wf-prev" type="button" title="上一首" aria-label="上一首">⏮</button>
-    <button id="wf-play" type="button" title="播放/暂停" aria-label="播放">▶</button>
-    <button id="wf-next" type="button" title="下一首" aria-label="下一首">⏭</button>
-    <input id="wf-seek" type="range" min="0" max="100" value="0" aria-label="播放进度">
-    <span id="wf-time">0:00 / 0:00</span>
-    <button id="wf-mode" type="button" title="播放模式" aria-label="播放模式">顺序</button>
-    <input id="wf-vol" type="range" min="0" max="100" value="${Math.round(audio.volume * 100)}" title="音量" aria-label="音量">
-    <button id="wf-list" type="button" title="歌单" aria-label="打开歌单" aria-expanded="false" aria-controls="wf-panel">歌单</button>
-    <button id="wf-retry" type="button" title="重试歌单" aria-label="重试歌单" class="hidden">重试</button>
+  bar.innerHTML = `<div class="wf-pl-grip" id="wf-grip" title="拖动小组件" aria-label="拖动播放器"><span class="wf-pl-grip-dots" aria-hidden="true">⋮⋮</span></div>
+  <div class="wf-pl-head">
+    <div class="wf-pl-cover" id="wf-cover" aria-hidden="true">♪</div>
+    <div id="wf-now" class="wf-pl-now">♪ 未播放<small>点「歌单」选歌，边看报纸边听</small></div>
+    <button id="wf-collapse" class="wf-pl-icon" type="button" title="收起小组件" aria-label="收起播放器" aria-expanded="true" aria-controls="wf-pl-body">⌄</button>
+  </div>
+  <div class="wf-pl-body" id="wf-pl-body">
+    <div class="wf-pl-progress"><input id="wf-seek" type="range" min="0" max="100" value="0" aria-label="播放进度"><span id="wf-time">0:00 / 0:00</span></div>
+    <div class="wf-pl-controls">
+      <button id="wf-mode" type="button" title="播放模式" aria-label="播放模式">顺序</button>
+      <button id="wf-prev" type="button" title="上一首" aria-label="上一首">⏮</button>
+      <button id="wf-play" class="wf-pl-play" type="button" title="播放/暂停" aria-label="播放">▶</button>
+      <button id="wf-next" type="button" title="下一首" aria-label="下一首">⏭</button>
+      <button id="wf-list" type="button" title="歌单" aria-label="打开歌单" aria-expanded="false" aria-controls="wf-panel">歌单</button>
+    </div>
+    <div class="wf-pl-extra">
+      <label class="wf-pl-vol" title="音量"><span aria-hidden="true">♪</span><input id="wf-vol" type="range" min="0" max="100" value="${Math.round(audio.volume * 100)}" title="音量" aria-label="音量"></label>
+      <button id="wf-reset" class="wf-pl-reset" type="button" title="复位位置" aria-label="复位播放器位置">复位位置</button>
+      <button id="wf-retry" type="button" title="重试歌单" aria-label="重试歌单" class="hidden">重试</button>
+    </div>
   </div>`;
   document.body.appendChild(bar);
   const panel = document.createElement('div');
@@ -86,13 +93,89 @@
   panel.setAttribute('aria-hidden', 'true');
   document.body.appendChild(panel);
   const $ = id => document.getElementById(id);
-  function positionPanel() {
-    const h = bar.getBoundingClientRect().height;
-    const base = window.innerWidth <= 720 ? 128 : 82;
-    panel.style.bottom = Math.max(base, Math.ceil(h + 24)) + 'px';
+  const MARGIN = 12;
+  const TOP_LIMIT = 180; // 不遮挡顶部导航与头条区
+  let savedPos = (() => {
+    try {
+      const raw = localStorage.getItem(POS_LS);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      if (!p || p.scope !== POS_SCOPE || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return null;
+      return { x: p.x, y: p.y };
+    } catch (e) { return null; }
+  })();
+  function clampPos(x, y) {
+    const w = bar.offsetWidth || 300, h = bar.offsetHeight || 120;
+    const maxX = Math.max(MARGIN, window.innerWidth - w - MARGIN);
+    const maxY = Math.max(TOP_LIMIT, window.innerHeight - h - MARGIN);
+    return { x: Math.min(maxX, Math.max(MARGIN, x)), y: Math.min(maxY, Math.max(TOP_LIMIT, y)) };
   }
+  function defaultPos() {
+    const w = bar.offsetWidth || 300, h = bar.offsetHeight || 120;
+    return clampPos(window.innerWidth - w - MARGIN, window.innerHeight - h - MARGIN);
+  }
+  function placeWidget(pos) {
+    const p = clampPos(pos.x, pos.y);
+    bar.style.left = p.x + 'px';
+    bar.style.top = p.y + 'px';
+    bar.style.bottom = 'auto';
+    bar.style.right = 'auto';
+    return p;
+  }
+  function positionPanel() {
+    const r = bar.getBoundingClientRect();
+    const w = Math.min(304, window.innerWidth - 24);
+    const h = Math.max(panel.offsetHeight || 0, Math.min(window.innerHeight * 0.58, 360));
+    const left = clampPos(r.left, Math.min(r.top, window.innerHeight - 40)).x;
+    const top = r.top - 8 - h;
+    const above = top >= MARGIN;
+    panel.style.left = (above ? left : clampPos(window.innerWidth - w - MARGIN, r.bottom + 8).x) + 'px';
+    panel.style.top = (above ? Math.max(TOP_LIMIT, top) : Math.min(window.innerHeight - h - MARGIN, r.bottom + 8)) + 'px';
+    panel.style.bottom = 'auto';
+    panel.style.right = 'auto';
+  }
+  placeWidget(savedPos || defaultPos());
   positionPanel();
-  window.addEventListener('resize', positionPanel);
+  window.addEventListener('resize', () => { placeWidget(savedPos || defaultPos()); positionPanel(); });
+
+  // 拖动：只把位置写入当前浏览器 localStorage，并带同源 + 本机标记校验。
+  let drag = null;
+  const grip = $('wf-grip');
+  grip.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const r = bar.getBoundingClientRect();
+    drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+    grip.setPointerCapture(e.pointerId);
+    bar.classList.add('dragging');
+    e.preventDefault();
+  });
+  grip.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    placeWidget({ x: e.clientX - drag.dx, y: e.clientY - drag.dy });
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const p = placeWidget({ x: e.clientX - drag.dx, y: e.clientY - drag.dy });
+    drag = null;
+    bar.classList.remove('dragging');
+    savedPos = p;
+    try { localStorage.setItem(POS_LS, JSON.stringify({ x: p.x, y: p.y, scope: POS_SCOPE })); } catch (err) {}
+  }
+  grip.addEventListener('pointerup', endDrag);
+  grip.addEventListener('pointercancel', endDrag);
+  $('wf-reset').onclick = () => {
+    savedPos = null;
+    try { localStorage.removeItem(POS_LS); } catch (err) {}
+    placeWidget(defaultPos());
+  };
+  $('wf-collapse').onclick = () => {
+    const collapsed = bar.classList.toggle('collapsed');
+    $('wf-collapse').setAttribute('aria-expanded', String(!collapsed));
+    $('wf-collapse').setAttribute('aria-label', collapsed ? '展开播放器' : '收起播放器');
+    $('wf-collapse').textContent = collapsed ? '⌃' : '⌄';
+    placeWidget(savedPos || defaultPos());
+    positionPanel();
+  };
 
   function setPlayButton(playing) {
     const btn = $('wf-play');
@@ -125,7 +208,6 @@
         list.push({ title: t.title, artist: t.artist || a.artist || '', album: a.name, src: resolveSrc('music/' + file) });
       }
     }));
-    local.added.forEach(t => list.push({ title: t.title, artist: t.artist || '', album: '本地添加', src: resolveSrc(t.src), local: true }));
     return list;
   }
   function mergeTracks(...groups) {
@@ -144,10 +226,10 @@
   function showNow(prefix) {
     const t = queue[idx];
     if (!t) {
-      $('wf-now').innerHTML = '🎵 未播放<small>点「歌单」选歌，边看报纸边听</small>';
+      $('wf-now').innerHTML = '♪ 未播放<small>点「歌单」选歌，边看报纸边听</small>';
       return;
     }
-    $('wf-now').innerHTML = '🎵 ' + (prefix || '') + esc(t.title) + '<small>' + esc((t.artist ? t.artist + ' · ' : '') + t.album) + '</small>';
+    $('wf-now').innerHTML = '♪ ' + (prefix || '') + esc(t.title) + '<small>' + esc((t.artist ? t.artist + ' · ' : '') + t.album) + '</small>';
   }
   function showPlaybackError(prefix) {
     const t = queue[idx];
@@ -159,7 +241,7 @@
     if (!now) return;
     const t = queue[idx];
     if (t) {
-      now.innerHTML = '🎵 ' + esc(t.title) + '<small>歌单加载失败，已保留上次队列</small>';
+      now.innerHTML = '♪ ' + esc(t.title) + '<small>歌单加载失败，已保留上次队列</small>';
     } else {
       now.innerHTML = '⚠️ 歌单加载失败，请刷新重试<small>点「歌单」查看说明或点「重试」</small>';
     }
@@ -471,8 +553,6 @@
           focusKey = { type: 'hide', key: active.dataset.hide };
         } else if (active.dataset && active.dataset.album !== undefined) {
           focusKey = { type: 'album', album: active.dataset.album };
-        } else if (active.dataset && active.dataset.delLocal !== undefined) {
-          focusKey = { type: 'delLocal', index: active.dataset.delLocal };
         } else if (active.id) {
           focusKey = { type: 'id', id: active.id };
         }
@@ -482,10 +562,11 @@
         ? queue.map((t, i) => ({ t, i })).filter(({ t }) => !visible.some(v => v.src === t.src && v.title === t.title && v.album === t.album))
         : [];
       const total = visible.length + fallbackTracks.length;
-      let html = '<h2>🎵 情报站歌单</h2><p class="sub">边看报纸边听；记住上次进度，下次进来接着听。</p>'
-        + '<div class="toolbar"><button id="wf-all" type="button">▶ 播放全部</button><button id="wf-shuffle" type="button">🔀 随机播放全部</button><button id="wf-retry-panel" type="button">重试歌单</button></div>';
+      let html = '<h2>♪ 情报站歌单</h2><p class="sub">边看报纸边听；记住上次进度，下次进来接着听。</p>'
+        + '<div class="toolbar"><button id="wf-all" type="button">▶ 播放全部</button><button id="wf-shuffle" type="button">🔀 随机播放全部</button><button id="wf-retry-panel" type="button">重试歌单</button>'
+        + (local.hidden.length ? '<button id="wf-unhide" type="button">恢复隐藏曲目</button>' : '') + '</div>';
       if (playlistFailed) {
-        html += '<p><b>歌单加载失败。</b>可点「重试歌单」，或使用下方「临时加歌」。' + (queue.length ? '当前显示上次保存队列。' : '') + '</p>';
+        html += '<p><b>歌单加载失败。</b>可点「重试歌单」获取最新歌单。' + (queue.length ? '当前显示上次保存队列。' : '') + '</p>';
       }
       if (!total && !playlistFailed) {
         html += '<p><b>还没有歌。</b>把音频上传到仓库 <code>public/warframe-news/music/</code> 下按专辑建文件夹，再编辑 <code>public/warframe-news/music/playlist.json</code> 登记：</p>'
@@ -510,17 +591,6 @@
               return '<div class="track' + (playing ? ' playing' : '') + '"><button type="button" class="track-play" data-queue-index="' + i + '"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + (t.artist ? ' <small>' + esc(t.artist) + '</small>' : '') + '</span></button></div>';
             }).join('') + '</div>';
       }
-      if (local.added.length) {
-        html += '<div class="album"><h3>本地添加</h3><div class="artist">只存在这台浏览器</div>'
-          + local.added.map((t, i) => {
-            const src = resolveSrc(t.src);
-            const playing = idx >= 0 && queue[idx] && queue[idx].album === '本地添加' && queue[idx].title === t.title && queue[idx].src === src;
-            return '<div class="track' + (playing ? ' playing' : '') + '"><button type="button" class="track-play" data-title="' + esc(t.title) + '" data-album-name="本地添加"><span>' + (i + 1) + '</span><span class="t">' + esc(t.title) + '</span></button><button type="button" class="del" data-del-local="' + i + '">删除</button></div>';
-          }).join('') + '</div>';
-      }
-      html += '<div class="album"><h3>临时加歌（只存本机）</h3><p class="sub">静态站不能写回仓库；长期保留请按上面方式上传到仓库。</p>'
-        + '<label class="sr-only" for="wf-add-title">歌名</label><input id="wf-add-title" placeholder="歌名" aria-label="歌名"><label class="sr-only" for="wf-add-src">音频地址</label><input id="wf-add-src" placeholder="音频直链，或 music/tau-ost/lifeline.mp3" aria-label="音频地址">'
-        + '<button id="wf-add" type="button">添加</button> <button id="wf-unhide" type="button">恢复隐藏曲目</button></div>';
       panel.innerHTML = html;
       panel.querySelector('#wf-all').onclick = () => {
         const tracks = mergeTracks(playlistFailed ? queue : [], allTracks());
@@ -571,26 +641,12 @@
         if (!local.hidden.includes(key)) local.hidden.push(key);
         syncQueueAfterLibraryChange();
       });
-      panel.querySelectorAll('[data-del-local]').forEach(b => b.onclick = () => {
-        local.added.splice(+b.dataset.delLocal, 1);
-        syncQueueAfterLibraryChange();
-      });
-      panel.querySelector('#wf-add').onclick = () => {
-        const title = panel.querySelector('#wf-add-title').value.trim();
-        const srcInput = panel.querySelector('#wf-add-src').value.trim();
-        if (!title || !srcInput) return;
-        const src = resolveSrc(srcInput);
-        if (!src) return;
-        local.added.push({ title, src });
-        persist();
-        renderPanel();
-      };
-      panel.querySelector('#wf-unhide').onclick = () => {
+      panel.querySelector('#wf-unhide')?.addEventListener('click', () => {
         local.hidden = [];
         if (!queue.length) { queue = allTracks(); idx = -1; }
         persist();
         renderPanel();
-      };
+      });
       if (focusKey) {
         let target = null;
         if (focusKey.type === 'track') {
@@ -601,8 +657,6 @@
           target = [...panel.querySelectorAll('[data-hide]')].find(b => b.dataset.hide === focusKey.key) || null;
         } else if (focusKey.type === 'album') {
           target = [...panel.querySelectorAll('[data-album]')].find(b => b.dataset.album === focusKey.album) || null;
-        } else if (focusKey.type === 'delLocal') {
-          target = panel.querySelector('[data-del-local="' + focusKey.index + '"]');
         } else if (focusKey.type === 'id') {
           target = panel.querySelector('#' + focusKey.id);
         }
@@ -610,7 +664,7 @@
         if (target) target.focus({ preventScroll: true });
       }
     } catch (err) {
-      panel.innerHTML = '<h2>🎵 情报站歌单</h2><p>歌单渲染失败，请刷新页面重试。</p>';
+      panel.innerHTML = '<h2>♪ 情报站歌单</h2><p>歌单渲染失败，请刷新页面重试。</p>';
     }
   }
   function setPanelOpen(open) {
@@ -619,8 +673,8 @@
     $('wf-list').setAttribute('aria-expanded', String(open));
     $('wf-list').setAttribute('aria-label', open ? '关闭歌单' : '打开歌单');
     if (open) {
-      positionPanel();
       renderPanel();
+      positionPanel();
     }
   }
   $('wf-list').onclick = () => setPanelOpen(panel.classList.contains('hidden'));

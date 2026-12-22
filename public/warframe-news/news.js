@@ -12,18 +12,24 @@ const fmt = (d) => {
   if (Number.isNaN(t.getTime())) return '';
   return t.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 };
-const dayLabel = (d) => {
+const dayKey = (d) => {
   const t = new Date(d);
-  if (Number.isNaN(t.getTime())) return '日期未知';
-  return t.toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', month: 'long', day: 'numeric', weekday: 'long' });
+  return Number.isNaN(t.getTime()) ? '' : new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
 };
 const timeOf = (d) => { const t = new Date(d).getTime(); return Number.isNaN(t) ? 0 : t; };
-const soonest = (p) => {
-  if (!p.deadlineAt) return Infinity;
-  const t = timeOf(p.deadlineAt);
-  return t > Date.now() ? t : Infinity;
-};
-const isUrgent = (p) => { const t = soonest(p); return t !== Infinity && t - Date.now() <= 48 * 36e5; };
+const liveDeadline = (p) => { const t = timeOf(p.deadlineAt); return p.deadlineAt && t > Date.now() ? t : Infinity; };
+const isUrgent = (p) => { const t = liveDeadline(p); return t !== Infinity && t - Date.now() <= 48 * 36e5; };
+const REWARD_CATS = new Set(['活动奖励', '直播掉落']);
+const REWARD_KW = /警报|奖励|掉落|徽章|兑换码|Drops|Gift of the Lotus/i;
+const isReward = (p) => REWARD_CATS.has(p.category) || liveDeadline(p) !== Infinity || REWARD_KW.test(`${p.titleZh || ''}${p.summaryZh || ''}`);
+const RIGHT_SECTIONS = [
+  { key: '更新', title: '更新公告 / 热修复', match: (p) => p.category === '更新' },
+  { key: '玩法', title: '玩家玩法', match: (p) => p.category === '玩家玩法' },
+  { key: '细节', title: '细节 / 冷门', match: (p) => p.category === '细节' || p.category === '冷门机制' },
+  { key: '社区', title: '社区', match: (p) => p.category === '社区' },
+  { key: '外观', title: '商店外观', match: (p) => p.category === '商店外观' },
+];
+const GUIDE_MATCH = (p) => p.category === '冷门机制' || p.category === '玩家玩法' || Number(p.score) >= 4;
 
 function loadState() {
   try {
@@ -39,7 +45,6 @@ let posts = [];
 let state = loadState();
 let cat = '全部';
 const openIds = new Set();
-
 function save() {
   try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
 }
@@ -57,11 +62,12 @@ function safeHttpUrl(value) {
     return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : '';
   } catch (e) { return ''; }
 }
-function deadline(p) {
-  if (!p.deadlineAt || !isUrgent(p)) return '';
-  const ms = timeOf(p.deadlineAt) - Date.now();
-  const left = ms < 36e5 ? '剩 ' + Math.max(1, Math.ceil(ms / 6e4)) + ' 分钟' : '剩 ' + Math.ceil(ms / 36e5) + ' 小时';
-  return `<span class="deadline">⏰ ${fmt(p.deadlineAt)} 截止（${left}）</span>`;
+function countdown(p) {
+  const t = liveDeadline(p);
+  if (t === Infinity) return '';
+  const ms = t - Date.now();
+  const left = ms < 36e5 ? `剩 ${Math.max(1, Math.ceil(ms / 6e4))} 分钟` : ms < 864e5 ? `剩 ${Math.ceil(ms / 36e5)} 小时` : `剩 ${Math.ceil(ms / 864e5)} 天`;
+  return `<span class="countdown">⏰ ${fmt(p.deadlineAt)} 截止（${left}）</span>`;
 }
 function stamp(p) {
   const s = st(p.id);
@@ -69,9 +75,18 @@ function stamp(p) {
   if (isUrgent(p)) return '<span class="stamp">48 小时内截止</span>';
   return '';
 }
-function fig(p) {
+let priorityImgLoaded = false;
+function paperFig(p, variant = '') {
   if (!p.imageUrl) return '';
-  return `<figure><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener"><img src="${esc(p.imageUrl)}" alt="${esc(p.imageCaption || p.titleZh)}" width="1600" height="900" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></a>${p.imageCaption ? `<figcaption>${esc(p.imageCaption)}</figcaption>` : ''}</figure>`;
+  const eager = variant === 'headline-fig' && !priorityImgLoaded;
+  if (eager) priorityImgLoaded = true;
+  const attr = eager
+    ? `src="${esc(p.imageUrl)}" fetchpriority="high" decoding="async"`
+    : `src="${esc(p.imageUrl)}" loading="lazy" decoding="async"`;
+  return `<figure class="paper-fig ${variant}"><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener"><img ${attr} alt="${esc(p.imageCaption || p.titleZh)}" onerror="this.closest('figure').remove()"></a><figcaption>▲ 配图：${esc(p.imageCaption || p.titleZh)}${p.imageCaption ? '' : '（官方图）'} · 点击进原文</figcaption></figure>`;
+}
+function observeImages() {
+  // 使用浏览器原生 loading="lazy"：兼容横屏双栏独立滚动容器，不额外并发拉外链图。
 }
 function actions(p) {
   const s = st(p.id);
@@ -90,17 +105,24 @@ function meta(p, opts = {}) {
     `<span class="kicker">${esc(p.category)}</span>`,
     `<span>${fmt(p.publishedAt)}</span>`,
     `<span>${esc(p.sourceName)}</span>`,
-    `<span class="stars" title="视频价值">${stars(p.score)}</span>`,
+    `<span class="stars" title="视频价值评分">${stars(p.score)}</span>`,
   ];
-  if (opts.fullDeadline) parts.push(deadline(p));
-  else if (p.deadlineAt && timeOf(p.deadlineAt) > Date.now()) parts.push(`<span class="deadline-date">⏰ ${fmt(p.deadlineAt)} 截止</span>`);
+  if (opts.countdown) parts.push(countdown(p));
   return `<div class="meta">${parts.join('')}</div>`;
 }
 function angle(p) {
   return p.angle ? `<div class="angle"><b>视频角度</b> ${esc(p.angle)}</div>` : '';
 }
-function headlineOf(p) {
-  return `<h2><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.titleZh)}</a></h2>`;
+function dropCap(text) {
+  const s = String(text || '');
+  if (!s) return '';
+  const first = s.slice(0, 1), rest = s.slice(1);
+  return `<p class="dropcap"><span class="cap" aria-hidden="true">${esc(first)}</span><span class="sr-only">${esc(first)}</span>${esc(rest)}</p>`;
+}
+function heat(p) {
+  // 原帖热度优先：heatScore / heatNote；缺失时用视频价值分与发布时间近似。
+  if (p.heatScore != null && p.heatScore !== '') return { value: Number(p.heatScore) || 0, note: p.heatNote || '原帖热度' };
+  return { value: (Number(p.score) || 0) * 1000 + timeOf(p.publishedAt) / 864e5, note: `视频价值 ${stars(p.score)} · 近似热度` };
 }
 function filtered() {
   const q = ($('#search')?.value || '').trim().toLowerCase();
@@ -115,113 +137,110 @@ function filtered() {
   });
   const sort = $('#sort')?.value || 'new';
   if (sort === 'score') list.sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || timeOf(b.publishedAt) - timeOf(a.publishedAt));
-  else if (sort === 'deadline') list.sort((a, b) => soonest(a) - soonest(b) || timeOf(b.publishedAt) - timeOf(a.publishedAt));
+  else if (sort === 'deadline') list.sort((a, b) => liveDeadline(a) - liveDeadline(b) || timeOf(b.publishedAt) - timeOf(a.publishedAt));
   else list.sort((a, b) => timeOf(b.publishedAt) - timeOf(a.publishedAt));
   return list;
 }
-function pickFront(list) {
-  return [...list].sort((a, b) => {
-    const ua = isUrgent(a) ? 0 : 1, ub = isUrgent(b) ? 0 : 1;
-    if (ua !== ub) return ua - ub;
-    if (ua === 0) return soonest(a) - soonest(b);
-    const sa = Number(a.score) || 0, sb = Number(b.score) || 0;
-    if (sa !== sb) return sb - sa;
-    return timeOf(b.publishedAt) - timeOf(a.publishedAt);
-  })[0];
+function pickHeadline(list) {
+  const today = dayKey(new Date().toISOString());
+  let pool = list.filter(p => dayKey(p.publishedAt) === today);
+  let isRecent = false;
+  if (!pool.length) {
+    const latestDay = [...list].map(p => dayKey(p.publishedAt)).filter(Boolean).sort().pop();
+    pool = list.filter(p => dayKey(p.publishedAt) === latestDay);
+    isRecent = true;
+  }
+  const best = [...pool].sort((a, b) => heat(b).value - heat(a).value)[0];
+  return { post: best, isRecent };
 }
 function render() {
   const list = filtered();
   const count = $('#resultCount');
   if (count) count.textContent = `当前 ${list.length} 条`;
   const unread = posts.filter(p => !st(p.id).read).length;
-  const soon = [...posts].filter(p => timeOf(p.deadlineAt) > Date.now()).sort((a, b) => timeOf(a.deadlineAt) - timeOf(b.deadlineAt))[0];
+  const soon = [...posts].filter(p => liveDeadline(p) !== Infinity).sort((a, b) => liveDeadline(a) - liveDeadline(b))[0];
   const urgent = posts.filter(isUrgent).length;
-  const top = [...posts].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || timeOf(b.publishedAt) - timeOf(a.publishedAt))[0];
-  $('#briefing .briefing').innerHTML = `<div><b>${posts.length} 条</b><span>本期动态 · 未读 ${unread} 条</span></div>
+  const topAll = [...posts].sort((a, b) => heat(b).value - heat(a).value)[0];
+  $('#briefing').innerHTML = `<div><b>${posts.length} 条</b><span>本期动态 · 未读 ${unread} 条</span></div>
     <div><b>${soon ? fmt(soon.deadlineAt) : '—'}</b><span>最近截止${soon ? '：' + esc(soon.titleZh) : ''}</span></div>
-    <div><b>${top ? stars(top.score) : '—'}</b><span>最值得拍：${top ? esc(top.titleZh) : ''}</span></div>
-    <div><b>${urgent} 条</b><span>48 小时内截止${soon ? ' · 倒计时见头版' : ''}</span></div>`;
+    <div><b>${topAll ? stars(topAll.score) : '—'}</b><span>最值得拍：${topAll ? esc(topAll.titleZh) : ''}</span></div>
+    <div><b>${urgent} 条</b><span>48 小时内截止 · 限时栏见配图</span></div>`;
   if (!list.length) {
     $('#front').innerHTML = '<div class="empty">这一版没有符合条件的动态。</div>';
-    $('#sections').innerHTML = '';
-    $('#list').innerHTML = '';
-    $('#guides').innerHTML = '';
+    $('#left-rewards').innerHTML = '';
+    $('#right-page').innerHTML = '';
+    $('#gutter').innerHTML = '';
     return;
   }
-  const head = pickFront(list);
-  const used = new Set([String(head.id)]);
-  const rest = list.filter(p => !used.has(String(p.id)));
 
-  $('#front').innerHTML = `<section class="front-section" aria-label="头版头条">
-    <div class="section-bar"><span class="section-name">头版头条</span><span class="section-note">固定一条 · 临近截止 / 高价值 / 最新</span></div>
-    <article class="headline">
-      ${stamp(head)}
-      <div class="kicker">${esc(head.category)} · 头版</div>
-      ${headlineOf(head)}
-      ${meta(head, { fullDeadline: true })}
-      <p class="lede">${esc(head.summaryZh)}</p>
-      ${angle(head)}${actions(head)}
-    </article>
-  </section>`;
+  const { post: head, isRecent } = pickHeadline(list);
+  const rest = list.filter(p => String(p.id) !== String(head?.id));
+  priorityImgLoaded = false;
 
-  // 分类版面：从当前筛选结果里挑 2–3 个重点分类，每版 2–3 条，按 score 降序。
-  const rank = (a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || timeOf(b.publishedAt) - timeOf(a.publishedAt);
-  const counts = {};
-  rest.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
-  const priority = ['更新', '活动奖励', '社区'];
-  const chosen = [...new Set(rest.map(p => p.category))]
-    .sort((a, b) => {
-      const pa = priority.indexOf(a), pb = priority.indexOf(b);
-      if (pa !== -1 || pb !== -1) return (pa === -1 ? 99 : pa) - (pb === -1 ? 99 : pb) || counts[b] - counts[a];
-      return counts[b] - counts[a];
-    })
-    .filter(c => counts[c] >= 2)
-    .slice(0, 3);
-  const sectionNotes = { '更新': '先看版本要点', '活动奖励': '先看截止', '社区': '先看排期', '直播掉落': '留意掉落窗口' };
-  const sectionCards = [];
-  chosen.forEach((c) => {
-    const items = rest.filter(p => p.category === c && !used.has(String(p.id))).sort(rank).slice(0, 3);
+  // 左页顶部：今日头条
+  $('#front').innerHTML = head ? `<article class="headline${head.imageUrl ? '' : ' no-fig'}">
+    <div class="headline-flag">${isRecent ? '最近最热 · 头版头条' : '今日最热 · 头版头条'}</div>
+    <div class="headline-heat">${esc(heat(head).note)}</div>
+    ${stamp(head)}
+    <h2><a href="${esc(head.sourceUrl)}" target="_blank" rel="noopener">${esc(head.titleZh)}</a></h2>
+    ${meta(head)}${paperFig(head, 'headline-fig')}
+    ${dropCap(head.summaryZh)}
+    ${angle(head)}${actions(head)}
+  </article>` : '';
+
+  // 左页下半：有奖励；新活动（最新一天发布）排首个，其余按截止剩余时间越长越靠前。
+  const rewards = rest.filter(isReward);
+  const newestDay = [...list].map(p => dayKey(p.publishedAt)).filter(Boolean).sort().pop();
+  const isNew = (p) => dayKey(p.publishedAt) === newestDay;
+  rewards.sort((a, b) => {
+    const na = isNew(a) ? 0 : 1, nb = isNew(b) ? 0 : 1;
+    if (na !== nb) return na - nb;
+    return liveDeadline(b) - liveDeadline(a) || timeOf(b.publishedAt) - timeOf(a.publishedAt);
+  });
+  $('#left-rewards').innerHTML = `<div class="page-bar"><h2>有奖励</h2><span>${rewards.length} 条 · 新活动优先 · 截止越远越靠前</span></div>` +
+    (rewards.length ? `<div class="reward-grid">${rewards.map((p, i) => `<article class="reward-card${isUrgent(p) ? ' urgent' : ''}${isNew(p) ? ' new' : ''}">
+      <div class="reward-index">${isNew(p) ? '新活动' : '限时'} ${String(i + 1).padStart(2, '0')}</div>
+      ${stamp(p)}
+      <h3><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.titleZh)}</a></h3>
+      ${meta(p, { countdown: true })}
+      ${paperFig(p, 'thumb-fig')}
+      ${dropCap(p.summaryZh)}
+      ${angle(p)}${actions(p)}
+    </article>`).join('')}</div>` : '<div class="empty">这一版没有符合条件的奖励动态。</div>');
+
+  // 右页：按帖子类型分块
+  const used = new Set();
+  const blocks = RIGHT_SECTIONS.map((sec) => {
+    const items = rest.filter(p => sec.match(p) && !isReward(p) && !used.has(String(p.id)))
+      .sort((a, b) => timeOf(b.publishedAt) - timeOf(a.publishedAt));
     items.forEach(p => used.add(String(p.id)));
-    sectionCards.push(`<section class="category-page" aria-label="${esc(c)}版面">
-      <div class="section-bar"><span class="section-name">${esc(c)}</span><span class="section-note">${items.length} 条 · ${sectionNotes[c] || '按视频价值排序'}</span></div>
-      <div class="category-items">${items.map(p => `<article class="section-story">
-        <h3><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.titleZh)}</a></h3>
-        ${meta(p)}<p>${esc(p.summaryZh)}</p>
-      </article>`).join('')}</div>
-    </section>`);
-  });
-  $('#sections').innerHTML = sectionCards.length
-    ? `<div class="section-bar section-bar-major"><span class="section-name">分类版面</span><span class="section-note">${chosen.length} 个重点分类</span></div><div class="section-grid">${sectionCards.join('')}</div>`
-    : '';
+    return { ...sec, items };
+  }).filter(b => b.items.length);
+  $('#right-page').innerHTML = blocks.length
+    ? blocks.map((b, i) => `<section class="type-block${i === 0 ? ' first' : ''}">
+        <div class="type-bar"><h2>${b.title}</h2><span>${b.items.length} 条</span></div>
+        <div class="type-columns">${b.items.map(p => `<article class="story${st(p.id).read ? ' is-read' : ''}">
+          ${stamp(p)}${meta(p)}
+          <h3><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.titleZh)}</a></h3>
+          ${paperFig(p, 'story-fig')}
+          ${dropCap(p.summaryZh)}
+          ${angle(p)}${actions(p)}
+        </article>`).join('')}</div>
+      </section>`).join('')
+    : '<div class="empty">这一版没有符合条件的动态。</div>';
 
-  // 动态列表：剩余全部条目，按日期分组，单列卡片。
-  const listItems = rest.filter(p => !used.has(String(p.id)));
-  const byDay = {};
-  listItems.forEach(p => {
-    const d = dayLabel(p.publishedAt);
-    (byDay[d] = byDay[d] || []).push(p);
-  });
-  $('#list').innerHTML = `<div class="section-bar section-bar-major"><span class="section-name">动态列表</span><span class="section-note">${listItems.length} 条 · 按日期分组</span></div>` +
-    Object.entries(byDay).map(([d, ps]) => {
-      ps.sort((a, b) => timeOf(b.publishedAt) - timeOf(a.publishedAt));
-      return `<section class="day-group"><h2 class="day">${d}</h2><div class="day-items">${ps.map(p => `<article class="story${st(p.id).read ? ' is-read' : ''}">
-        ${stamp(p)}
-        ${meta(p)}
-        <h3><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.titleZh)}</a></h3>
-        <p>${esc(p.summaryZh)}</p>
-        ${actions(p)}
-      </article>`).join('')}</div></section>`;
-    }).join('');
+  // 中缝：小攻略 / 冷门玩法
+  const guides = [...list].filter(GUIDE_MATCH).sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || timeOf(b.publishedAt) - timeOf(a.publishedAt)).slice(0, 4);
+  $('#gutter').innerHTML = `<div class="gutter-rule" aria-hidden="true">◆</div>
+    <h2 class="gutter-title">小攻略 · 冷门玩法</h2>
+    <p class="gutter-lead">编辑选摘：读完动态看怎么做视频。</p>` +
+    (guides.length ? guides.map((p, i) => `<article class="gutter-guide">
+      <div class="gutter-num">${String(i + 1).padStart(2, '0')} · ${esc(p.category)}</div>
+      <h3><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.titleZh)}</a></h3>
+      <p>${esc(p.angle || p.summaryZh)}</p>
+      <div class="gutter-stars">${stars(p.score)}</div>
+    </article>`).join('') : '<p class="empty">暂无推荐条目。</p>');
 
-  // 编辑小攻略：2–3 条高价值或冷门机制，标题 + 一句选题角度，不重复正文与倒计时。
-  const guides = [...list].filter(p => Number(p.score) >= 4 || p.category === '冷门机制').sort(rank).slice(0, 3);
-  $('#guides').innerHTML = guides.length
-    ? `<div class="guides"><div class="section-bar"><span class="section-name">编辑小攻略</span><span class="section-note">读完动态看怎么做视频</span></div><div class="guide-grid">${guides.map(p => `<div class="guide-item">
-        <div class="guide-kicker">编辑推荐 · ${stars(p.score)}</div>
-        <h3><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.titleZh)}</a></h3>
-        <p>${esc(p.angle || p.summaryZh)}</p>
-      </div>`).join('')}</div></div>`
-    : '';
 }
 function restoreFocus(act, id) {
   if (!act || id == null) return;
@@ -314,6 +333,11 @@ fetch(new URL('data/posts.json', BASE), { signal: fetchController.signal }).then
     });
     render();
   });
+  const now = new Date();
+  $('#dateline').textContent = now.toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+  const firstDay = [...posts].map(p => timeOf(p.publishedAt)).filter(Boolean).sort((a, b) => a - b)[0];
+  const issue = firstDay ? Math.max(1, Math.floor((Date.now() - firstDay) / 864e5) + 1) : 1;
+  $('#issueNo').textContent = `第 ${String(issue).padStart(3, '0')} 期`;
   render();
   document.body.classList.add('wf-ready');
 }).catch(() => {
