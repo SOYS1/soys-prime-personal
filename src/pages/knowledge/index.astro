@@ -2,116 +2,77 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-import TagCard from '../../components/TagCard.astro';
-import { getAllEntries, getTagStats, totalMinutes, formatDate } from '../../lib/content';
+import Bookshelf from '../../components/Bookshelf.astro';
+import ReferenceDesk from '../../components/ReferenceDesk.astro';
+import { getAllEntries, getPublishedPosts, getPublishedNotes, getTagStats, totalMinutes, formatDate } from '../../lib/content';
 import { withBase } from '../../lib/paths';
 
+const posts = await getPublishedPosts();
+const notes = await getPublishedNotes();
 const entries = await getAllEntries();
 const tags = getTagStats(entries);
-const featured = entries[0];
-const latest = entries.slice(0, 3);
-const updatedDate = featured ? formatDate(featured.created) : '';
-const updatedLabel = updatedDate || '暂无';
 const minutes = totalMinutes(entries);
-const readingPaths = entries.slice(0, 3).map((entry, index) => ({
-  href: entry.href,
-  number: String(index + 1).padStart(2, '0'),
-  title: entry.title,
-  description: entry.description || '继续阅读这篇内容。',
-  accent: ['accent-amber', 'accent-blue', 'accent-green'][index % 3],
-}));
+const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
+
+const notesShelf = notes.length === 0
+  ? {
+      kind: 'empty' as const,
+      id: 'notes',
+      title: '笔记大书柜',
+      eyebrow: 'NOTES',
+      sideLabel: '笔记',
+      countLabel: '0 册',
+      note: '这只书柜还空着。等第一篇公开笔记写进来，书脊会自己长出来。',
+    }
+  : {
+      kind: 'books' as const,
+      id: 'notes',
+      title: '笔记大书柜',
+      eyebrow: 'NOTES',
+      sideLabel: '笔记',
+      countLabel: `${notes.length} 册`,
+      books: notes,
+    };
+
+const shelves = [
+  {
+    kind: 'books' as const,
+    id: 'posts',
+    title: '文章大书柜',
+    eyebrow: 'MONOGRAPHS',
+    sideLabel: '文章',
+    countLabel: `${posts.length} 册`,
+    books: posts,
+    emptyNote: '这只书柜还没有公开文章。',
+  },
+  notesShelf,
+];
+
+const pad2 = (value: number) => String(value).padStart(2, '0');
 ---
-<BaseLayout title="知识库" description="SOYS 知识库频道：工具实践、问题记录与可复用想法。">
+<BaseLayout title="知识库大厅" description="SOYS 知识库：一座用大书柜陈列的小图书馆。">
   <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
-  <div class="knowledge-page">
-    <nav class="breadcrumbs" aria-label="面包屑"><a href={import.meta.env.BASE_URL}>SOYS 门户</a><span>/</span><span>知识库</span></nav>
+  <div class="lib-page lib-hall">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <a href={withBase('/')}>SOYS 门户</a><span>/</span><a href={withBase('/knowledge/')}>知识库</a><span>/</span><span>大厅</span>
+    </nav>
 
-    <section class="masthead">
-      <div class="masthead-copy">
-        <div class="eyebrow">KNOWLEDGE CHANNEL / PERSONAL KNOWLEDGE</div>
-        <h1>把用过的工具，<br />写成能找回的经验。</h1>
-        <p class="lede">知识库频道保留安静的米白纸感：工具实践、问题记录、可复用想法，都以 Markdown 长期保存。</p>
-        <div class="hero-actions">
-          <a class="button primary" href={withBase('/posts/')}>进入文章库</a>
-          <a class="button ghost" href={withBase('/search/')}>搜索知识库</a>
-        </div>
-        <div class="hero-meta"><span>{entries.length} 条内容</span><span>{tags.length} 个主题</span><span>最近更新 {updatedLabel}</span></div>
+    <header class="lib-hall-head">
+      <div class="lib-hall-copy">
+        <div class="eyebrow">THE GRAND LIBRARY / KNOWLEDGE HALL</div>
+        <h1>知识库大厅</h1>
+        <p class="lede">大厅围成一圈书柜：左右是相邻书柜的侧板与分区牌。点任意书柜或侧板，它会转正成正面书柜供你选书；读完点「返回大厅」回到环形展示。找书和找主题，用画面下沿的检索台。</p>
       </div>
-      <aside class="now-panel">
-        <div class="now-top"><span class="status-dot"></span><span>此刻的知识库</span><span class="meta">{updatedLabel}</span></div>
-        <div class="now-value">{entries.length}<span>条可检索实践</span></div>
-        <ol class="now-list">
-          {latest.length > 0
-            ? latest.map((entry) => <li><a href={entry.href}><span>{formatDate(entry.created)}</span>{entry.title}</a></li>)
-            : <li class="meta">暂无最近更新</li>}
-        </ol>
-        <a class="now-link" href={withBase('/tags/')}>看主题地图 →</a>
+      <aside class="lib-hall-ledger" aria-label="馆藏账本">
+        <div class="ledger-row"><span>馆藏</span><strong>{pad2(entries.length)}</strong><em>册</em></div>
+        <div class="ledger-row"><span>主题</span><strong>{pad2(tags.length)}</strong><em>种</em></div>
+        <div class="ledger-row"><span>阅读</span><strong>{minutes}</strong><em>分钟</em></div>
+        <div class="ledger-row"><span>最近更新</span><strong class="ledger-date">{updated.slice(5)}</strong><em>{updated.slice(0, 4)}</em></div>
       </aside>
-    </section>
+    </header>
 
-    {featured && (
-      <section class="featured-section">
-        <div class="section-title"><h2>本期焦点</h2><span class="meta">FEATURED / 编辑推荐</span></div>
-        <ArticleCard entry={featured as any} href={featured.href} featured />
-      </section>
-    )}
-
-    <section class="stat-strip compact">
-      <div class="stat-item"><div class="stat-value">{entries.length}</div><div class="stat-label">内容条目</div><div class="stat-note">持续修订</div></div>
-      <div class="stat-item"><div class="stat-value">{tags.length}</div><div class="stat-label">主题标签</div><div class="stat-note">跨文章串联</div></div>
-      <div class="stat-item"><div class="stat-value">{minutes}</div><div class="stat-label">阅读分钟</div><div class="stat-note">按正文估算</div></div>
-      <div class="stat-item"><div class="stat-value">{updatedDate ? updatedDate.slice(5) : '—'}</div><div class="stat-label">最近更新</div><div class="stat-note">{updatedDate ? updatedDate.slice(0, 4) : '暂无内容'}</div></div>
-    </section>
-
-    <section class="home-section">
-      <div class="section-title"><h2>最近写入</h2><a class="section-link" href={withBase('/posts/')}>查看全部 →</a></div>
-      {latest.length > 0 ? (
-        <div class="recent-list">
-          {latest.map((entry) => (
-            <a class="recent-row" href={entry.href}>
-              <span class="recent-date">{formatDate(entry.created).slice(5).replace('-', '.')}</span>
-              <span class="recent-main"><strong>{entry.title}</strong><span class="recent-desc">{entry.description}</span></span>
-              <span class="recent-time">约 {entry.minutes} 分钟</span><span class="recent-arrow">→</span>
-            </a>
-          ))}
-        </div>
-      ) : (
-        <p class="empty-state">还没有已发布内容。</p>
-      )}
-    </section>
-
-    <section class="home-section">
-      <div class="section-title"><h2>按主题进入</h2><a class="section-link" href={withBase('/tags/')}>全部标签 →</a></div>
-      {tags.length > 0 ? (
-        <div class="tag-grid">
-          {tags.slice(0, 6).map((tag) => <TagCard tag={tag.tag} count={tag.count} href={tag.href} latest={formatDate(tag.latest)} sample={tag.sample.title} />)}
-        </div>
-      ) : (
-        <p class="empty-state">还没有主题标签。</p>
-      )}
-    </section>
-
-    {readingPaths.length > 0 && (
-      <section class="home-section">
-        <div class="section-title"><h2>阅读路径</h2><span class="meta">从真实内容开始</span></div>
-        <div class="feature-grid">
-          {readingPaths.map((path) => (
-            <a class={`feature-card ${path.accent}`} href={path.href}>
-              <span class="path-number">{path.number}</span>
-              <h3>{path.title}</h3>
-              <p>{path.description}</p>
-              <span class="feature-cta">进入路径 →</span>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <section class="principles-band">
-      <div class="eyebrow">GARDEN RULES</div><h2>这个站点怎么维护</h2>
-      <ol><li><span>01</span>目录管生命周期，标签管主题，链接管关系。</li><li><span>02</span>内容是资产，框架是可替换的壳。</li><li><span>03</span>先写真实内容，再逐步完善站点。</li></ol>
-    </section>
+    <Bookshelf shelves={shelves as any} label="知识库大书柜" variant="hall" />
   </div>
+  <ReferenceDesk />
   <SiteFooter slot="footer" />
 </BaseLayout>

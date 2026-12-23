@@ -2,52 +2,57 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
+import Bookshelf from '../../components/Bookshelf.astro';
+import ReferenceDesk from '../../components/ReferenceDesk.astro';
 import { withBase } from '../../lib/paths';
-import { getAllEntries, getTagStats, groupByMonth, formatDate } from '../../lib/content';
+import { getPublishedPosts, groupByMonth, formatDate } from '../../lib/content';
 
-const entries = await getAllEntries();
-const tags = getTagStats(entries);
+const entries = await getPublishedPosts();
 const grouped = groupByMonth(entries);
 const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
----
-<BaseLayout title="文章" description="全部文章">
-  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
-  <div class="library-page">
-    <div class="page-heading">
-      <div>
-        <div class="eyebrow">LIBRARY</div>
-        <h1 class="page-title">文章库</h1>
-        <p class="lede">完整的工具实践、问题记录和工作流复盘。每篇内容都可独立阅读，也会持续修订。</p>
-      </div>
-      <div class="page-stat">
-        <strong>{entries.length}</strong>
-        <span>条已发布内容</span>
-        <span>最近更新 {updated}</span>
-      </div>
-    </div>
 
-    <nav class="filter-bar" aria-label="主题筛选">
-      <span class="filter-label">按主题浏览</span>
-      <a class="filter-chip" href={withBase('/posts/')}>全部</a>
-      {tags.slice(0, 8).map((tag) => <a class="filter-chip" href={tag.href}>#{tag.tag} · {tag.count}</a>)}
+let offset = 0;
+const shelves: any[] = grouped.map((group) => {
+  const shelf = {
+    kind: 'books' as const,
+    id: `posts-${group.label}`,
+    title: '文章大书柜',
+    eyebrow: 'MONOGRAPHS',
+    countLabel: `${entries.length} 册`,
+    books: group.entries,
+    numberStart: offset,
+  };
+  offset += group.entries.length;
+  return shelf;
+});
+if (shelves.length === 0) {
+  shelves.push({
+    kind: 'empty' as const,
+    id: 'posts-empty',
+    title: '文章大书柜',
+    eyebrow: 'MONOGRAPHS',
+    countLabel: '0 册',
+    note: '这只书柜还没有公开文章。在 content/posts/ 写入并发布后，书脊会自己长出来。',
+  });
+}
+---
+<BaseLayout title="文章大书柜" description="全部文章">
+  <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
+  <div class="lib-page lib-section">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <a href={withBase('/knowledge/')}>知识库大厅</a><span>/</span><span>文章大书柜</span>
     </nav>
 
-    {entries.length === 0 ? (
-      <section class="empty-state visible">
-        <h2>还没有已发布文章</h2>
-        <p>在 <code>content/posts/</code> 中新增 Markdown 文章并发布后，这里会自动出现。</p>
-      </section>
-    ) : grouped.map((group) => (
-      <section class="month-group">
-        <h2 class="month-title">{group.label} · {group.entries.length} 条</h2>
-        <div class="card-grid">
-          {group.entries.map((entry, index) => (
-            <ArticleCard entry={entry as any} href={entry.href} featured={index === 0 && group === grouped[0]} />
-          ))}
-        </div>
-      </section>
-    ))}
+    <header class="lib-section-head">
+      <div>
+        <div class="eyebrow">BOOKCASE 01 / MONOGRAPHS</div>
+        <h1 class="lib-section-title">文章大书柜</h1>
+      </div>
+      <p class="lib-section-lede">完整的工具实践、问题记录和工作流复盘。悬停或聚焦书脊抽书看详情，点书翻开阅读。最近更新 {updated}。</p>
+    </header>
+
+    <Bookshelf shelves={shelves} label="文章大书柜" variant="section" />
   </div>
+  <ReferenceDesk />
   <SiteFooter slot="footer" />
 </BaseLayout>

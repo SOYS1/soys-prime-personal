@@ -1,0 +1,582 @@
+---
+import BookSpine from './BookSpine.astro';
+import { formatDate, type EntryView } from '../lib/content';
+
+interface BaseShelf {
+  id: string;
+  title: string;
+  eyebrow?: string;
+  countLabel: string;
+  sideLabel?: string;
+}
+
+interface BooksShelf extends BaseShelf {
+  kind: 'books';
+  books: EntryView[];
+  numberStart?: number;
+  emptyNote?: string;
+}
+
+interface EmptyShelf extends BaseShelf {
+  kind: 'empty';
+  note: string;
+}
+
+type ShelfSpec = BooksShelf | EmptyShelf;
+
+interface Props {
+  shelves: ShelfSpec[];
+  initial?: number;
+  variant?: 'hall' | 'section';
+  label?: string;
+}
+
+const { shelves, initial = 0, variant = 'hall', label = '知识库大书柜' } = Astro.props;
+
+const pad2 = (value: number) => String(value).padStart(2, '0');
+const pad3 = (value: number) => String(value).padStart(3, '0');
+
+const isHall = variant === 'hall';
+const totalShelves = shelves.length;
+const clampedInitial = Math.min(Math.max(initial, 0), Math.max(totalShelves - 1, 0));
+
+const TONES = ['bone', 'silver', 'navy'] as const;
+const HEIGHTS = [2, 3, 1] as const;
+const WIDTHS = [4, 4, 3] as const;
+const SHELF_COUNT = 4;
+const PER_SHELF = 5;
+
+const showroomHint = '左右环顾：点击任意书柜或侧面分区标志，转正后选书。';
+
+const maturityText = (maturity: string) => {
+  const map: Record<string, string> = {
+    seed: 'seed · 萌芽',
+    growing: 'growing · 成长',
+    evergreen: 'evergreen · 常青',
+    mature: 'mature · 成熟',
+  };
+  return map[maturity] ?? maturity;
+};
+
+// 开间与层：两开间 × 四层，书本按开间均分后自上层搁板依次安放。
+const layoutBooks = (books: EntryView[], numberStart: number) => {
+  const bays: { book: EntryView; no: number }[][][] = [
+    Array.from({ length: SHELF_COUNT }, () => []),
+    Array.from({ length: SHELF_COUNT }, () => []),
+  ];
+  if (!books.length) return bays;
+  const half = Math.ceil(books.length / 2);
+  const halves = [books.slice(0, half), books.slice(half)];
+  halves.forEach((group, bayIndex) => {
+    let shelfIndex = 0;
+    group.forEach((book) => {
+      const globalIndex = books.indexOf(book);
+      if (bays[bayIndex][shelfIndex].length >= PER_SHELF && shelfIndex < SHELF_COUNT - 1) shelfIndex += 1;
+      bays[bayIndex][shelfIndex].push({ book, no: numberStart + globalIndex + 1 });
+    });
+  });
+  return bays;
+};
+---
+<section
+  class:list={['bookshelf', `bookshelf-${variant}`, { 'bookshelf-hall': isHall }]}
+  data-bookshelf
+  data-variant={variant}
+  data-shelf-initial={clampedInitial}
+  data-hint-showroom={showroomHint}
+  aria-label={label}
+>
+  <div class="shelf-controls">
+    <button
+      type="button"
+      class="shelf-turn shelf-turn-prev"
+      data-shelf-prev
+      aria-label="往左找书架"
+      disabled={clampedInitial === 0}
+    >
+      <span class="turn-arrow" aria-hidden="true">←</span>
+      <span class="turn-label">往左找书架</span>
+    </button>
+
+    <div class="shelf-counter" aria-live="polite" aria-atomic="true">
+      <span class="shelf-counter-now" data-shelf-now>{pad2(clampedInitial + 1)}</span>
+      <span class="shelf-counter-sep" aria-hidden="true">/</span>
+      <span class="shelf-counter-total">{pad2(totalShelves)}</span>
+    </div>
+
+    <button
+      type="button"
+      class="shelf-turn shelf-turn-next"
+      data-shelf-next
+      aria-label="往右找书架"
+      disabled={clampedInitial === totalShelves - 1}
+    >
+      <span class="turn-label">往右找书架</span>
+      <span class="turn-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  {isHall && (
+    <div class="hall-modebar">
+      <button type="button" class="hall-back" data-hall-back hidden>
+        <span aria-hidden="true">←</span>
+        <span>返回大厅</span>
+      </button>
+      <p class="bookcase-hint" data-hall-hint>{showroomHint}</p>
+    </div>
+  )}
+
+  <div class:list={['shelf-area', { 'hall-stack': isHall }]}>
+    {isHall && (
+      <div class="showroom" data-showroom>
+        <div class="ring-stage" data-ring-stage></div>
+      </div>
+    )}
+
+    <div class="shelf-viewport" data-shelf-viewport>
+      <div
+        class="shelf-track"
+        data-shelf-track
+        style={isHall ? undefined : `transform: translate3d(-${clampedInitial * 100}%, 0, 0)`}
+      >
+        {shelves.map((shelf, si) => {
+          const shelfNo = pad2(si + 1);
+          const isInitial = si === clampedInitial;
+          const books = shelf.kind === 'books' ? shelf.books : [];
+          const numberStart = shelf.kind === 'books' ? (shelf.numberStart ?? 0) : 0;
+          const bays = layoutBooks(books, numberStart);
+          const isBooks = shelf.kind === 'books' && books.length > 0;
+          const defaultHint = isBooks
+            ? '悬停或聚焦书脊，抽出查看详情；点击书脊翻开阅读。'
+            : '这座书柜还空着，还没有可抽出的书。';
+          return (
+            <article
+              class:list={['shelf-panel', { 'is-current': isInitial }]}
+              data-shelf-panel
+              data-shelf-index={si}
+              aria-label={`大书柜 ${shelfNo}：${shelf.title} · ${shelf.countLabel}`}
+              aria-hidden={isHall || !isInitial ? 'true' : undefined}
+              inert={isHall || !isInitial}
+            >
+              <p class="bookcase-hint" data-bookcase-hint data-default={defaultHint}>{defaultHint}</p>
+              <div class="bookcase-stage" data-bookcase-stage>
+                <div class:list={['bookcase', { 'bookcase-empty': !isBooks }]} data-bookcase data-kind={shelf.kind}>
+                  <div class="bookcase-crown" aria-hidden="true"><span class="crown-diamond">◆</span></div>
+
+                  <div class="bookcase-frieze">
+                    <div class="bookcase-nameplate">
+                      <span class="nameplate-no" aria-hidden="true">{shelfNo}</span>
+                      <span class="nameplate-main">
+                        <span class="nameplate-title">
+                          <span class="nameplate-name">{shelf.title}</span>
+                          <span class="nameplate-dot" aria-hidden="true">·</span>
+                          <span class="nameplate-count">{shelf.countLabel}</span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="bookcase-frame">
+                    <span class="bookcase-post post-left" aria-hidden="true" style="grid-column: 1"></span>
+
+                    {[0, 1].map((bayIndex) => (
+                      <div class="bookcase-bay" data-bay={bayIndex} role="group" aria-label={`${shelf.title} 第 ${bayIndex + 1} 开间`}>
+                        {Array.from({ length: SHELF_COUNT }, (_, tierIndex) => (
+                          <div class="shelf-tier">
+                            <div class="tier-books">
+                              {bays[bayIndex][tierIndex].map(({ book, no }) => {
+                                const bi = no - numberStart - 1;
+                                return (
+                                  <BookSpine
+                                    no={no}
+                                    index={bi + 1}
+                                    total={books.length}
+                                    title={book.title}
+                                    href={book.href}
+                                    type={book.type}
+                                    category={book.tags[0] || book.type}
+                                    tone={TONES[bi % TONES.length]}
+                                    height={HEIGHTS[bi % HEIGHTS.length]}
+                                    width={WIDTHS[bi % WIDTHS.length]}
+                                  />
+                                );
+                              })}
+                            </div>
+                            <div class="tier-board" aria-hidden="true"></div>
+                          </div>
+                        ))}
+                        {!isBooks && bayIndex === 0 && (
+                          <p class="bay-note">{shelf.kind === 'empty' ? shelf.note : (shelf.emptyNote || '这座书柜还没有书。')}</p>
+                        )}
+                      </div>
+                    ))}
+
+                    <span class="bookcase-post post-mid" aria-hidden="true" style="grid-column: 3" data-mid></span>
+                    <span class="bookcase-post post-right" aria-hidden="true" style="grid-column: 5" data-right></span>
+                  </div>
+
+                  <div class="bookcase-base" aria-hidden="true"></div>
+                </div>
+
+                {isBooks && (
+                  <aside class="book-ledge" data-book-ledge aria-label={`${shelf.title}抽书详情`}>
+                    <div class="ledge-inner">
+                      <div class="ledge-head">
+                        <span class="ledge-kicker">抽书详情 / PULLED VOLUME</span>
+                        <span class="ledge-counter" data-book-counter>{pad2(1)} / {pad2(books.length)}</span>
+                      </div>
+                      <div class="ledge-current">
+                        <span class="ledge-now-no" data-book-now-no>{`NO.${pad3(numberStart + 1)}`}</span>
+                        <span class="ledge-now-title" data-book-now>{books[0].title}</span>
+                      </div>
+
+                      <div class="ledge-stack">
+                        {books.map((book, bi) => (
+                          <div
+                            class:list={['ledge-panel', { 'is-active': bi === 0 }]}
+                            data-ledge
+                            data-book-index={pad2(bi + 1)}
+                          >
+                            <div class="ledge-panel-top">
+                              <span class="ledge-no">{`NO.${pad3(numberStart + bi + 1)}`}</span>
+                              <span class="ledge-type">{book.type}</span>
+                            </div>
+                            <h3 class="ledge-title">{book.title}</h3>
+                            <p class="ledge-desc">{book.description || '这篇暂时没有摘要，翻开阅读正文。'}</p>
+                            {book.tags.length > 0 && (
+                              <ul class="ledge-tags" aria-label="标签">
+                                {book.tags.slice(0, 4).map((tag) => <li>#{tag}</li>)}
+                              </ul>
+                            )}
+                            <dl class="ledge-meta">
+                              <div><dt>日期</dt><dd>{formatDate(book.created)}</dd></div>
+                              <div><dt>时长</dt><dd>约 {book.minutes} 分钟</dd></div>
+                              <div><dt>成熟度</dt><dd>{maturityText(book.maturity)}</dd></div>
+                              <div><dt>类型</dt><dd>{book.type}</dd></div>
+                            </dl>
+                            <a class="ledge-cta" href={book.href}>
+                              <span>翻开阅读</span>
+                              <span aria-hidden="true">→</span>
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                      <p class="ledge-hint">离开书脊即归位；点击书脊或「翻开阅读」进入正文。</p>
+                    </div>
+                  </aside>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  {isHall && (
+    <div class="ring-templates" hidden aria-hidden="true">
+      {shelves.map((shelf, si) => {
+        const sideLabel = shelf.sideLabel || shelf.title.replace(/大书柜$/, '');
+        return (
+          <template data-ring-template={si} data-title={shelf.title} data-side-label={sideLabel} data-count={shelf.countLabel}>
+            <button type="button" class="ring-card" data-shelf-index={si} aria-label={`打开${shelf.title}，${shelf.countLabel}`}>
+              <span class="ring-box">
+                <span class="ring-face ring-face-side">
+                  <span class="ring-crown" aria-hidden="true"></span>
+                  <span class="ring-panel">
+                    <span class="ring-plaque">
+                      <span class="ring-emblem" aria-hidden="true">◆</span>
+                      <span class="ring-label">{sideLabel}</span>
+                      <span class="ring-count">{shelf.countLabel}</span>
+                    </span>
+                  </span>
+                  <span class="ring-base" aria-hidden="true"></span>
+                </span>
+                <span class="ring-face ring-face-right" aria-hidden="true"></span>
+                <span class="ring-face ring-face-left" aria-hidden="true"></span>
+                <span class="ring-face ring-face-back" aria-hidden="true"></span>
+              </span>
+            </button>
+          </template>
+        );
+      })}
+    </div>
+  )}
+</section>
+
+<script>
+  const pad2 = (value: number) => String(value).padStart(2, '0');
+
+  // 环形展厅排位：中间为当前柜，左右各放相邻柜；N>=4 时更外层可放更多真实柜，否则以剪影收边。
+  const ringPlan = (active: number, total: number) => {
+    const mod = (value: number) => ((value % total) + total) % total;
+    const used = new Set<number>();
+    const order = [0, -1, 1, -2, 2];
+    const plan = order.map((offset) => {
+      const idx = mod(active + offset);
+      const real = Math.abs(offset) <= 1 ? true : (total >= 4 && !used.has(idx));
+      if (real) used.add(idx);
+      return { offset, idx: real ? idx : -1, real };
+    });
+    return plan.sort((a, b) => a.offset - b.offset);
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-bookshelf]').forEach((root) => {
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-shelf-panel]'));
+    if (!panels.length) return;
+
+    const isHall = root.dataset.variant === 'hall';
+    const total = panels.length;
+    const track = root.querySelector<HTMLElement>('[data-shelf-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-shelf-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-shelf-next]');
+    const nowEl = root.querySelector<HTMLElement>('[data-shelf-now]');
+    const showroomEl = root.querySelector<HTMLElement>('[data-showroom]');
+    const ringStage = root.querySelector<HTMLElement>('[data-ring-stage]');
+    const backBtn = root.querySelector<HTMLButtonElement>('[data-hall-back]');
+    const hallHint = root.querySelector<HTMLElement>('[data-hall-hint]');
+    const ringTemplates = Array.from(root.querySelectorAll<HTMLTemplateElement>('template[data-ring-template]'));
+    const showroomHint = root.dataset.hintShowroom || '';
+    let shelfIndex = Math.min(Math.max(Number(root.dataset.shelfInitial || '0'), 0), total - 1);
+    let mode: 'showroom' | 'detail' = isHall ? 'showroom' : 'detail';
+    const controllers: Array<{ reset: () => void } | null> = panels.map(() => null);
+
+    const updateControls = () => {
+      if (nowEl) nowEl.textContent = pad2(shelfIndex + 1);
+      if (prev) prev.disabled = shelfIndex === 0;
+      if (next) next.disabled = shelfIndex === total - 1;
+    };
+
+    const panelDefaultHint = (index: number) => {
+      const el = panels[index]?.querySelector<HTMLElement>('[data-bookcase-hint]');
+      return el?.dataset.default || el?.textContent || '';
+    };
+
+    const updatePanels = () => {
+      panels.forEach((panel, i) => {
+        const current = i === shelfIndex;
+        panel.classList.toggle('is-current', current);
+        const interactive = current && mode === 'detail';
+        if (interactive) {
+          panel.removeAttribute('inert');
+          panel.removeAttribute('aria-hidden');
+        } else {
+          panel.setAttribute('inert', '');
+          panel.setAttribute('aria-hidden', 'true');
+        }
+      });
+      if (track && !isHall) track.style.transform = `translate3d(-${shelfIndex * 100}%, 0, 0)`;
+      if (!isHall) return;
+      root.classList.toggle('is-detail', mode === 'detail');
+      if (backBtn) backBtn.hidden = mode !== 'detail';
+      if (showroomEl) {
+        if (mode === 'detail') {
+          showroomEl.setAttribute('inert', '');
+          showroomEl.setAttribute('aria-hidden', 'true');
+        } else {
+          showroomEl.removeAttribute('inert');
+          showroomEl.removeAttribute('aria-hidden');
+        }
+      }
+      if (hallHint) {
+        hallHint.textContent = mode === 'showroom' ? showroomHint : panelDefaultHint(shelfIndex);
+      }
+    };
+
+    // 抽书：悬停 / 键盘聚焦书脊 → 180ms 抽出并露出详情；离开归位。
+    panels.forEach((panel, panelIndex) => {
+      const stage = panel.querySelector<HTMLElement>('[data-bookcase-stage]');
+      if (!stage) return;
+      const books = Array.from(stage.querySelectorAll<HTMLElement>('[data-book]'));
+      if (!books.length) return;
+
+      const ledges = Array.from(stage.querySelectorAll<HTMLElement>('[data-ledge]'));
+      const counters = Array.from(stage.querySelectorAll<HTMLElement>('[data-book-counter]'));
+      const nowTitleEls = Array.from(stage.querySelectorAll<HTMLElement>('[data-book-now]'));
+      const nowNoEls = Array.from(stage.querySelectorAll<HTMLElement>('[data-book-now-no]'));
+      const hintEl = panel.querySelector<HTMLElement>('[data-bookcase-hint]');
+      const defaultHint = hintEl?.dataset.default || hintEl?.textContent || '';
+      let activeIndex = 0;
+      let pulled = false;
+      const bookTotal = books.length;
+
+      const render = () => {
+        books.forEach((book, bi) => book.classList.toggle('is-pulled', pulled && bi === activeIndex));
+        ledges.forEach((ledge, li) => ledge.classList.toggle('is-active', li === activeIndex));
+        stage.classList.toggle('is-showing', pulled);
+        const book = books[activeIndex];
+        const title = book?.dataset.bookTitle ?? '';
+        const no = book?.dataset.bookNo ?? '';
+        counters.forEach((el) => {
+          el.textContent = el.closest('[data-book-ledge]')
+            ? `${pad2(activeIndex + 1)} / ${pad2(bookTotal)}`
+            : `抽书 ${pad2(activeIndex + 1)} / ${pad2(bookTotal)}`;
+        });
+        nowTitleEls.forEach((el) => { el.textContent = title; });
+        nowNoEls.forEach((el) => { el.textContent = no; });
+        const hintTarget = isHall ? hallHint : hintEl;
+        if (hintTarget) {
+          if (pulled) {
+            hintTarget.textContent = `当前抽出：${no} ${title} · ${pad2(activeIndex + 1)} / ${pad2(bookTotal)}`;
+          } else if (!isHall) {
+            hintTarget.textContent = defaultHint;
+          } else if (panelIndex === shelfIndex) {
+            hintTarget.textContent = mode === 'detail' ? defaultHint : showroomHint;
+          }
+        }
+      };
+
+      const setPulled = (index: number) => {
+        activeIndex = Math.min(Math.max(index, 0), bookTotal - 1);
+        pulled = true;
+        render();
+      };
+
+      const resetBook = () => {
+        activeIndex = 0;
+        pulled = false;
+        render();
+      };
+
+      const focusHolds = () => {
+        const active = document.activeElement as HTMLElement | null;
+        if (!active || !stage.contains(active)) return false;
+        return !!active.closest('[data-spine]') || !!active.closest('[data-book-ledge]');
+      };
+
+      const maybeReset = () => {
+        if (stage.querySelector('[data-book]:hover') || focusHolds()) return;
+        resetBook();
+      };
+
+      books.forEach((book, bi) => {
+        book.addEventListener('pointerenter', () => setPulled(bi));
+      });
+      stage.addEventListener('pointerleave', () => maybeReset());
+      stage.addEventListener('focusin', (event) => {
+        const target = event.target as HTMLElement | null;
+        const spine = target?.closest?.('[data-spine]');
+        if (!spine) return;
+        const book = spine.closest<HTMLElement>('[data-book]');
+        const idx = book ? books.indexOf(book) : -1;
+        if (idx >= 0) setPulled(idx);
+      });
+      stage.addEventListener('focusout', () => {
+        window.requestAnimationFrame(() => maybeReset());
+      });
+
+      controllers[panelIndex] = { reset: () => { activeIndex = 0; pulled = false; render(); } };
+      resetBook();
+    });
+
+    const resetBooks = () => {
+      controllers.forEach((controller) => controller?.reset());
+    };
+
+    const renderRing = (direction?: 'next' | 'prev') => {
+      if (!isHall || !ringStage) return;
+      if (direction) {
+        ringStage.style.transition = 'none';
+        ringStage.classList.add(direction === 'next' ? 'turn-next' : 'turn-prev');
+        void ringStage.offsetWidth;
+        ringStage.style.transition = '';
+      }
+      ringStage.innerHTML = '';
+      ringPlan(shelfIndex, total).forEach(({ offset, idx, real }) => {
+        if (!real) {
+          const silhouette = document.createElement('div');
+          silhouette.className = 'ring-card ring-silhouette';
+          silhouette.dataset.offset = String(offset);
+          silhouette.setAttribute('aria-hidden', 'true');
+          silhouette.innerHTML = '<span class="ring-sil-box"></span>';
+          ringStage.appendChild(silhouette);
+          return;
+        }
+        const template = ringTemplates[idx];
+        const card = template?.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
+        if (!card) return;
+        card.dataset.offset = String(offset);
+        card.dataset.shelfIndex = String(idx);
+        ringStage.appendChild(card);
+      });
+      if (direction) {
+        window.requestAnimationFrame(() => {
+          ringStage.classList.remove('turn-next', 'turn-prev');
+        });
+      }
+    };
+
+    const enterDetail = (index: number) => {
+      if (!isHall) return;
+      const target = Math.min(Math.max(index, 0), total - 1);
+      resetBooks();
+      shelfIndex = target;
+      mode = 'detail';
+      updatePanels();
+      updateControls();
+      window.requestAnimationFrame(() => backBtn?.focus({ preventScroll: true }));
+    };
+
+    const exitDetail = () => {
+      if (!isHall || mode !== 'detail') return;
+      resetBooks();
+      mode = 'showroom';
+      updatePanels();
+      renderRing();
+      window.requestAnimationFrame(() => {
+        ringStage?.querySelector<HTMLElement>('.ring-card[data-offset="0"]')?.focus({ preventScroll: true });
+      });
+    };
+
+    const goShelf = (index: number, direction: 'next' | 'prev') => {
+      const clamped = Math.min(Math.max(index, 0), total - 1);
+      if (clamped === shelfIndex) return;
+      resetBooks();
+      shelfIndex = clamped;
+      if (isHall) {
+        updatePanels();
+        renderRing(direction);
+      } else {
+        updatePanels();
+      }
+      updateControls();
+    };
+
+    prev?.addEventListener('click', () => goShelf(shelfIndex - 1, 'prev'));
+    next?.addEventListener('click', () => goShelf(shelfIndex + 1, 'next'));
+    backBtn?.addEventListener('click', () => exitDetail());
+
+    // 3D 透视下斜侧卡片的指针命中在部分浏览器里会落到舞台层，这里在舞台层统一按命中点解析卡片。
+    const cardAtPoint = (x: number, y: number) => document.elementsFromPoint(x, y)
+      .map((el) => el.closest?.('.ring-card') as HTMLElement | null)
+      .find((card) => card && !card.classList.contains('ring-silhouette')) || null;
+    ringStage?.addEventListener('click', (event) => {
+      const direct = (event.target as Element | null)?.closest?.('.ring-card') as HTMLElement | null;
+      const card = (direct && !direct.classList.contains('ring-silhouette')) ? direct : cardAtPoint(event.clientX, event.clientY);
+      if (!card) return;
+      enterDetail(Number(card.dataset.shelfIndex));
+    });
+    ringStage?.addEventListener('pointermove', (event) => {
+      const card = cardAtPoint(event.clientX, event.clientY);
+      ringStage.querySelectorAll<HTMLElement>('.ring-card.is-hover').forEach((c) => { if (c !== card) c.classList.remove('is-hover'); });
+      if (card) card.classList.add('is-hover');
+      ringStage.style.cursor = card ? 'pointer' : '';
+    });
+    ringStage?.addEventListener('pointerleave', () => {
+      ringStage.querySelectorAll<HTMLElement>('.ring-card.is-hover').forEach((c) => c.classList.remove('is-hover'));
+      ringStage.style.cursor = '';
+    });
+    if (isHall) {
+      root.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mode === 'detail') {
+          event.preventDefault();
+          exitDetail();
+        }
+      });
+    }
+
+    updateControls();
+    updatePanels();
+    if (isHall) renderRing();
+  });
+</script>

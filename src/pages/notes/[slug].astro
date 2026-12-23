@@ -12,24 +12,35 @@ import { withBase } from '../../lib/paths';
 export async function getStaticPaths() {
   const notes = (await getCollection('notes'))
     .filter((note) => note.data.status === 'published')
-    .map((note) => ({ params: { slug: note.id }, props: { note } }));
-  return notes;
+    .sort((a, b) => b.data.created.getTime() - a.data.created.getTime());
+  return notes.map((note, index) => ({ params: { slug: note.id }, props: { note, number: index + 1 } }));
 }
 
-const { note } = Astro.props;
+const { note, number } = Astro.props;
 const { Content, headings } = await render(note);
 const minutes = readingMinutes(note.body ?? '');
+const noLabel = `NO.${String(number).padStart(3, '0')}`;
 ---
 <BaseLayout title={note.data.title} description={note.data.description ?? note.data.title} ogType="article">
   <SiteHeader slot="header" pathname={Astro.url.pathname} />
-  <div class="article-shell single">
-    <article class="article-main">
-      <nav class="breadcrumbs" aria-label="面包屑"><a href={withBase('/notes/')}>笔记</a><span>/</span><span>{note.data.title}</span></nav>
-      <div class="eyebrow article-eyebrow">{note.data.type} · {note.data.maturity}</div>
-      <h1>{note.data.title}</h1>
-      {note.data.description && <p class="article-subtitle">{note.data.description}</p>}
-      <ReadingMeta date={note.data.created} minutes={minutes} maturity={note.data.maturity} type={note.data.type} />
-      <TagPills tags={note.data.tags} />
+  <div class="article-shell single reading-shell">
+    <div class="reading-spine" aria-hidden="true">
+      <span class="reading-spine-band"></span>
+      <span class="reading-spine-text">{noLabel} · SOYS PRIME LIBRARY · 笔记</span>
+    </div>
+    <article class="article-main reading-sheet">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href={withBase('/knowledge/')}>知识库大厅</a><span>/</span><a href={withBase('/notes/')}>笔记大书柜</a><span>/</span><span>{note.data.title}</span></nav>
+      <header class="reading-titlepage">
+        <div class="titlepage-plate">
+          <span class="titlepage-kicker">SOYS PRIME LIBRARY · 扉页</span>
+          <span class="titlepage-no">{noLabel}</span>
+        </div>
+        <div class="eyebrow article-eyebrow">{note.data.type} · {note.data.maturity}</div>
+        <h1>{note.data.title}</h1>
+        {note.data.description && <p class="article-subtitle">{note.data.description}</p>}
+        <ReadingMeta date={note.data.created} minutes={minutes} maturity={note.data.maturity} type={note.data.type} />
+        <TagPills tags={note.data.tags} />
+      </header>
       {headings.length > 0 && (
         <div class="mobile-toc always"><details open><summary>本文目录</summary><TableOfContents headings={headings} bare /></details></div>
       )}

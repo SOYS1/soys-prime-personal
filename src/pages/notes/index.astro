@@ -2,37 +2,55 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-import { getPublishedNotes } from '../../lib/content';
+import Bookshelf from '../../components/Bookshelf.astro';
+import ReferenceDesk from '../../components/ReferenceDesk.astro';
+import { getPublishedNotes, groupByMonth } from '../../lib/content';
 import { withBase } from '../../lib/paths';
 
 const notes = await getPublishedNotes();
+const grouped = groupByMonth(notes);
+
+let offset = 0;
+const shelves: any[] = notes.length === 0
+  ? [{
+      kind: 'empty' as const,
+      id: 'notes-empty',
+      title: '笔记大书柜',
+      eyebrow: 'NOTES',
+      countLabel: '0 册',
+      note: '这只书柜还空着。等第一篇公开笔记写进来，书脊会自己长出来。',
+    }]
+  : grouped.map((group) => {
+      const shelf = {
+        kind: 'books' as const,
+        id: `notes-${group.label}`,
+        title: '笔记大书柜',
+        eyebrow: 'NOTES',
+        countLabel: `${notes.length} 册`,
+        books: group.entries,
+        numberStart: offset,
+      };
+      offset += group.entries.length;
+      return shelf;
+    });
 ---
-<BaseLayout title="笔记" description="全部笔记">
+<BaseLayout title="笔记大书柜" description="全部笔记">
   <SiteHeader slot="header" pathname={Astro.url.pathname} compact />
-  <div class="library-page">
-    <div class="page-heading">
+  <div class="lib-page lib-section">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <a href={withBase('/knowledge/')}>知识库大厅</a><span>/</span><span>笔记大书柜</span>
+    </nav>
+
+    <header class="lib-section-head">
       <div>
-        <div class="eyebrow">NOTES</div>
-        <h1 class="page-title">笔记</h1>
-        <p class="lede">原子化、可复用的想法。值得长期引用的内容会从文章或日记里提炼到这里。</p>
+        <div class="eyebrow">BOOKCASE 02 / NOTES</div>
+        <h1 class="lib-section-title">笔记大书柜</h1>
       </div>
-      <div class="page-stat"><strong>{notes.length}</strong><span>条笔记</span></div>
-    </div>
-    {notes.length === 0 ? (
-      <section class="empty-state visible">
-        <h2>这里还没有公开笔记</h2>
-        <p>先去文章库阅读完整实践；遇到可独立复用的想法，再把它提炼成笔记。</p>
-        <a class="button primary" href={withBase('/posts/')}>去文章库</a>
-      </section>
-    ) : (
-      <>
-        <h2 class="sr-only">全部笔记</h2>
-        <div class="card-grid">
-          {notes.map((note) => <ArticleCard entry={note as any} href={note.href} />)}
-        </div>
-      </>
-    )}
+      <p class="lib-section-lede">原子化、可复用的想法。值得长期引用的内容会从文章或日记里提炼到这里；每一篇公开笔记都会在这里变成一册真书。</p>
+    </header>
+
+    <Bookshelf shelves={shelves} label="笔记大书柜" variant="section" />
   </div>
+  <ReferenceDesk />
   <SiteFooter slot="footer" />
 </BaseLayout>

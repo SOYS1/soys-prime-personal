@@ -1,0 +1,211 @@
+---
+import { getAllEntries, getTagStats, totalMinutes, formatDate } from '../lib/content';
+import { withBase } from '../lib/paths';
+
+const entries = await getAllEntries();
+const tags = getTagStats(entries);
+const minutes = totalMinutes(entries);
+const latest = entries.slice(0, 3);
+const updated = entries[0] ? formatDate(entries[0].created) : '暂无';
+const pad2 = (value: number) => String(value).padStart(2, '0');
+const baseCount = `馆藏 ${entries.length} 册 · 共 ${tags.length} 个主题`;
+---
+<div class="refdesk" data-refdesk>
+  <div class="refdesk-scrim" data-refdesk-close aria-hidden="true"></div>
+
+  <section
+    class="refdesk-panel"
+    id="refdesk-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="refdesk-title"
+    data-refdesk-panel
+    inert
+  >
+    <div class="refdesk-head">
+      <div>
+        <div class="refdesk-kicker">REFERENCE DESK / 馆藏检索</div>
+        <h2 id="refdesk-title">检索台</h2>
+      </div>
+      <button class="refdesk-close" type="button" data-refdesk-close aria-label="收起检索台">✕</button>
+    </div>
+
+    <div class="refdesk-search">
+      <label class="sr-only" for="refdesk-query">检索馆藏</label>
+      <input
+        id="refdesk-query"
+        class="refdesk-input"
+        type="search"
+        placeholder="输入关键词，找书名、摘要或标签…"
+        autocomplete="off"
+        data-refdesk-input
+      />
+      <p class="refdesk-count" data-refdesk-count data-base={baseCount} aria-live="polite">{baseCount}</p>
+    </div>
+
+    <div class="refdesk-results" data-refdesk-results hidden>
+      {entries.map((entry) => (
+        <a
+          class="refdesk-result"
+          href={entry.href}
+          data-refdesk-result
+          data-search={`${entry.title} ${entry.description} ${entry.tags.join(' ')} ${entry.type}`.toLowerCase()}
+        >
+          <span class="rr-kind">{entry.kind === 'post' ? '文章' : '笔记'}</span>
+          <span class="rr-title">{entry.title}</span>
+          <span class="rr-meta">{formatDate(entry.created)} · {entry.minutes} 分钟</span>
+        </a>
+      ))}
+    </div>
+    <p class="refdesk-empty" data-refdesk-empty hidden>没有找到匹配的馆藏，换个关键词再试。</p>
+
+    <div class="refdesk-grid">
+      <section class="refdesk-block" aria-labelledby="refdesk-tags-title">
+        <h3 id="refdesk-tags-title">标签快捷入口</h3>
+        <div class="refdesk-tags">
+          {tags.slice(0, 8).map((tag) => (
+            <a href={tag.href}><span>#{tag.tag}</span><em>{pad2(tag.count)} 册</em></a>
+          ))}
+          <a class="refdesk-tags-all" href={withBase('/tags/')}><span>全部主题索引</span><em aria-hidden="true">→</em></a>
+        </div>
+      </section>
+      <section class="refdesk-block" aria-labelledby="refdesk-stats-title">
+        <h3 id="refdesk-stats-title">藏书统计</h3>
+        <dl class="refdesk-stats">
+          <div><dt>馆藏</dt><dd>{entries.length}<span>册</span></dd></div>
+          <div><dt>主题</dt><dd>{tags.length}<span>种</span></dd></div>
+          <div><dt>阅读</dt><dd>{minutes}<span>分钟</span></dd></div>
+          <div><dt>更新</dt><dd class="refdesk-stats-date">{updated}</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="refdesk-block refdesk-latest" data-refdesk-latest aria-labelledby="refdesk-latest-title">
+      <h3 id="refdesk-latest-title">最近更新</h3>
+      {latest.length > 0 ? (
+        <ol>
+          {latest.map((entry) => (
+            <li>
+              <a href={entry.href}>
+                <span class="refdesk-date">{formatDate(entry.created)}</span>
+                <span class="refdesk-latest-title">{entry.title}</span>
+                <span class="refdesk-kind">{entry.kind === 'post' ? '文章' : '笔记'}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="refdesk-empty">还没有已发布内容。</p>
+      )}
+    </section>
+
+    <div class="refdesk-foot">
+      <a class="refdesk-full" href={withBase('/search/')}>进入完整搜索页 <span aria-hidden="true">→</span></a>
+      <span class="refdesk-hint">Esc 或点击遮罩收起</span>
+    </div>
+  </section>
+
+  <button
+    class="refdesk-handle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="refdesk-panel"
+    data-refdesk-toggle
+  >
+    <span class="refdesk-handle-mark" aria-hidden="true">◆</span>
+    <span class="refdesk-handle-label">检索台</span>
+    <span class="refdesk-handle-chevron" aria-hidden="true">▴</span>
+  </button>
+</div>
+
+<script>
+  const desk = document.querySelector<HTMLElement>('[data-refdesk]');
+
+  if (desk) {
+    const handle = desk.querySelector<HTMLButtonElement>('[data-refdesk-toggle]');
+    const panel = desk.querySelector<HTMLElement>('[data-refdesk-panel]');
+    const input = desk.querySelector<HTMLInputElement>('[data-refdesk-input]');
+    const results = desk.querySelector<HTMLElement>('[data-refdesk-results]');
+    const latest = desk.querySelector<HTMLElement>('[data-refdesk-latest]');
+    const countEl = desk.querySelector<HTMLElement>('[data-refdesk-count]');
+    const emptyEl = desk.querySelector<HTMLElement>('[data-refdesk-empty]');
+
+    const isOpen = () => desk.classList.contains('is-open');
+
+    const render = (query: string) => {
+      const q = query.trim().toLowerCase();
+      const rows = Array.from(desk.querySelectorAll<HTMLElement>('[data-refdesk-result]'));
+      let matches = 0;
+      rows.forEach((row) => {
+        const hit = !q || (row.dataset.search || '').includes(q);
+        row.hidden = !hit;
+        if (hit) matches += 1;
+      });
+      if (latest) latest.hidden = q.length > 0;
+      if (results) results.hidden = q.length === 0;
+      if (emptyEl) emptyEl.hidden = q.length === 0 || matches > 0;
+      if (countEl) {
+        if (!q) countEl.textContent = countEl.dataset.base || '';
+        else countEl.textContent = matches > 0 ? `找到 ${matches} 条馆藏` : '没有匹配的馆藏';
+      }
+    };
+
+    const openDesk = () => {
+      if (isOpen()) return;
+      desk.classList.add('is-open');
+      panel?.removeAttribute('inert');
+      handle?.setAttribute('aria-expanded', 'true');
+      if (input) input.value = '';
+      render('');
+      window.requestAnimationFrame(() => input?.focus({ preventScroll: true }));
+    };
+
+    const closeDesk = (restoreFocus = true) => {
+      if (!isOpen()) return;
+      desk.classList.remove('is-open');
+      panel?.setAttribute('inert', '');
+      handle?.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) handle?.focus({ preventScroll: true });
+    };
+
+    handle?.addEventListener('click', () => {
+      if (isOpen()) closeDesk(true);
+      else openDesk();
+    });
+
+    desk.querySelectorAll('[data-refdesk-close]').forEach((el) => {
+      el.addEventListener('click', () => closeDesk(true));
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-refdesk-open]').forEach((trigger) => {
+      trigger.addEventListener('click', () => openDesk());
+    });
+
+    input?.addEventListener('input', () => render(input.value));
+
+    document.addEventListener('keydown', (event) => {
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDesk(true);
+        return;
+      }
+      if (event.key === 'Tab' && panel) {
+        const focusables = Array.from(panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        )).filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (event.shiftKey && (active === first || !panel.contains(active))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+</script>

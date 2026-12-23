@@ -1,0 +1,60 @@
+---
+interface Props {
+  no: number;
+  index: number;
+  total: number;
+  title: string;
+  href: string;
+  type: string;
+  category?: string;
+  tone?: 'bone' | 'silver' | 'navy';
+  height?: 1 | 2 | 3;
+  width?: 1 | 2 | 3 | 4;
+}
+
+const {
+  no,
+  index,
+  total,
+  title,
+  href,
+  type,
+  category = '',
+  tone = 'bone',
+  height = 2,
+  width = 3,
+} = Astro.props;
+
+const pad2 = (value: number) => String(value).padStart(2, '0');
+const pad3 = (value: number) => String(value).padStart(3, '0');
+const noLabel = `NO.${pad3(no)}`;
+const displayType = (type || 'entry').toUpperCase();
+
+// 细书脊容量有限：书脊上最多展示 14 个竖排字格，完整书名保留在详情与 aria-label 中。
+const titleChars = Array.from(title);
+const displayTitle = titleChars.length > 14 ? `${titleChars.slice(0, 13).join('').trimEnd()}…` : title;
+
+// 分类色带：同一主标签使用同一色带，颜色限制在低饱和的奥罗金骨白/深蓝色盘内。
+const categoryKey = (category || type || 'general').trim().toLowerCase();
+let hash = 0;
+for (const char of categoryKey) hash = (hash * 31 + (char.codePointAt(0) ?? 0)) >>> 0;
+const catClass = `cat-${hash % 4}`;
+---
+<li
+  class:list={['shelf-book', `tone-${tone}`, `tone-h${height}`, `tone-w${width}`]}
+  data-book
+  data-book-index={pad2(index)}
+  data-book-total={pad2(total)}
+  data-book-title={title}
+  data-book-no={noLabel}
+>
+  <a class="spine" href={href} data-spine aria-label={`${title}，${noLabel}，${type}，翻开阅读`}>
+    <span class="spine-goldline" aria-hidden="true"></span>
+    <span class:list={['spine-band', catClass]} aria-hidden="true"></span>
+    <span class="spine-title" aria-hidden="true">{displayTitle}</span>
+    <span class="spine-foot" aria-hidden="true">
+      <span class="spine-type">{displayType}</span>
+      <span class="spine-no">{noLabel}</span>
+    </span>
+  </a>
+</li>
