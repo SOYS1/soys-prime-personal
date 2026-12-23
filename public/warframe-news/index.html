@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/news.css">
 <script>try{var t=localStorage.getItem('soys-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){document.documentElement.dataset.theme='light';}</script>
 <link rel="stylesheet" href="/soys-prime-personal/warframe-news/player.css">
+<script>document.documentElement.classList.add('wf-bigtype');</script>
 <script>
   function wfFail() {
     if (!document.body) return;
@@ -48,7 +49,7 @@
     <a class="brand" href="/soys-prime-personal/" aria-label="soys 首页">
       <span class="brand-mark" aria-hidden="true">s</span>
       <span class="brand-name">soys<span class="dot">.</span></span>
-      <span class="brand-sub">prime personal</span>
+      <span class="brand-sub">prime</span>
     </a>
     <nav class="main-nav channel-nav-top" aria-label="频道导航">
       <a class="channel-link" href="/soys-prime-personal/">门户</a>
@@ -63,12 +64,11 @@
   </div>
   <nav class="header-row header-row-sub" aria-label="情报站分区">
     <div class="header-sub-inner" id="header-sub-scroll">
-      <a class="nav-link" href="#briefing">刊头简报</a>
-      <a class="nav-link" href="#toolbar">筛选工具条</a>
-      <a class="nav-link" href="#front">头版头条</a>
-      <a class="nav-link" href="#sections">分类版面</a>
-      <a class="nav-link" href="#list">动态列表</a>
-      <a class="nav-link" href="#guides">编辑小攻略</a>
+      <a class="nav-link" href="#masthead">刊头</a>
+      <a class="nav-link" href="#toolbar">筛选</a>
+      <a class="nav-link" href="#left-page">左页 · 头条与有奖励</a>
+      <a class="nav-link" href="#gutter">中缝 · 小攻略</a>
+      <a class="nav-link" href="#right-page">右页 · 无奖励</a>
     </div>
     <span class="header-sub-fade" aria-hidden="true"></span>
   </nav>
@@ -84,10 +84,9 @@
         <a class="drawer-link" href="/soys-prime-personal/">门户</a>
         <a class="drawer-link" href="/soys-prime-personal/knowledge/">知识库</a>
         <a class="drawer-link" href="/soys-prime-personal/warframe-news/" data-current="self">Warframe<span class="drawer-check" aria-hidden="true">✓</span></a>
-        <a class="drawer-link drawer-link-sub" href="#front">头版头条</a>
-        <a class="drawer-link drawer-link-sub" href="#sections">分类版面</a>
-        <a class="drawer-link drawer-link-sub" href="#list">动态列表</a>
-        <a class="drawer-link drawer-link-sub" href="#guides">编辑小攻略</a>
+        <a class="drawer-link drawer-link-sub" href="#left-page">左页 · 头条与有奖励</a>
+        <a class="drawer-link drawer-link-sub" href="#gutter">中缝 · 小攻略</a>
+        <a class="drawer-link drawer-link-sub" href="#right-page">右页 · 无奖励</a>
       </nav>
       <div class="drawer-group">
         <h2>查找</h2>
@@ -109,48 +108,58 @@
 </header>
 <script src="/soys-prime-personal/header.js"></script>
 
-  <div class="paper">
-  <header class="gazette-masthead" id="briefing">
-    <div class="mast-top">
-      <span>SOYS Prime Personal · Warframe 频道</span>
-      <span id="dateline"></span>
-      <script>document.getElementById('dateline').textContent = new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });</script>
+<div class="paper">
+  <!-- 1. 报纸刊头：两行刊头 + 金饰线 + 日期期号 -->
+  <header class="gazette-masthead" id="masthead">
+    <div class="mast-top-line">
+      <span>SOYS PRIME PERSONAL · WARFRAME CHANNEL</span>
       <span>持续整理 · soys prime 译</span>
     </div>
-    <h1>Warframe 情报站</h1>
-    <p class="mast-sub">THE WARFRAME GAZETTE · 黄泉上的夕阳 专属情报报纸 · 纯 Warframe，无杂讯</p>
-    <div class="rule-double"></div>
-    <section class="briefing" aria-label="本期简报">
-      <div><b>— 条</b><span>本期动态 · 未读 — 条</span></div>
-      <div><b>—</b><span>最近截止</span></div>
-      <div><b>—</b><span>最值得拍</span></div>
-      <div><b>—</b><span>即将截止</span></div>
-    </section>
+    <div class="mast-row mast-row-primary">
+      <span class="mast-edition" id="issueNo">第 — 期</span>
+      <h1>Warframe 情报站</h1>
+      <span class="mast-date" id="dateline">—</span>
+    </div>
+    <div class="mast-row mast-row-secondary">
+      <span class="mast-motto">THE WARFRAME GAZETTE · 黄泉上的夕阳 专属情报报纸</span>
+      <span class="mast-subtitle">纯 Warframe · 无杂讯 · 有奖励与没奖励分栏刊载</span>
+    </div>
+    <div class="mast-gold-rule" aria-hidden="true"><span>◆</span></div>
+    <div class="briefing" id="briefing" aria-label="本期简报"></div>
   </header>
 
+  <!-- 2. 筛选工具条：小类只做顶部标签筛选 -->
   <section class="toolbar" id="toolbar" aria-label="筛选工具条">
-    <label class="sr-only" for="search">搜索动态、奖励、兑换码</label>
-    <input id="search" type="search" placeholder="搜索动态、奖励、兑换码…" aria-label="搜索动态、奖励、兑换码">
+    <div class="toolbar-top">
+      <label class="sr-only" for="search">搜索动态、奖励、兑换码</label>
+      <input id="search" type="search" placeholder="搜索动态、奖励、兑换码…" aria-label="搜索动态、奖励、兑换码">
+      <label><input type="checkbox" id="onlyUnread"> 只看未读</label>
+      <label><input type="checkbox" id="onlyFav"> 只看收藏</label>
+      <label><input type="checkbox" id="hideDone"> 隐藏已做视频</label>
+      <label class="sr-only" for="sort">排序方式</label>
+      <select id="sort" aria-label="排序方式">
+        <option value="new">最新优先</option>
+        <option value="score">视频价值优先</option>
+        <option value="deadline">截止优先</option>
+      </select>
+      <button id="copyBrief" class="stamp-btn" type="button">复制简报给 Orca</button>
+      <button id="clearFilters" class="stamp-btn clear-btn" type="button">清除筛选</button>
+      <span class="toolbar-count" id="resultCount" aria-live="polite">当前 0 条</span>
+    </div>
     <div id="cats" class="cats" role="group" aria-label="按分类筛选"></div>
-    <label><input type="checkbox" id="onlyUnread"> 只看未读</label>
-    <label><input type="checkbox" id="onlyFav"> 只看收藏</label>
-    <label><input type="checkbox" id="hideDone"> 隐藏已做视频</label>
-    <label class="sr-only" for="sort">排序方式</label>
-    <select id="sort" aria-label="排序方式">
-      <option value="new">最新优先</option>
-      <option value="score">视频价值优先</option>
-      <option value="deadline">截止优先</option>
-    </select>
-    <button id="copyBrief" class="stamp-btn" type="button">复制简报给 Orca</button>
-    <button id="clearFilters" class="stamp-btn clear-btn" type="button">清除筛选</button>
-    <span class="toolbar-count" id="resultCount" aria-live="polite">当前 0 条</span>
   </section>
 
   <noscript><div class="empty">Warframe 情报站需要启用 JavaScript 才能加载动态内容。</div></noscript>
-  <main id="front" aria-label="头版头条"></main>
-  <section id="sections" aria-label="分类版面"></section>
-  <section id="list" aria-label="动态列表"></section>
-  <section id="guides" aria-label="编辑小攻略"></section>
+
+  <!-- 16:9 对开报纸：左页（头条 + 有奖励） | 中缝（小攻略） | 右页（无奖励按类型分块） -->
+  <div class="spread" id="spread">
+    <div class="page page-left" id="left-page">
+      <main id="front" aria-label="头版头条"></main>
+      <section id="left-rewards" class="left-rewards" aria-label="有奖励"></section>
+    </div>
+    <aside class="gutter" id="gutter" aria-label="中缝小攻略与冷门玩法"></aside>
+    <section class="page page-right" id="right-page" aria-label="无奖励"></section>
+  </div>
 
   <footer>
     <p>术语译名参考 <a href="https://wf.wiki/" target="_blank" rel="noopener">wf.wiki</a> · 点击标题或图片打开原文 · 收藏/已读/评分保存在本机浏览器</p>
