@@ -2,8 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://soys1.github.io',
-  base: '/soys-prime-personal',
+  site: 'https://personal.soys10.ccwu.cc',
   trailingSlash: 'always',
   markdown: {
     shikiConfig: {
@@ -13,7 +12,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      customPages: ['https://soys1.github.io/soys-prime-personal/warframe-news/'],
+      customPages: ['https://personal.soys10.ccwu.cc/warframe-news/'],
     }),
   ],
 });
