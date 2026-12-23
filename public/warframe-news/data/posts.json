@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-22T07:46:17.907126Z",
+  "updatedAt": "2026-12-23T00:16:56.490187Z",
   "posts": [
+    {
+      "id": 39,
+      "titleZh": "Prime 重生新年活动 2027：八套 Prime 战甲单轮次全程可用",
+      "titleEn": "Prime Resurgence New Year's Event 2027",
+      "category": "活动奖励",
+      "depth": "summary",
+      "score": 3,
+      "publishedAt": "2026-12-22T06:01:00.000Z",
+      "deadlineAt": "2027-02-04T19:00:00.000Z",
+      "sourceName": "Warframe 官网",
+      "sourceUrl": "https://www.warframe.com/en/news/prime-resurgence-new-years-event-2027",
+      "imageUrl": "https://www-static.warframe.com/uploads/thumbnails/85717f63f6951dcc7dd6902888b20d68_1600x900.png",
+      "imageCaption": "",
+      "angle": "",
+      "summaryZh": "2027 年 1 月 8 日 03:00 至 2 月 5 日 03:00（北京时间），Prime 重生新年活动单轮次开放：Limbo、Trinity、Atlas、Vauban、Gauss、Grendel、Chroma、Zephyr 八套 Prime 战甲及配套 Prime 武器与饰品全程可用，不用等轮换。",
+      "bodyZh": "活动时间：北京时间 2027 年 1 月 8 日 03:00 至 2 月 5 日 03:00。\n\n今年是单轮次，八套 Prime 战甲及配套 Prime 武器、饰品在整个活动期间全部可用：\n- Limbo Prime 与 Trinity Prime\n- Atlas Prime 与 Vauban Prime\n- Gauss Prime 与 Grendel Prime\n- Chroma Prime 与 Zephyr Prime\n\n想补哪套提前攒阿耶精华，开活动直接换。"
+    },
     {
       "id": 26,
       "titleZh": "官方社区直播 2027 年 1 月回归，具体日期未公布",
