@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-23T00:16:56.490187Z",
+  "updatedAt": "2026-12-24T00:14:05.018127Z",
   "posts": [
+    {
+      "id": 40,
+      "titleZh": "Tau Sensate 体系：Bind/Rend 成主流，Marrow 冷门",
+      "titleEn": "Bind, Marrow and Rend: Tau Sensate status meta",
+      "category": "玩家玩法",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Innovative Production（社区实测）/ 官方 Dev Workshop",
+      "sourceUrl": "https://innovative-production.jp/en/news/warframe-update-45-tau-61k-ccu-bind-marrow-rend-hotfix-45-0-5-kullervo-switch-2-40hz",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "新异常体系二选一：Bind 拉怪省聚怪位、Rend 刷球省充能，Marrow 为什么没人用——一期讲清三种组合与配装取舍。",
+      "summaryZh": "【正常机制】Tau 与物理伤害组合出三种新异常：Bind（Tau+Impact）满层死亡拉怪约15m、Rend（Tau+Slash）每层约20%生命球/5%能量球，均成主流；Marrow（Tau+Puncture）最高约80%伤害转移仍冷门。The Fornax Ante 加成只在 Fornax 生效。",
+      "bodyZh": "【正常机制】依据：官方 Dev Workshop《Tau Damage Expansion》公布的组合规则与数值，社区两周钢铁之路实测后形成的主流判断。数值以游戏内显示为准。\n\n· 组合方式：武器同时装 Sensate 系列 Tau Mod 与对应物理 Mod（只靠武器基础物理伤害不算），生成新组合异常。\n· Bind（Tau + Impact）：带异常的敌人死亡时把周围敌人拉向尸体，基础 5m、每层 +1m，满 10 层约 15m。主流用法是把聚怪交给武器/同伴，省出 Helminth 聚怪技能位。\n· Rend（Tau + Slash）：敌人死亡时每层约 20% 概率掉生命球、5% 概率掉能量球，最高 10 层。配 Equilibrium 可缓解能量荒，减少对 Arcane Energize / Nourish 的依赖。\n· Marrow（Tau + Puncture）：把你受到的伤害按比例转移到带异常的敌人身上，基础 15%、每层 +5%，最高 8 层、总转移上限约 80%。冷门原因：钢铁之路爆发伤害下剩下 20% 仍可能秒人，生存主流仍靠护盾门控/无敌/隐身，且需先叠层。\n· 注意：The Fornax Ante 的加成只在 Fornax 内生效，不带到 Perita 和起源星系；测配装强度时别只在 Fornax 里测。\n· 视频表述风险低：机制为官方公布的正常机制；主流/冷门是社区实测结论，讲的时候注明即可。"
+    },
     {
       "id": 39,
       "titleZh": "Prime 重生新年活动 2027：八套 Prime 战甲单轮次全程可用",
@@ -37,7 +54,7 @@
     },
     {
       "id": 25,
-      "titleZh": "Tau Twitch Drops 第二波 12 月 23 日开启：挂满 3 小时拿两张社区展示图与卡包",
+      "titleZh": "【进行中】Tau Twitch Drops 第二波：挂满 3 小时拿两张社区展示图与卡包",
       "titleEn": "Tau Directory-Wide Twitch Drops Campaign pt. 2 [STARTS DECEMBER 23]",
       "category": "直播掉落",
       "depth": "full",
@@ -48,9 +65,9 @@
       "sourceUrl": "https://forums.warframe.com/topic/1539620-tau-directory-wide-twitch-drops-campaign-pt-2-starts-december-23/?utm_medium=in-game&utm_source=in-game&utm_campaign=2026-12-TauDrops-23",
       "imageUrl": "https://www-static.warframe.com/uploads/thumbnails/faaff42d635e7c29acbf6081be283dfe_1600x900.jpg",
       "imageCaption": "Tau 活动官方宣传图（官方，替代被源站拦截的原帖图）",
-      "angle": "提醒观众提前绑好 Twitch 账号，12 月 24 日凌晨开挂 3 小时一次拿满，展示图以后要花白金买、现在免费。",
-      "summaryZh": "12 月 23 日美东中午（北京时间 12 月 24 日凌晨 1 点）至 1 月 6 日美东中午（北京时间 1 月 7 日凌晨 1 点），看任意开启 Drops 的 Warframe 目录直播累计 1/2/3 小时，依次拿熔城溺水党社区展示图、Brysko和莱卡社区展示图、熔城联盟波陶牌卡包。",
-      "bodyZh": "假期休息期间，Tau 主题 Twitch Drops 第二波来了。这次的展示图由社区画师 Eleanor Grootch 与 ZliDe 创作，主角都是 Brysko。\n\n活动时间：12 月 23 日美东时间中午 12 点至 1 月 6 日美东时间中午 12 点（北京时间 12 月 24 日凌晨 1 点至 1 月 7 日凌晨 1 点）。在 Warframe 目录下观看任意开启 Drops 的直播即可，不限频道，累计观看时长领取：\n· 累计 1 小时：熔城溺水党社区展示图\n· 累计 2 小时：Brysko和莱卡社区展示图\n· 累计 3 小时：熔城联盟波陶牌卡包\n\n领取前先在 warframe.com/user 把 Warframe 账号与 Twitch 账号绑定，绑定成功会显示你的 Twitch 用户名；若报错或没显示，解绑后重新绑定。多个 Warframe 账号绑同一个 Twitch 账号可能导致掉落发放出问题，建议全部解绑后只绑要用的那个。\n\n活动结束后，这两张展示图之后会在新一年某个时间上架游戏内 Market，用白金购买，具体时间未公布。\n\n主播侧：把直播分类设为 Warframe 目录，并在 Twitch 主播后台开启 Drops 即可参与。"
+      "angle": "提醒观众绑好 Twitch 账号，现在开挂 3 小时一次拿满，展示图以后要花白金买、现在免费。",
+      "summaryZh": "【进行中】北京时间 12 月 24 日凌晨 1 点已开启，北京时间 2027-01-07 01:00 前截止：看任意开启 Drops 的 Warframe 目录直播累计 1/2/3 小时，依次拿熔城溺水党社区展示图、Brysko和莱卡社区展示图、熔城联盟波陶牌卡包。",
+      "bodyZh": "【进行中】Tau Twitch Drops 第二波已于北京时间 12 月 24 日凌晨 1 点开启，北京时间 2027-01-07 01:00 前截止。\n\n假期休息期间，Tau 主题 Twitch Drops 第二波来了。这次的展示图由社区画师 Eleanor Grootch 与 ZliDe 创作，主角都是 Brysko。\n\n活动时间：12 月 23 日美东时间中午 12 点至 1 月 6 日美东时间中午 12 点（北京时间 12 月 24 日凌晨 1 点至 1 月 7 日凌晨 1 点）。在 Warframe 目录下观看任意开启 Drops 的直播即可，不限频道，累计观看时长领取：\n· 累计 1 小时：熔城溺水党社区展示图\n· 累计 2 小时：Brysko和莱卡社区展示图\n· 累计 3 小时：熔城联盟波陶牌卡包\n\n领取前先在 warframe.com/user 把 Warframe 账号与 Twitch 账号绑定，绑定成功会显示你的 Twitch 用户名；若报错或没显示，解绑后重新绑定。多个 Warframe 账号绑同一个 Twitch 账号可能导致掉落发放出问题，建议全部解绑后只绑要用的那个。\n\n活动结束后，这两张展示图之后会在新一年某个时间上架游戏内 Market，用白金购买，具体时间未公布。\n\n主播侧：把直播分类设为 Warframe 目录，并在 Twitch 主播后台开启 Drops 即可参与。"
     },
     {
       "id": 38,
@@ -564,7 +581,7 @@
     },
     {
       "id": 8,
-      "titleZh": "Tau Twitch 聊天徽章活动：挂直播拿徽章与随机模组",
+      "titleZh": "【已截止】Tau Twitch 聊天徽章活动（12 月 24 日 01:00 截止）",
       "titleEn": "Earn Tau Twitch Chat Badges",
       "category": "直播掉落",
       "depth": "summary",
@@ -575,9 +592,9 @@
       "sourceUrl": "https://forums.warframe.com/topic/1534436-tau-twitch-chat-badge-campaign-live-now/",
       "imageUrl": null,
       "imageCaption": "",
-      "angle": "白嫖提醒向：45 分钟白嫖新模组对刚进 Tau 的玩家很香，适合做「别错过」短提醒。",
-      "summaryZh": "至北京时间 12 月 24 日 01:00：看任意 Warframe 直播 30 分钟拿 Xenoflora 徽章，给 Warframe 分区主播订阅/赠订拿 Brysko 徽章；另有观看时长奖励（20 分钟 Rare Specimen、45 分钟随机 Caustic+Weak Point 模组、60 分钟随机 Tau 资源与 Chips）。",
-      "bodyZh": "· 活动窗口：2026 年 12 月 9 日至 12 月 23 日 12:00 ET，北京时间 12 月 24 日 01:00 截止。\n· Xenoflora 徽章：观看任意 Warframe 直播 30 分钟。\n· Brysko 徽章：给 Warframe 分区任意主播订阅或赠送订阅。\n· 观看时长奖励：20 分钟得 Rare Specimen；45 分钟得随机 Caustic 模组 + Weak Point 模组；60 分钟得随机 Tau 资源与 Chips。\n· 领取：先绑定 Warframe 与 Twitch 账号，达标后在 Twitch 掉落库存领取，游戏内奖励发到邮箱。"
+      "angle": "活动已结束，仅作记录。",
+      "summaryZh": "【已截止】Tau Twitch 聊天徽章活动已于北京时间 12 月 24 日 01:00 截止：原奖励为看直播 30 分钟拿 Xenoflora 徽章、订阅/赠订拿 Brysko 徽章，及观看时长奖励。",
+      "bodyZh": "【已截止】活动已于北京时间 2026 年 12 月 24 日 01:00 截止。\n\n· 活动窗口：2026 年 12 月 9 日至 12 月 23 日 12:00 ET，北京时间 12 月 24 日 01:00 截止。\n· Xenoflora 徽章：观看任意 Warframe 直播 30 分钟。\n· Brysko 徽章：给 Warframe 分区任意主播订阅或赠送订阅。\n· 观看时长奖励：20 分钟得 Rare Specimen；45 分钟得随机 Caustic 模组 + Weak Point 模组；60 分钟得随机 Tau 资源与 Chips。\n· 领取：先绑定 Warframe 与 Twitch 账号，达标后在 Twitch 掉落库存领取，游戏内奖励发到邮箱。"
     },
     {
       "id": 10,
