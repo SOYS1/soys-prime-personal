@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T00:14:05.018127Z",
+  "updatedAt": "2026-12-24T19:48:51.000Z",
   "posts": [
     {
       "id": 40,
@@ -680,6 +680,23 @@
       "angle": "资讯向：TennoCon 历年大揭晓回顾+2027 可能公布什么的预测，适合长视频。",
       "summaryZh": "第十二届 TennoCon 回到加拿大伦敦（安大略），2027 年 7 月 16–17 日；门票 2 月 10 日美东 14:00 在 Eventbrite 开售，所有票种含 TennoConcert 与 2027 数字包。",
       "bodyZh": "记好日期，天诺！Warframe 最大的庆典将于 2027 年 7 月 16–17 日回到加拿大安大略省伦敦市。门票 2 月 10 日美东时间下午 2 点在 Eventbrite 开售。\n\n第十二届 TennoCon 带回粉丝最爱的 Warframe 现场音乐之夜：TennoConcert！每张门票——普通、VIP 或传奇——都包含这场现场音乐活动与 TennoCon 2027 数字包。\n\n此外还有 cosplay、TennoLive、座谈会、实机体验，以及让 TennoCon 成为终极 Warframe 庆典的全部重磅揭晓！\n\n未来几个月会有更多更新，先把日历标好，准备在 Eventbrite 抢票——卖完为止！"
+    },
+    {
+      "id": 41,
+      "titleZh": "假期总览：Gift of the Lotus 两波警报 + KULLERVO-PRIME 码 + TennoBaum",
+      "titleEn": "Warframe Over the Holidays",
+      "category": "活动奖励",
+      "depth": "full",
+      "score": 4,
+      "publishedAt": "2026-12-24T14:02:29.000Z",
+      "deadlineAt": "2026-12-26T16:00:00.000Z",
+      "sourceName": "Warframe 官网",
+      "sourceUrl": "https://www.warframe.com/en/news/warframe-over-the-holidays",
+      "imageUrl": "https://www-static.warframe.com/uploads/49d7df7e50f0ed69fc6393d820b1d26a.png",
+      "imageCaption": "Warframe Over the Holidays 官方配图",
+      "angle": "假期免费奖励一页清单：两波警报时间表 + 兑换码截止 + TennoBaum 发奖日，提醒观众第一波 12 月 27 日凌晨就结束、别错过 Umbra Forma。",
+      "summaryZh": "官方假期汇总：Gift of the Lotus 第一波至北京时间 12 月 27 日 00:00（Umbra Forma 成品 + Primary Arcane Adapter；Tau 侧 Fornax Alliance Ace Card + 20,000 Chips），第二波 12 月 27 日 00:00–2027 年 1 月 4 日 00:00；码 KULLERVO-PRIME 截止北京时间 2027 年 1 月 1 日 12:59；TennoBaum 里程碑已达成，送礼至 1 月 6 日、奖励当日邮箱发放。",
+      "bodyZh": "官方假期汇总帖，一页看全假期能拿的免费奖励（各活动站内已有单独条目的不再重复建帖，此条为总览）。\n\n【Gift of the Lotus 假期警报】\n· 第一波：北京时间 12 月 19 日 00:00 – 12 月 27 日 00:00。Origin 侧：Umbra Forma（成品）+ Primary Arcane Adapter；Tau 侧：Fornax Alliance Ace Card + 20,000 Chips。\n· 第二波：北京时间 12 月 27 日 00:00 – 2027 年 1 月 4 日 00:00。Origin 侧：Forma（成品）+ Orokin Reactor + Orokin Catalyst；Tau 侧：Vespidae Lashalus + 150 Distilled Lashali。\n\n【Kullervo Prime Access + 兑换码】\n· Kullervo Prime 可买礼包或游戏内免费刷蓝图。\n· 码 KULLERVO-PRIME：Brothers In Arms Prime Display + Kullervo's Hold Captura Scene，截止 2026 年 12 月 31 日 23:59 ET（北京时间 2027 年 1 月 1 日 12:59）。\n\n【TennoBaum】\n· 里程碑已达成；送礼持续到 1 月 6 日，奖励当日通过邮箱发放给全体社区。\n\n【Tau 星图探索】\n· 前置：完成 Rising Tide、Prologue to Tau，并给 Railjack 装上 Reliquary Drive。"
     }
   ]
 }
