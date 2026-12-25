@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:48:51.000Z",
+  "updatedAt": "2026-12-25T04:42:52.000Z",
   "posts": [
     {
       "id": 40,
@@ -697,6 +697,23 @@
       "angle": "假期免费奖励一页清单：两波警报时间表 + 兑换码截止 + TennoBaum 发奖日，提醒观众第一波 12 月 27 日凌晨就结束、别错过 Umbra Forma。",
       "summaryZh": "官方假期汇总：Gift of the Lotus 第一波至北京时间 12 月 27 日 00:00（Umbra Forma 成品 + Primary Arcane Adapter；Tau 侧 Fornax Alliance Ace Card + 20,000 Chips），第二波 12 月 27 日 00:00–2027 年 1 月 4 日 00:00；码 KULLERVO-PRIME 截止北京时间 2027 年 1 月 1 日 12:59；TennoBaum 里程碑已达成，送礼至 1 月 6 日、奖励当日邮箱发放。",
       "bodyZh": "官方假期汇总帖，一页看全假期能拿的免费奖励（各活动站内已有单独条目的不再重复建帖，此条为总览）。\n\n【Gift of the Lotus 假期警报】\n· 第一波：北京时间 12 月 19 日 00:00 – 12 月 27 日 00:00。Origin 侧：Umbra Forma（成品）+ Primary Arcane Adapter；Tau 侧：Fornax Alliance Ace Card + 20,000 Chips。\n· 第二波：北京时间 12 月 27 日 00:00 – 2027 年 1 月 4 日 00:00。Origin 侧：Forma（成品）+ Orokin Reactor + Orokin Catalyst；Tau 侧：Vespidae Lashalus + 150 Distilled Lashali。\n\n【Kullervo Prime Access + 兑换码】\n· Kullervo Prime 可买礼包或游戏内免费刷蓝图。\n· 码 KULLERVO-PRIME：Brothers In Arms Prime Display + Kullervo's Hold Captura Scene，截止 2026 年 12 月 31 日 23:59 ET（北京时间 2027 年 1 月 1 日 12:59）。\n\n【TennoBaum】\n· 里程碑已达成；送礼持续到 1 月 6 日，奖励当日通过邮箱发放给全体社区。\n\n【Tau 星图探索】\n· 前置：完成 Rising Tide、Prologue to Tau，并给 Railjack 装上 Reliquary Drive。"
+    },
+    {
+      "id": 42,
+      "titleZh": "Perita 两处隐藏门开关位置 + World Seeder Ephemera 隐藏门",
+      "titleEn": "Warframe Perita Locked Door: Find the 2 Hidden Switches",
+      "category": "细节",
+      "depth": "full",
+      "score": 4,
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Cix Gaming（玩家攻略，六人实录核对）",
+      "sourceUrl": "https://cixgaming.com/articles/warframe-tau-perita-locked-doors/",
+      "imageUrl": "https://cixgaming.com/wp-content/uploads/2026/12/warframe-perita-locked-door-olivine-wreck.webp",
+      "imageCaption": "Olivine 隐藏门：大型残骸侧面的金属门，门边面板已损坏（原文配图）",
+      "angle": "“门边的开关是假的”开场钩子：两处隐藏门开关位置 + 限时跑回实测，再带出 Rank 5 才能拿的隐藏 Ephemera，一期讲完 Perita 全部秘密门；第三扇门未实证可留作悬念、别说死。",
+      "summaryZh": "【正常机制】Perita 两处任务隐藏门的开关都离门很远：Olivine 在门下方小掩体里、Ooid 在大炮尽头橙布下，按下后限时跑回；World-Seeder Oasis 还有一扇藏 World Seeder Ephemera 的门，需裂刃部落 Rank 5。第三扇任务门未实证，Ooid 房内 Somachord 非必出。",
+      "bodyZh": "【正常机制】依据：原文对比 6 名玩家 12 月 10–23 日的实录核对两处任务门、5 名玩家核对 Ephemera 门；开关—限时开门—房内奖励均为游戏内既有设计，45.0.2 还专门提高了某个 Perita 场景控制台的可读性。视频表述风险低，但限时秒数是社区实测约数（非官方公布），讲的时候说“约”即可。\n\n【Olivine（Exterminate 歼灭）】\n· 门在长满苔藓的大型残骸侧面，门边面板是坏的，按了没用。\n· 真开关在门下方的小掩体/小残骸内墙，两扇窗之间，是亮着的黄色面板。\n· 按下后子弹跳跃跑回，实录约 5–6 秒到门口。该地形不是每局都刷，没看到残骸就换一局；同一地形也会出现在 Silica（Engineer Defense，约半数局）和 Convoy 任务里。\n\n【Ooid（Sandstorm Survival 沙暴生存）】\n· 固定地图，每局都有。门是地图边缘岩壁上的浅色双开门，旁边有坠毁的 Skaut 可作地标，先给门打标记。\n· 门边的天线指向开关方向：沿线穿过地图、越过大炮，开关在炮口指向处附近的岩石边，盖在橙色布下，周围有桶和箱子。\n· 等沙暴移开再按，按完走两个 Marrowtick 抓钩环飞回，落地滑铲进门；实录从按开关到进门约 10 秒。没赶上就回去再按一次，门会重新开。Basalt（Convoy）刷到同一大炮地图时天气晴朗，适合先练路线。\n· 省力法：队友一人在门口等、一人按开关，进去的人站在门口可顶住门；单人用指挥官虚空冲刺也被玩家称最省事。被关在里面可输入 /unstuck。\n\n【房内奖励】\n· 两间房都可能有 Rare Specimens（珍稀标本），Ooid 房还有几个箱子/储物柜。值得各去一次，不值得当农场刷；刷标本原文更推荐 Garnet（Boss 必给一个）或 Coral。\n· Ooid 房内地面可能刷 Somachord Tone《Sump》，但非必出，没刷到下局再看。\n\n【World Seeder Ephemera 隐藏门（World-Seeder Oasis）】\n· 前置：裂刃部落（Cleaving Glaive）Rank 5（Glaive-Friend），无额外声望消耗；别和同 Rank 花 75,000 声望买的 Verdant Ephemera 混淆。\n· 从 Chief Neressh 沿花丛向右到池塘，右下长岩下有个缺口，不碰水跳进去，里面是宽管道，尽头黄色面板就是开关；这个限时宽松得多，实录步行约半分钟门还开着。\n· 回到圆形平台（导航控制台所在）下方的洞穴，洞穴深处方形门框即隐藏门。门后是跳跃谜题：调高亮度、绕平台串走、带跑酷速度/瞄准滑翔，上到左上角高处亮口，房内工作台上拾取发光物，Ephemera 随 Chief Neressh 的邮件《For Our Demon》到邮箱。\n\n【未实证】据称任务里可能还有第三扇隐藏门，但目前只有一张截图、无人展示过开关位置，不要当已确认内容讲；遇到新门可先按天线指向/附近小建筑的规律找黄色面板。\n\n适用版本：Update 45: Tau，原文按 Hotfix 45.0.5（12 月 17 日）核对，12 月 24 日复核。"
     }
   ]
 }
