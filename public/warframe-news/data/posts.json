@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:42:52.000Z",
+  "updatedAt": "2026-12-26T00:10:50.000Z",
   "posts": [
     {
       "id": 40,
@@ -714,6 +714,40 @@
       "angle": "“门边的开关是假的”开场钩子：两处隐藏门开关位置 + 限时跑回实测，再带出 Rank 5 才能拿的隐藏 Ephemera，一期讲完 Perita 全部秘密门；第三扇门未实证可留作悬念、别说死。",
       "summaryZh": "【正常机制】Perita 两处任务隐藏门的开关都离门很远：Olivine 在门下方小掩体里、Ooid 在大炮尽头橙布下，按下后限时跑回；World-Seeder Oasis 还有一扇藏 World Seeder Ephemera 的门，需裂刃部落 Rank 5。第三扇任务门未实证，Ooid 房内 Somachord 非必出。",
       "bodyZh": "【正常机制】依据：原文对比 6 名玩家 12 月 10–23 日的实录核对两处任务门、5 名玩家核对 Ephemera 门；开关—限时开门—房内奖励均为游戏内既有设计，45.0.2 还专门提高了某个 Perita 场景控制台的可读性。视频表述风险低，但限时秒数是社区实测约数（非官方公布），讲的时候说“约”即可。\n\n【Olivine（Exterminate 歼灭）】\n· 门在长满苔藓的大型残骸侧面，门边面板是坏的，按了没用。\n· 真开关在门下方的小掩体/小残骸内墙，两扇窗之间，是亮着的黄色面板。\n· 按下后子弹跳跃跑回，实录约 5–6 秒到门口。该地形不是每局都刷，没看到残骸就换一局；同一地形也会出现在 Silica（Engineer Defense，约半数局）和 Convoy 任务里。\n\n【Ooid（Sandstorm Survival 沙暴生存）】\n· 固定地图，每局都有。门是地图边缘岩壁上的浅色双开门，旁边有坠毁的 Skaut 可作地标，先给门打标记。\n· 门边的天线指向开关方向：沿线穿过地图、越过大炮，开关在炮口指向处附近的岩石边，盖在橙色布下，周围有桶和箱子。\n· 等沙暴移开再按，按完走两个 Marrowtick 抓钩环飞回，落地滑铲进门；实录从按开关到进门约 10 秒。没赶上就回去再按一次，门会重新开。Basalt（Convoy）刷到同一大炮地图时天气晴朗，适合先练路线。\n· 省力法：队友一人在门口等、一人按开关，进去的人站在门口可顶住门；单人用指挥官虚空冲刺也被玩家称最省事。被关在里面可输入 /unstuck。\n\n【房内奖励】\n· 两间房都可能有 Rare Specimens（珍稀标本），Ooid 房还有几个箱子/储物柜。值得各去一次，不值得当农场刷；刷标本原文更推荐 Garnet（Boss 必给一个）或 Coral。\n· Ooid 房内地面可能刷 Somachord Tone《Sump》，但非必出，没刷到下局再看。\n\n【World Seeder Ephemera 隐藏门（World-Seeder Oasis）】\n· 前置：裂刃部落（Cleaving Glaive）Rank 5（Glaive-Friend），无额外声望消耗；别和同 Rank 花 75,000 声望买的 Verdant Ephemera 混淆。\n· 从 Chief Neressh 沿花丛向右到池塘，右下长岩下有个缺口，不碰水跳进去，里面是宽管道，尽头黄色面板就是开关；这个限时宽松得多，实录步行约半分钟门还开着。\n· 回到圆形平台（导航控制台所在）下方的洞穴，洞穴深处方形门框即隐藏门。门后是跳跃谜题：调高亮度、绕平台串走、带跑酷速度/瞄准滑翔，上到左上角高处亮口，房内工作台上拾取发光物，Ephemera 随 Chief Neressh 的邮件《For Our Demon》到邮箱。\n\n【未实证】据称任务里可能还有第三扇隐藏门，但目前只有一张截图、无人展示过开关位置，不要当已确认内容讲；遇到新门可先按天线指向/附近小建筑的规律找黄色面板。\n\n适用版本：Update 45: Tau，原文按 Hotfix 45.0.5（12 月 17 日）核对，12 月 24 日复核。"
+    },
+    {
+      "id": 43,
+      "titleZh": "Tau 组合状态在 Nukor 上不生效——不是 Bug，纯元素武器吃不到",
+      "titleEn": "",
+      "category": "细节",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-25T02:40:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Cheki Mem Instagram",
+      "sourceUrl": "https://www.instagram.com/reel/DhWuccitAt8/",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "冷门机制纠错：为什么你的 Tau 组合不生效，先看武器基础物理伤害",
+      "summaryZh": "【正常机制】Bind/Marrow/Rend 需要同时装 Tau Mod 与对应 IPS Mod，且武器本身要有对应基础物理伤害；Nukor 无基础 IPS，装 Sensate Shot + IPS Mod 也形成不了。选武器先看基础物理伤害，不要说官方 Bug 或等待修复。",
+      "bodyZh": "【正常机制】依据：官方 Dev Workshop《Tau Damage Expansion》明确 Bind/Marrow/Rend 需同时装 Tau Mod 与对应 IPS Mod；IPS Mod 按武器基础物理伤害加成，Nukor 无基础 IPS，加成为 0，形成不了组合。适用 Update 45 / Hotfix 45.0.5.1。视频表述风险：原视频标题称 bugged 不准确，不要说官方 Bug/等待修复，应说纯元素武器吃不到 Tau 组合。"
+    },
+    {
+      "id": 44,
+      "titleZh": "Equinox + Arcane Excision：Maim 切削触发持续回血",
+      "titleEn": "",
+      "category": "玩家玩法",
+      "depth": "summary",
+      "score": 3,
+      "publishedAt": "2026-12-24T16:33:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "TheeMiggy Instagram",
+      "sourceUrl": "https://www.instagram.com/reel/DhVocwqxS-K/",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "配装续航：Maim 流不用靠击杀球回血",
+      "summaryZh": "【正常机制】Equinox 日形态 Maim 的技能 Slash 伤害触发 Arcane Excision，满级 6 秒内每秒回复 12% 最大生命，给 Maim 流补不依赖击杀球的续航。玩家经验，非官方。",
+      "bodyZh": "【正常机制】依据：Arcane Excision 设计即技能 Slash 伤害回血，满级 +12% 生命回复/秒持续 6 秒。注意 Hotfix 45.0.3 已修复初期小数点错误（曾 200–1200%/秒），现行 2–12%/秒，不要引用修复前数值。适用 Update 45 / Hotfix 45.0.5.1。"
     }
   ]
 }
