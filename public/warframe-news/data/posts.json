@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T04:08:20.000Z",
+  "updatedAt": "2026-12-27T10:51:26.000Z",
   "posts": [
     {
       "id": 40,
@@ -782,6 +782,23 @@
       "angle": "盾门流续航新件：破盾后 3 秒内弱点击杀回 48% 护盾，两次接近拉满，不耗能量；讲清触发条件和代价，别吹成无限无敌",
       "summaryZh": "【正常机制】Tau 钢铁之路赋能 Secondary Targe（Hokra Brothers 掉落，装副武器）：满级护盾破裂后 3 秒内弱点击杀恢复 48% 最大护盾，窗口内两次约 96% 接近拉满，盾门/低护盾配装不耗能量回盾。代价是必须破盾后 3 秒内弱点击杀，没击杀不回，且占副武器赋能槽。玩家经验，非官方。",
       "bodyZh": "【正常机制】依据：与官方 Update 45 说明一致，45.0.1–45.0.5.1 未改动。适用 Update 45 / Hotfix 45.0.5.1。\n\n· Secondary Targe 为 Tau 钢铁之路赋能，Hokra Brothers 掉落，装在副武器上。\n· 满级效果：护盾破裂后 3 秒内弱点击杀，恢复 48% 最大护盾；窗口内两次约 96%，接近拉满。\n· 适合盾门/低护盾配装，不耗能量回盾。\n· 代价：必须破盾后 3 秒内完成弱点击杀，没击杀不回；占副武器赋能槽。\n· 注意表述：不是无限无敌/自动回盾，恢复不超过最大护盾。\n\n官方依据：https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    {
+      "id": 47,
+      "titleZh": "2026 周边商品冬季促销进行中，12 月 31 日截止",
+      "titleEn": "Live Now: Merch Winter Sale 2026",
+      "category": "社区",
+      "depth": "summary",
+      "score": 1,
+      "publishedAt": "2026-12-04T09:40:00.000Z",
+      "deadlineAt": "2026-12-31T23:59:00.000Z",
+      "sourceName": "游戏内新闻",
+      "sourceUrl": "https://store.warframe.com/collections/clearance?utm_medium=in-game&utm_source=in-game&utm_campaign=2026-Merch-WinterSale",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "纯记录向，顺带提醒想买官方周边的观众赶在年底前看一眼清仓区。",
+      "summaryZh": "官方周边商店冬季促销已开启，游戏内新闻标注截止时间为 2026 年 12 月 31 日 23:59 UTC（北京时间 2027 年 1 月 1 日 07:59）。",
+      "bodyZh": "官方周边商店的 2026 年冬季促销正在进行中。\n· 入口：官方周边商店清仓/促销专区（见原文链接）\n· 截止：2026 年 12 月 31 日 23:59 UTC（北京时间 2027 年 1 月 1 日 07:59）\n· 具体折扣与参与商品以官方商店页面实时显示为准，游戏内新闻未公布折扣幅度。"
     }
   ]
 }
