@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:06:17.000Z",
+  "updatedAt": "2026-12-27T04:08:20.000Z",
   "posts": [
     {
       "id": 40,
@@ -765,6 +765,23 @@
       "angle": "Prime Resurgence 备货：第二波白送的 150 Distilled Lashali 别乱花，正好换 10 Aya；再刷 Perita 补满周常 30 Aya，1 月 8 日开活动直接换 Prime",
       "summaryZh": "【正常机制】Catulast 每周三档普通 Aya：75 Distilled Lashali 换 5、150 换 10、225 换 15，全换 450 换 30。Gift of the Lotus 第二波 Tau 奖励的 150 正好覆盖 10 Aya 档，适合 Prime Resurgence（北京时间 2027-01-08 03:00 开启）前备货；普通 Aya 非 Regal Aya。玩家经验，非官方。",
       "bodyZh": "【正常机制】依据：三档周常为固定商店库存，多源一致；Ancient Thumper 早期掉落不对是已确认 Bug，Hotfix 45.0.3 已修复，不要引用旧攻略说法。适用 Update 45 / Hotfix 45.0.5.1。\n\n· Catulast 周常三档（普通 Aya，非 Regal Aya）：75 Distilled Lashali → 5 Aya；150 → 10 Aya；225 → 15 Aya；三档全换 450 → 30 Aya。\n· Distilled Lashali 来自 Perita 任务与敌人掉落；Ancient Thumper 保底普通 5、钢铁之路 10。\n· Gift of the Lotus 第二波 Tau 侧奖励 150 Distilled Lashali，正好够换 10 Aya 档。\n· Prime Resurgence 北京时间 2027-01-08 03:00 开启，提前攒 Aya 到时直接换 Prime。\n\n数值核对：https://intoindiegames.com/features/warframe-prime-resurgence-2027-dates-returning-primes-and-the-best-aya-farming-methods/\n官方修复：https://www.warframe.com/en/patch-notes/pc/45-0-3"
+    },
+    {
+      "id": 46,
+      "titleZh": "Secondary Targe：护盾破裂后 3 秒内弱点击杀回盾，盾门流新续航件",
+      "titleEn": "",
+      "category": "玩家玩法",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-24T11:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Psiion_ Instagram",
+      "sourceUrl": "https://www.instagram.com/reel/DhVC8LkBrCg/",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "盾门流续航新件：破盾后 3 秒内弱点击杀回 48% 护盾，两次接近拉满，不耗能量；讲清触发条件和代价，别吹成无限无敌",
+      "summaryZh": "【正常机制】Tau 钢铁之路赋能 Secondary Targe（Hokra Brothers 掉落，装副武器）：满级护盾破裂后 3 秒内弱点击杀恢复 48% 最大护盾，窗口内两次约 96% 接近拉满，盾门/低护盾配装不耗能量回盾。代价是必须破盾后 3 秒内弱点击杀，没击杀不回，且占副武器赋能槽。玩家经验，非官方。",
+      "bodyZh": "【正常机制】依据：与官方 Update 45 说明一致，45.0.1–45.0.5.1 未改动。适用 Update 45 / Hotfix 45.0.5.1。\n\n· Secondary Targe 为 Tau 钢铁之路赋能，Hokra Brothers 掉落，装在副武器上。\n· 满级效果：护盾破裂后 3 秒内弱点击杀，恢复 48% 最大护盾；窗口内两次约 96%，接近拉满。\n· 适合盾门/低护盾配装，不耗能量回盾。\n· 代价：必须破盾后 3 秒内完成弱点击杀，没击杀不回；占副武器赋能槽。\n· 注意表述：不是无限无敌/自动回盾，恢复不超过最大护盾。\n\n官方依据：https://www.warframe.com/en/patch-notes/pc/45-0-0"
     }
   ]
 }
