@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:51:26.000Z",
+  "updatedAt": "2026-12-28T00:04:00.000Z",
   "posts": [
     {
       "id": 40,
@@ -799,6 +799,23 @@
       "angle": "纯记录向，顺带提醒想买官方周边的观众赶在年底前看一眼清仓区。",
       "summaryZh": "官方周边商店冬季促销已开启，游戏内新闻标注截止时间为 2026 年 12 月 31 日 23:59 UTC（北京时间 2027 年 1 月 1 日 07:59）。",
       "bodyZh": "官方周边商店的 2026 年冬季促销正在进行中。\n· 入口：官方周边商店清仓/促销专区（见原文链接）\n· 截止：2026 年 12 月 31 日 23:59 UTC（北京时间 2027 年 1 月 1 日 07:59）\n· 具体折扣与参与商品以官方商店页面实时显示为准，游戏内新闻未公布折扣幅度。"
+    },
+    {
+      "id": 48,
+      "titleZh": "Banshee Prime「Fornax Nightmare」：Gaseous Quake + Brightbonnet 触发 Arcane Sculptor，Fornax 生存 40 分钟 8299 杀 0 死",
+      "titleEn": "Banshee Prime Fornax Nightmare: Gaseous Quake + Brightbonnet procs Arcane Sculptor",
+      "category": "玩家玩法",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-27T18:53:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "Wintersky20 Instagram",
+      "sourceUrl": "https://www.instagram.com/reel/DhYG0paBvvV/",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "Fornax 新图清图配装：12 秒一循环定点清图，讲清 Gaseous Quake 引导无敌但不能移动、能量消耗失控必须停下重放，别表述成无限挂机/永久无敌",
+      "summaryZh": "【正常机制】Banshee Prime「Fornax Nightmare」配装在 Fornax Drowners 生存 40 分钟打出 8299 击杀、0 死亡。核心 Gaseous Quake + Helminth 注入 Brightbonnet（1 技能）触发 Arcane Sculptor，循环为 Brightbonnet → 引导 Sound Quake 约 12 秒 → 停下重放。玩家经验，非官方。适用 Update 45 Tau / Hotfix 45.0.5.1。",
+      "bodyZh": "【正常机制】依据：Gaseous Quake 是 Update 44.0 Resonating Quake 改名重做的官方强化 Mod，引导期无敌但不能移动，伤害每秒乘 2.75 倍有上限；Arcane Sculptor 创造物体后 12 秒效率 175%。适用 Update 45 Tau / Hotfix 45.0.5.1。玩家经验，非官方。\n\n· 实测：Fornax Drowners 生存 40 分钟、8299 击杀、0 死亡。\n· 配装核心：Gaseous Quake、Corrosive Projection、Blind Rage、Stretch、Primed Flow、Primed Continuity、Transient Fortitude、Overextended、Precision Intensity；打 1 小时以上换 Primed Sure Footed。\n· Helminth：Brightbonnet 注入 1 技能触发 Arcane Sculptor（备选 Molt）。\n· 赋能：Arcane Sculptor + Molt Augmented。碎片：两颗 +37.5% 施法速度、三颗 +15% 强度。\n· 循环：Brightbonnet → 引导 Sound Quake 约 12 秒 → 停下重放。Shade/Huras Kubrow 隐身提生存。\n· 注意表述：不要说无限挂机/永久无敌。能量消耗每秒乘 1.2 倍无上限，Sculptor 到期后消耗失控，必须停下重放；Hotfix 44.1.1 已修复永久无敌交互。视频按「12 秒一循环定点清图」讲。"
     }
   ]
 }
