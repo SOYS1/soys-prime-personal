@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T00:04:00.000Z",
+  "updatedAt": "2026-12-29T07:43:00.000Z",
   "posts": [
     {
       "id": 40,
@@ -816,6 +816,23 @@
       "angle": "Fornax 新图清图配装：12 秒一循环定点清图，讲清 Gaseous Quake 引导无敌但不能移动、能量消耗失控必须停下重放，别表述成无限挂机/永久无敌",
       "summaryZh": "【正常机制】Banshee Prime「Fornax Nightmare」配装在 Fornax Drowners 生存 40 分钟打出 8299 击杀、0 死亡。核心 Gaseous Quake + Helminth 注入 Brightbonnet（1 技能）触发 Arcane Sculptor，循环为 Brightbonnet → 引导 Sound Quake 约 12 秒 → 停下重放。玩家经验，非官方。适用 Update 45 Tau / Hotfix 45.0.5.1。",
       "bodyZh": "【正常机制】依据：Gaseous Quake 是 Update 44.0 Resonating Quake 改名重做的官方强化 Mod，引导期无敌但不能移动，伤害每秒乘 2.75 倍有上限；Arcane Sculptor 创造物体后 12 秒效率 175%。适用 Update 45 Tau / Hotfix 45.0.5.1。玩家经验，非官方。\n\n· 实测：Fornax Drowners 生存 40 分钟、8299 击杀、0 死亡。\n· 配装核心：Gaseous Quake、Corrosive Projection、Blind Rage、Stretch、Primed Flow、Primed Continuity、Transient Fortitude、Overextended、Precision Intensity；打 1 小时以上换 Primed Sure Footed。\n· Helminth：Brightbonnet 注入 1 技能触发 Arcane Sculptor（备选 Molt）。\n· 赋能：Arcane Sculptor + Molt Augmented。碎片：两颗 +37.5% 施法速度、三颗 +15% 强度。\n· 循环：Brightbonnet → 引导 Sound Quake 约 12 秒 → 停下重放。Shade/Huras Kubrow 隐身提生存。\n· 注意表述：不要说无限挂机/永久无敌。能量消耗每秒乘 1.2 倍无上限，Sculptor 到期后消耗失控，必须停下重放；Hotfix 44.1.1 已修复永久无敌交互。视频按「12 秒一循环定点清图」讲。"
+    },
+    {
+      "id": 49,
+      "titleZh": "Dabormu：滑行球上 Tau + Melee Influence 扩散元素状态",
+      "titleEn": "Dabormu: slide orb applies Tau, Melee Influence spreads elemental statuses",
+      "category": "玩家玩法",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-28T09:45:08.000Z",
+      "deadlineAt": null,
+      "sourceName": "FinalBoss.io",
+      "sourceUrl": "https://finalboss.io/warframe-dabormu-build-guide-melee-influence-and-tau-synergy",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "Tau 新武器配装选题：滑行上 Tau、Influence 扩散病毒腐蚀、异况超量按种类增伤；关键讲清 Influence 不扩散 Tau，新一群敌人要重新滑行，别讲成滑一次全图 Tau",
+      "summaryZh": "【正常机制】Dabormu（双拐，段位 14）滑行攻击放出的球形光束击倒敌人并施加 Tau 状态，提高后续状态触发；配装核心 Caustic Span + Voltaic Strike + Condition Overload + Melee Influence，用电触发 Influence 扩散 Viral/Corrosive 等元素状态，Condition Overload 按状态种类增伤。玩家经验，非官方。适用 Update 45 Tau / Hotfix 45.0.5.1。",
+      "bodyZh": "【正常机制】依据：Influence 扩散的是符合条件的元素状态，Tau 需靠滑行光束单独施加，该限制在 Hotfix 45.0.5.1 后仍保留。适用 Update 45 Tau / Hotfix 45.0.5.1。玩家经验，非官方。\n\n· 打法：滑行进人群，光束击倒并上 Tau，再普攻叠连击、用电触发 Melee Influence（满级电触发 20% 概率，20 米、18 秒，期间不能刷新）。\n· 配装核心：Caustic Span（腐蚀 + 光束射程）、Voltaic Strike（电，触发 Influence）、Condition Overload（满级每种状态 +80%，层数不重复计）、Melee Influence。\n· Viral 来源：推荐 Nourish，Dabormu 自己上的 Viral 可被 Influence 扩散；副武器 primer 上的不会经 Dabormu 扩散。\n· 注意表述：Melee Influence 不扩散 Tau，新来一群敌人必须重新滑行上 Tau，不能讲成滑一次全图 Tau；不要说 Influence 能扩散 Tau/Bind 等组合状态；Tau 本身不剥甲，剥甲靠 Corrosive。"
     }
   ]
 }
