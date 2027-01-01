@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T03:15:39.000Z",
+  "updatedAt": "2027-01-01T19:42:29.000Z",
   "posts": [
     {
       "id": 40,
@@ -850,6 +850,23 @@
       "angle": "2027 方向解读：不搞「伤害革命」、不拉平所有战甲，老战甲逐个现代化——Loki 重做与 Cyte-09 削弱是第一步，适合做一期展望/锐评。",
       "summaryZh": "首席游戏设计师 Pablo Alonso 在 X 上表示 DE 为 2027 年准备了「奇怪又有挑战的计划」；但靠全面重做平衡把挑战带回普通任务的想法已被永久搁置，思路是把老战甲逐个拉到现代标准。",
       "bodyZh": "Warframe 首席游戏设计师 Pablo Alonso 在 X 上与社区交流时表示，Digital Extremes 为 2027 年准备了「奇怪又有挑战的 Warframe 计划（weird and challenging plans）」，他很期待去做这些内容。这番话出现在一条他回答游戏现状问题的帖子串里。\n\n背景是：Warframe 已运营十多年，最新版本的伤害数字大幅膨胀，新战甲动辄清房，老战甲难以跟上；社区近来常抱怨游戏缺乏有挑战性的玩法，尤其是在中期内容阶段。\n\n关于难度与平衡，Pablo 的答复要点如下：\n· 不会全盘重做难度：被问到是否会通过重做平衡把挑战带回普通任务时，他提到大约 7、8 年前 Steve 曾实验过一套名为「伤害革命（The damage revolution）」的系统，效果类似；但他原话说，虽然那能带来更多玩法风格、也能让他的工作更轻松，「我不认为社区真的想要这种东西，所以它被永久搁置了」。这意味着 2027 年大概率不会有全盘的平衡重做。\n· 没有更多技能范围 Mod 在开发中。\n· 把所有战甲拉到同一强度不是优先事项：他在一 条西班牙语回复里表示，DE 更看重战甲之间的多样性，让玩家有不同的玩法选择。\n· 老战甲现代化而非改游戏迁就老战甲：此前他已确认，2027 年初 Loki 重做时将削弱 Cyte-09（本站 12 月 18 日已报道）。解决「强度差距」的方向，是把老角色提升到现代标准，而不是把整个游戏改到迁就他们。\n\n报道还回顾了创意总监 Rebecca Ford 在官方论坛年终回顾中的展望（本站 12 月 18 日已报道）：继续挖掘 Tau 的秘密、留意 Infested 在 2027 年的动向，六人内容仍在评估、并未被排除，Tau 证明玩家对走出太阳系有兴趣。\n\n注：本文为媒体对 Pablo 在 X 上发言的转述报道，2027 年计划的具体内容官方尚未公布。"
+    },
+    {
+      "id": 51,
+      "titleZh": "Brysko「五犬同场」伙伴流：Laika + Sunika Kubrow + Duplex Bond 三分身，Arcane Rapport 放大伙伴武器",
+      "titleEn": "Brysko five-dog companion build: Laika + Sunika Kubrow + Duplex Bond, Arcane Rapport",
+      "category": "玩家玩法",
+      "depth": "summary",
+      "score": 4,
+      "publishedAt": "2026-12-30T00:00:00.000Z",
+      "deadlineAt": null,
+      "sourceName": "YouTube 玩家配装 / HEXA Shorts",
+      "sourceUrl": "https://www.youtube.com/watch?v=2qYQxR1_iGw",
+      "imageUrl": null,
+      "imageCaption": "",
+      "angle": "天诺新兵第一期打卡窗口（1月1-8日）短视频选题：五犬同场画面感强、Tau 热点期；讲清分身靠耗能召唤只持续30秒、Arcane Rapport 触发待官方确认，别讲成常驻五犬或官方稳定机制",
+      "summaryZh": "【尚不确定】玩家配装把 Brysko 自带猎犬 Laika 与自带伙伴 Sunika Kubrow 同场，Kubrow 装 Duplex Bond（耗能召唤分身，最多3个、持续30秒）凑出场上5只犬；Corecracker 先上状态，伙伴负责收割。Shorts 版称 Corecracker 配 Blast 可触发 Arcane Rapport（满级：技能造成 Blast 伤害时伙伴武器伤害+300%、持续5秒），犬群补 Heat 叠 Cascadia Flare，并用 Synergized Prospectus / Manifold Bond / Contagious Bond 扩散状态、五颗 Topaz 碎片叠副武器暴击率。玩家经验，非官方结论。适用 Update 45: Tau（Hotfix 45.0.5.1 后仍在用）。热度：未公开。",
+      "bodyZh": "【尚不确定】依据：Arcane Rapport 描述写的是「技能造成 Blast 伤害」触发，而 Corecracker 是显赫武器，玩家称其 Blast 能触发，但未查到官方确认显赫武器伤害算不算技能伤害。适用 Update 45: Tau / Hotfix 45.0.5.1。玩家经验，非官方结论。\n\n· 五犬构成：Brysko 自带猎犬 Laika + 自带伙伴 Sunika Kubrow，Kubrow 装 Duplex Bond 耗能召唤最多3个分身、持续30秒，凑出场上5只犬。\n· 打法：Corecracker 先上状态，伙伴负责收割；犬群补 Heat 叠 Cascadia Flare。\n· 状态扩散：Synergized Prospectus / Manifold Bond / Contagious Bond；五颗 Topaz 碎片叠副武器暴击率。\n· Arcane Rapport（满级）：技能造成 Blast 伤害时伙伴武器伤害+300%、持续5秒；玩家称 Corecracker 配 Blast 可触发。\n· 注意表述：不要断言「官方机制/稳定触发」，建议说「玩家实测可触发、待官方确认」；不要把5只犬说成常驻——分身靠耗能召唤、只持续30秒。\n· 选题：适合天诺新兵第一期打卡窗口（1月1-8日），五犬同场画面感强，Tau 热点期；与伤害量化、Perita 换 Aya 不重复。热度：未公开。\n\n来源：https://www.youtube.com/watch?v=2qYQxR1_iGw ；https://www.youtube.com/shorts/ckviWuguwWA"
     }
   ]
 }
